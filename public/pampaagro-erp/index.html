@@ -1,9 +1,16 @@
 <!doctype html>
 <html lang="es">
   <head>
-    <meta charset="UTF-8" />
-    <title>PampaAgropecuario</title>
+     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pampa Agropecuario ERP | Software de Gestión Integral de Campos</title>
+    <meta name="description" content="Administrá campañas agrícolas, costos, insumos, maquinaria y rentabilidad de tu campo en un solo sistema ERP en Argentina. Probá Pampa Agropecuario ERP." />
+    <link rel="canonical" href="https://solucioneseningenieria.com.ar/apps/pampaagro-erp/" />
+     <meta property="og:title" content="Pampa Agropecuario ERP | Gestión Integral de Campos" />
+    <meta property="og:description" content="Administrá campañas agrícolas, costos, insumos y maquinaria en un solo sistema ERP." />
+    "https://solucioneseningenieria.com.ar/apps/pampaagro-erp/" />
+    <meta property="og:type" content="website" />
+</head>
 
     <script id="pampa-web-trial-guard">
       (function () {
@@ -718,7 +725,7 @@
         position: fixed;
         top: 10px;
         left: 10px;
-        z-index: 100001;
+        z-index: 2300;
         border: 1px solid var(--border);
         background: var(--bg-secondary);
         color: var(--text-primary);
@@ -977,6 +984,30 @@
       .tag.red {
         background: rgba(239, 68, 68, 0.15);
         color: var(--red);
+      }
+
+      /* Clases usadas en varias partes de la app pero que nunca se habían definido */
+      .text-muted,
+      .muted {
+        color: var(--text-dim);
+        font-size: 13px;
+      }
+      #agricolaLpgAnterioresEstado {
+        display: block;
+        margin-top: 8px;
+        min-height: 18px;
+      }
+      .btn-delete {
+        background: transparent;
+        border: 1px solid var(--red);
+        color: var(--red);
+        border-radius: 6px;
+        padding: 4px 8px;
+        cursor: pointer;
+        font-size: 13px;
+      }
+      .btn-delete:hover {
+        background: rgba(239, 68, 68, 0.1);
       }
 
       /* === CHARTS === */
@@ -3816,7 +3847,7 @@
                     <th>N-NO₃</th>
                     <th>S-SO₄</th>
                     <th>Recomendación (kg/ha)</th>
-                    <th></th>
+                    <th scope="col">Acciones</th>
                   </tr>
                 </thead>
                 <tbody id="tablaAnalisisSuelo"></tbody>
@@ -4029,7 +4060,9 @@
                       <th>Cant. envases</th>
                       <th>Método</th>
                       <th>Responsable</th>
-                      <th></th>
+                      <th scope="col" aria-label="Acciones">
+                        <span>Acciones</span>
+                      </th>
                     </tr>
                   </thead>
                   <tbody id="residuosTripleLavadoBody">
@@ -4085,13 +4118,13 @@
                 <table class="data-table">
                   <thead>
                     <tr>
-                      <th>Fecha</th>
-                      <th>Producto</th>
-                      <th>Cantidad</th>
-                      <th>Capacidad</th>
-                      <th>Lote/Campo</th>
-                      <th>Estado</th>
-                      <th></th>
+                      <th scope="col"><span>Fecha</span></th>
+                      <th scope="col"><span>Producto</span></th>
+                      <th scope="col"><span>Cantidad</span></th>
+                      <th scope="col"><span>Capacidad</span></th>
+                      <th scope="col"><span>Lote/Campo</span></th>
+                      <th scope="col"><span>Estado</span></th>
+                      <th scope="col"><span>Acciones</span></th>
                     </tr>
                   </thead>
                   <tbody id="residuosEnvasesBody">
@@ -4148,9 +4181,9 @@
                       <th>CAT</th>
                       <th>Ubicación</th>
                       <th>Cant. envases</th>
-                      <th>Comprobante</th>
+                      <th scope="col">Comprobante</th>
                       <th>Responsable</th>
-                      <th></th>
+                      <th scope="col" aria-label="Acciones">Acciones</th>
                     </tr>
                   </thead>
                   <tbody id="residuosCATBody">
@@ -4202,12 +4235,12 @@
                 <table class="data-table">
                   <thead>
                     <tr>
-                      <th>Fecha</th>
-                      <th>Tipo</th>
-                      <th>Cantidad</th>
-                      <th>Disposición</th>
-                      <th>Responsable</th>
-                      <th></th>
+                      <th scope="col" aria-label="Fecha">Fecha</th>
+                      <th scope="col" aria-label="Tipo">Tipo</th>
+                      <th scope="col" aria-label="Cantidad">Cantidad</th>
+                      <th scope="col" aria-label="Disposición">Disposición</th>
+                      <th scope="col" aria-label="Responsable">Responsable</th>
+                      <th scope="col">Acciones</th>
                     </tr>
                   </thead>
                   <tbody id="residuosOtrosBody">
@@ -4505,7 +4538,7 @@
                         <th>Categoría</th>
                         <th>Cantidad</th>
                         <th>Detalle</th>
-                        <th></th>
+                        <th>Acciones</th>
                       </tr>
                     </thead>
                     <tbody id="haciendaBody"></tbody>
@@ -5053,7 +5086,7 @@
                       <th>Costo Total ($)</th>
                       <th>Operador</th>
                       <th>Observaciones</th>
-                      <th></th>
+                      <th scope="col" aria-label="Acciones">Acciones</th>
                     </tr>
                   </thead>
                   <tbody id="combustibleBody"></tbody>
@@ -5114,7 +5147,7 @@
                       <th>Costo/Hora ($)</th>
                       <th>Próximo Cambio</th>
                       <th>Estado</th>
-                      <th></th>
+                      <th scope="col">Acciones</th>
                     </tr>
                   </thead>
                   <tbody id="costosOperativosBody"></tbody>
@@ -5237,7 +5270,7 @@
                     <th>Tipo</th>
                     <th>Importe</th>
                     <th>Saldo</th>
-                    <th></th>
+                    <th>Acciones</th>
                   </tr>
                 </thead>
                 <tbody id="cajaBody"></tbody>
@@ -5296,7 +5329,9 @@
                     <th>Tipo</th>
                     <th>Importe</th>
                     <th>Saldo</th>
-                    <th></th>
+                    <th scope="col" aria-label="Acciones disponibles">
+                      Acciones
+                    </th>
                   </tr>
                 </thead>
                 <tbody id="bancosBody"></tbody>
@@ -6227,7 +6262,7 @@
                     <th>Parte</th>
                     <th>Centro de costo</th>
                     <th>Importe</th>
-                    <th></th>
+                    <th scope="col" aria-label="Acciones">Acciones</th>
                   </tr>
                 </thead>
                 <tbody id="partesVozBody"></tbody>
@@ -6240,8 +6275,7 @@
               <div class="grid-2" oninput="sincronizarEmpresaDesdeFormulario()">
                 <div>
                   <div class="form-group">
-                    <label class="form-label" for="empresaNombreInput"
-                      >Razón Social</label
+                    <label class="form-label">Razón Social</label
                     ><input
                       class="form-input"
                       id="empresaNombreInput"
@@ -6249,7 +6283,7 @@
                     />
                   </div>
                   <div class="form-group">
-                    <label class="form-label" for="empresaCuitInput">CUIT</label
+                    <label class="form-label">CUIT</label
                     ><input class="form-input" id="empresaCuitInput" value="" />
                   </div>
                   <div class="form-group">
@@ -6260,8 +6294,7 @@
                     </select>
                   </div>
                   <div class="form-group">
-                    <label class="form-label" for="empresaInicioInput"
-                      >Inicio de Actividades</label
+                    <label class="form-label">Inicio de Actividades</label
                     ><input
                       class="form-input"
                       id="empresaInicioInput"
@@ -6271,8 +6304,7 @@
                 </div>
                 <div>
                   <div class="form-group">
-                    <label class="form-label" for="empresaDireccionInput"
-                      >Dirección</label
+                    <label class="form-label">Dirección</label
                     ><input
                       class="form-input"
                       id="empresaDireccionInput"
@@ -6280,8 +6312,7 @@
                     />
                   </div>
                   <div class="form-group">
-                    <label class="form-label" for="empresaTelefonoInput"
-                      >Teléfono</label
+                    <label class="form-label">Teléfono</label
                     ><input
                       class="form-input"
                       id="empresaTelefonoInput"
@@ -6289,8 +6320,7 @@
                     />
                   </div>
                   <div class="form-group">
-                    <label class="form-label" for="empresaEmailInput"
-                      >Email</label
+                    <label class="form-label">Email</label
                     ><input
                       class="form-input"
                       id="empresaEmailInput"
@@ -6298,7 +6328,7 @@
                     />
                   </div>
                   <div class="form-group">
-                    <label class="form-label" for="empresaIibrInput">IIBR</label
+                    <label class="form-label">IIBR</label
                     ><input class="form-input" id="empresaIibrInput" value="" />
                   </div>
                 </div>
@@ -6547,15 +6577,24 @@
                     name="renspa"
                     placeholder="RENSPA del establecimiento"
                     required
-                    aria-label="RENSPA del establecimiento"
-                  /><select class="form-select" name="zonaAftosa">
+                  />
+                  <select
+                    class="form-select"
+                    name="zonaAftosa"
+                    aria-label="Zona aftosa del establecimiento"
+                  >
+                    <option value="">-- Elegir --</option>
                     <option value="VACUNACION">
                       Zona con vacunación antiaftosa
                     </option>
                     <option value="PATAGONIA_SIN_VACUNACION">
                       Patagonia libre sin vacunación
                     </option></select
-                  ><select class="form-select" name="aftosaEstado">
+                  ><select
+                    class="form-select"
+                    name="aftosaEstado"
+                    aria-label="Estado de la campaña antiaftosa"
+                  >
                     <option value="PENDIENTE">Aftosa pendiente</option>
                     <option value="VIGENTE">Acta antiaftosa vigente</option>
                     <option value="EXENTA_SIN_VACUNACION">
@@ -6595,13 +6634,21 @@
                     name="aftosaCargaSigsa"
                     type="date"
                     title="Fecha de carga del acta en SIGSA"
-                    aria-label="Fecha de carga del acta en SIGSA"
-                  /><select class="form-select" name="doesRequerido">
+                  /><select
+                    class="form-select"
+                    name="doesRequerido"
+                    aria-label="Estado requerido de DOES Brucelosis"
+                    title="Estado requerido de DOES Brucelosis"
+                  >
                     <option value="SI">DOES Brucelosis requerido</option>
                     <option value="NO">
                       DOES Brucelosis no requerido
                     </option></select
-                  ><select class="form-select" name="doesEstado">
+                  ><select
+                    class="form-select"
+                    name="doesEstado"
+                    aria-label="Estado de DOES Brucelosis"
+                  >
                     <option value="PENDIENTE">DOES pendiente</option>
                     <option value="LIBRE">DOES libre</option>
                     <option value="POSITIVO">
@@ -6611,20 +6658,41 @@
                     class="form-input"
                     name="doesVence"
                     type="date"
-                    title="Vencimiento DOES"
                     aria-label="Vencimiento DOES"
+                    title="Vencimiento DOES"
                   /><input
                     class="form-input"
                     name="veterinario"
                     placeholder="Veterinario acreditado"
                     aria-label="Veterinario acreditado"
-                  /><select class="form-select" name="tuberculosis">
+                  /><label
+                    class="sr-only"
+                    id="tuberculosis-label"
+                    for="tuberculosis"
+                    >Estado de tuberculosis</label
+                  >
+                  <select
+                    class="form-select"
+                    id="tuberculosis"
+                    name="tuberculosis"
+                    aria-label="Estado de tuberculosis"
+                    aria-labelledby="tuberculosis-label"
+                    title="Estado de tuberculosis"
+                  >
                     <option value="PENDIENTE">Tuberculosis pendiente</option>
                     <option value="VIGENTE">Tuberculosis vigente</option>
                     <option value="NO_APLICA">
                       Tuberculosis no aplica
                     </option></select
-                  ><select class="form-select" name="garrapata">
+                  ><label class="sr-only" id="garrapata-label" for="garrapata"
+                    >Estado de garrapata</label
+                  ><select
+                    class="form-select"
+                    id="garrapata"
+                    name="garrapata"
+                    aria-label="Estado de garrapata"
+                    title="Estado de garrapata"
+                  >
                     <option value="SIN_DETECCION">
                       Sin detección de garrapata
                     </option>
@@ -6634,7 +6702,19 @@
                     <option value="PLAN_ACTIVO">
                       Garrapata: plan activo
                     </option></select
-                  ><select class="form-select" name="notificacion">
+                  ><label
+                    class="sr-only"
+                    id="notificacion-label"
+                    for="notificacion"
+                    >Estado de notificación sanitaria</label
+                  ><select
+                    class="form-select"
+                    id="notificacion"
+                    name="notificacion"
+                    aria-label="Estado de notificación sanitaria"
+                    aria-labelledby="notificacion-label"
+                    title="Estado de notificación sanitaria"
+                  >
                     <option value="SIN_ALERTA">
                       Sin notificación sanitaria
                     </option>
@@ -7079,9 +7159,16 @@
                     min="0"
                     step="0.01"
                     placeholder="Tasa municipal"
-                    aria-label="Tasa municipal"
                   />
-                  <select class="form-select" name="estadoPago">
+                  <label for="estadoPago"
+                    >Estado del pago de la tasa municipal</label
+                  >
+                  <select
+                    class="form-select"
+                    name="estadoPago"
+                    id="estadoPago"
+                    title="Estado del pago de la tasa municipal"
+                  >
                     <option value="NO_APLICA">Tasa no informada</option>
                     <option value="PENDIENTE">Pago pendiente</option>
                     <option value="PAGADO">Pago acreditado</option>
@@ -7179,7 +7266,7 @@
                   </table>
                 </div>
                 <div
-                  id="fiscalQrViewer"
+                  id="Viewer"
                   style="display: none; margin-top: 16px; text-align: center"
                 >
                   <div class="card-title">Comprobante DUT</div>
@@ -7197,6 +7284,7 @@
                   <p id="fiscalQrText" class="text-muted"></p>
                   <a
                     id="fiscalDutDownload"
+                    href="#"
                     class="topbar-btn"
                     download="dut-comprobante"
                     >Descargar comprobante</a
@@ -7338,13 +7426,17 @@
                 </div>
                 <form id="agricolaFormCpe" class="form-grid">
                   <div class="form-group fiscal-field">
-                    <label class="form-label" for="agricolaCpeCampo"
+                    <label
+                      class="form-label"
+                      id="agricolaCpeCampoLabel"
+                      for="agricolaCpeCampo"
                       >Campo / establecimiento</label
                     >
                     <select
                       class="form-select"
                       name="campoCodigo"
                       id="agricolaCpeCampo"
+                      aria-labelledby="agricolaCpeCampoLabel"
                       required
                     >
                       <option value="">-- Seleccionar campo --</option>
@@ -7362,11 +7454,19 @@
                   <input
                     class="form-input"
                     name="patente"
+                    aria-label="Patente del camión"
                     placeholder="Patente del camión"
                     required
-                    aria-label="Patente del camión"
                   />
-                  <select class="form-select" name="tipoCPE">
+                  <label class="form-label" for="agricolaCpeTipo"
+                    >Tipo de carta de porte</label
+                  >
+                  <select
+                    class="form-select"
+                    name="tipoCPE"
+                    id="agricolaCpeTipo"
+                    aria-label="Tipo de carta de porte"
+                  >
                     <option value="CPE Automotor">CPE Automotor</option>
                     <option value="CPE Ferroviario">CPE Ferroviario</option>
                   </select>
@@ -7794,11 +7894,19 @@
                     type="number"
                     min="1"
                     placeholder="Actividad RUOCA del comprador (ej: 41)"
-                    aria-label="Actividad RUOCA del comprador (ej: 41)"
                   />
+                  <label
+                    class="form-label"
+                    id="estadoSisaLabel"
+                    for="estadoSisaSelect"
+                  >
+                    Estado SISA del vendedor
+                  </label>
                   <select
                     class="form-select"
+                    id="estadoSisaSelect"
                     name="estadoSisa"
+                    aria-label="Estado SISA del vendedor"
                     title="Según la constancia SISA del vendedor en ARCA"
                   >
                     <option value="">-- Estado SISA del vendedor --</option>
@@ -7807,11 +7915,27 @@
                     <option value="3">SISA 3 (riesgo alto)</option>
                     <option value="INACTIVO">SISA inactivo</option>
                   </select>
-                  <select class="form-select" name="esOperador">
+                  <label class="form-label" for="esOperadorSelect">
+                    Tipo de operador
+                  </label>
+                  <select
+                    class="form-select"
+                    id="esOperadorSelect"
+                    name="esOperador"
+                    aria-label="Tipo de operador"
+                  >
                     <option value="no">Productor directo</option>
                     <option value="si">Operador/Intermediario</option>
                   </select>
-                  <select class="form-select" name="inscriptoGanancias">
+                  <label class="form-label" for="inscriptoGananciasSelect">
+                    Inscripción en Ganancias
+                  </label>
+                  <select
+                    class="form-select"
+                    id="inscriptoGananciasSelect"
+                    name="inscriptoGanancias"
+                    aria-label="Inscripción en Ganancias"
+                  >
                     <option value="si">Inscripto en Ganancias</option>
                     <option value="no">No inscripto</option>
                   </select>
@@ -7919,13 +8043,16 @@
                 </div>
                 <div style="overflow-x: auto">
                   <table class="data-table">
+                    <caption class="sr-only">
+                      Liquidaciones LPG emitidas
+                    </caption>
                     <thead>
                       <tr>
-                        <th>Comprobante</th>
-                        <th>CAE</th>
-                        <th>Estado SISA</th>
-                        <th>Retenciones</th>
-                        <th>Neto a cobrar</th>
+                        <th scope="col">Comprobante</th>
+                        <th scope="col">CAE</th>
+                        <th scope="col">Estado SISA</th>
+                        <th scope="col">Retenciones</th>
+                        <th scope="col">Neto a cobrar</th>
                       </tr>
                     </thead>
                     <tbody id="agricolaLpgBody"></tbody>
@@ -7952,6 +8079,7 @@
                     class="topbar-btn"
                     type="button"
                     id="agricolaLpgAnterioresPlantilla"
+                    aria-label="Bajar plantilla Excel de LPG anteriores"
                   >
                     Bajar plantilla Excel
                   </button>
@@ -7960,26 +8088,37 @@
                     type="button"
                     id="agricolaLpgAnterioresImportar"
                   >
-                    Importar Excel de LPG anteriores
+                    Importar LPG anteriores
                   </button>
                   <input
                     type="file"
                     id="agricolaLpgAnterioresArchivo"
+                    name="agricolaLpgAnterioresArchivo"
                     accept=".xlsx,.xls,.csv"
-                    style="display: none"
+                    aria-label="Archivo Excel de LPG anteriores"
+                    title="Archivo Excel de LPG anteriores"
+                    hidden
                   />
                 </div>
-                <small id="agricolaLpgAnterioresEstado" class="muted"></small>
+                <small
+                  id="agricolaLpgAnterioresEstado"
+                  class="muted"
+                  role="status"
+                  aria-live="polite"
+                ></small>
                 <div style="overflow-x: auto">
                   <table class="data-table">
+                    <caption class="sr-only">
+                      Liquidaciones LPG anteriores
+                    </caption>
                     <thead>
                       <tr>
-                        <th>Fecha de pago</th>
-                        <th>CUIT vendedor</th>
-                        <th>Comprobante / COE</th>
-                        <th>Neto</th>
-                        <th>Ret. Ganancias</th>
-                        <th></th>
+                        <th scope="col">Fecha de pago</th>
+                        <th scope="col">CUIT vendedor</th>
+                        <th scope="col">Comprobante / COE</th>
+                        <th scope="col">Neto</th>
+                        <th scope="col">Ret. Ganancias</th>
+                        <th scope="col">Acciones</th>
                       </tr>
                     </thead>
                     <tbody id="agricolaLpgAnterioresBody"></tbody>
@@ -7998,17 +8137,41 @@
                   seleccionado.
                 </p>
                 <form id="agricolaFormContratista" class="form-grid">
-                  <select class="form-select" name="tipoServicio">
+                  <label
+                    class="sr-only"
+                    id="agricolaTipoServicioLabel"
+                    for="agricolaTipoServicio"
+                  >
+                    Tipo de servicio
+                  </label>
+                  <select
+                    id="agricolaTipoServicio"
+                    class="form-select"
+                    name="tipoServicio"
+                    aria-label="Tipo de servicio"
+                    aria-labelledby="agricolaTipoServicioLabel"
+                    title="Tipo de servicio"
+                  >
                     <option value="FLETE">Flete (por tonelada)</option>
                     <option value="COSECHA_HA">Cosecha/Siembra ($/ha)</option>
                     <option value="COSECHA_PCT">
                       Cosecha a porcentaje (qq)
                     </option>
                   </select>
+                  <label
+                    class="sr-only"
+                    id="agricolaContratistaLoteLabel"
+                    for="agricolaContratistaLote"
+                  >
+                    Lote
+                  </label>
                   <select
                     class="form-select"
                     name="loteCodigo"
                     id="agricolaContratistaLote"
+                    aria-label="Lote del contratista"
+                    aria-labelledby="agricolaContratistaLoteLabel"
+                    title="Lote"
                   >
                     <option value="">-- Lote --</option>
                   </select>
@@ -8037,10 +8200,11 @@
                   <input
                     class="form-input"
                     name="superficieHa"
+                    id="agricolaSuperficieHa"
                     type="number"
                     step="0.01"
-                    placeholder="Superficie (ha)"
                     aria-label="Superficie (ha)"
+                    placeholder="Superficie (ha)"
                   />
                   <input
                     class="form-input"
@@ -8056,9 +8220,21 @@
                     type="number"
                     step="0.01"
                     placeholder="Precio por kg ($)"
-                    aria-label="Precio por kg ($)"
                   />
-                  <select class="form-select" name="proveedorInscripto">
+                  <label
+                    class="sr-only"
+                    id="agricolaProveedorInscriptoLabel"
+                    for="agricolaProveedorInscripto"
+                  >
+                    Inscripción del proveedor en Ganancias
+                  </label>
+                  <select
+                    id="agricolaProveedorInscripto"
+                    class="form-select"
+                    name="proveedorInscripto"
+                    aria-label="Inscripción del proveedor en Ganancias"
+                    aria-labelledby="agricolaProveedorInscriptoLabel"
+                  >
                     <option value="si">Inscripto en Ganancias</option>
                     <option value="no">No inscripto</option>
                   </select>
@@ -9461,10 +9637,10 @@
           <div style="padding:12px;background:rgba(255,193,7,0.1);border:1px solid rgba(255,193,7,0.3);border-radius:6px;font-size:12px;">
             <div style="font-weight:600;margin-bottom:6px;">Elegí cómo aplicar los datos:</div>
             <label style="display:block;margin-bottom:6px;cursor:pointer;">
-              <input type="radio" name="importMode" value="replace" checked aria-label="Reemplazar todos los datos actuales"> <strong>Reemplazar</strong> todos los datos actuales
+              <input type="radio" name="importMode" value="replace" checked> <strong>Reemplazar</strong> todos los datos actuales
             </label>
             <label style="display:block;cursor:pointer;">
-              <input type="radio" name="importMode" value="merge" aria-label="Combinar: agrega registros nuevos sin borrar existentes"> <strong>Combinar</strong> (agrega registros nuevos sin borrar existentes)
+              <input type="radio" name="importMode" value="merge"> <strong>Combinar</strong> (agrega registros nuevos sin borrar existentes)
             </label>
           </div>
         </div>
@@ -12769,7 +12945,13 @@
               autoNumber: { prefix: "L", pad: 2 },
             },
             { name: "nombre", label: "Nombre", type: "text", required: true },
-            { name: "campo", label: "Campo", type: "text" },
+            {
+              name: "campo",
+              label: "Campo",
+              type: "select",
+              required: true,
+              dynamicOptions: "campos",
+            },
             {
               name: "uso",
               label: "Uso del lote",
@@ -14857,6 +15039,21 @@
         ventana.document.close();
       }
 
+      // Borra un registro por índice de cualquier módulo cuyo estado sea un array simple
+      // (usado hoy por Cargas de Combustible y Costos Operativos).
+      function deleteRecord(module, index) {
+        const registros = state[module];
+        if (!Array.isArray(registros) || !registros[index]) return;
+        if (
+          !confirm("¿Eliminar este registro? Esta acción no se puede deshacer.")
+        )
+          return;
+        registros.splice(index, 1);
+        saveState();
+        renderTables();
+        showToast("Registro eliminado.", "success");
+      }
+
       function openModal(module, editIndex = null) {
         currentModal = { module, editIndex };
         radPendienteAnalisisSuelo = null; // solo vale para la RAD que abre "Pasar a Receta Agronómica"
@@ -15096,7 +15293,7 @@
               opciones = getVariedadesDisponibles(cultivoActual);
             }
 
-            html += `<input  class="form-input" type="text" list="${listId}" name="${field.name}" value="${value}" ${field.required ? "required" : ""} placeholder="Seleccionar o escribir..." aria-label="Seleccionar o escribir...">`;
+            html += `<input class="form-input" type="text" list="${listId}" name="${field.name}" value="${value}" ${field.required ? "required" : ""} placeholder="Seleccionar o escribir...">`;
             html += `<datalist id="${listId}">`;
             opciones.forEach((opt) => {
               html += `<option value="${opt}">`;
@@ -16495,13 +16692,13 @@
         </td>
 
         <td>
-            <input  class="dosis-input" type="number" step="0.01" style="width:100%; padding:8px; background:var(--bg-secondary); border:1px solid var(--border); border-radius:4px; color:var(--text-primary);" placeholder="0.00" aria-label="0.00">
+            <input class="dosis-input" type="number" step="0.01" style="width:100%; padding:8px; background:var(--bg-secondary); border:1px solid var(--border); border-radius:4px; color:var(--text-primary);" placeholder="0.00">
         </td>
 
         <td class="unidad-cell" style="padding:8px; text-align:center;">-</td>
 
         <td>
-            <input  class="cantidad-input" type="number" readonly style="width:100%; padding:8px; background:var(--bg-tertiary); border:1px solid var(--border); border-radius:4px; color:var(--text-secondary);" placeholder="0.00" aria-label="0.00">
+            <input class="cantidad-input" type="number" readonly style="width:100%; padding:8px; background:var(--bg-tertiary); border:1px solid var(--border); border-radius:4px; color:var(--text-secondary);" placeholder="0.00">
         </td>
 
         <td class="stock-cell" style="padding:8px; text-align:center;">-</td>
@@ -18619,7 +18816,12 @@
 
         // Actualizar contador en topbar
         if (topbarAlertasCount) {
-          topbarAlertasCount.textContent = alertas.length;
+          topbarAlertasCount.textContent = alertas.length + " alerta(s)";
+          topbarAlertasCount.className =
+            "tag " + (alertas.length ? "orange" : "");
+          topbarAlertasCount.style.display = alertas.length
+            ? "inline-flex"
+            : "none";
         }
 
         // Limitar a 5 alertas
@@ -20330,6 +20532,7 @@
               kilos: kilosDueno,
               precioRefTn: precioPorKg * 1000,
               ctgsVinculados: ctgs,
+              tasasNormativa: tasasNormativaLpg(),
             }),
           });
           const datos = await respuesta.json();
@@ -22839,7 +23042,10 @@
         const categoriaSisa = RETENCIONES_SISA[datos.categoriaSisa]
           ? datos.categoriaSisa
           : "Categoría 1";
-        const tasas = RETENCIONES_SISA[categoriaSisa];
+        const tasas = tasasSisaVigentes(
+          categoriaSisa,
+          datos.fecha || undefined,
+        );
 
         // Fórmula oficial de merma por humedad: ((H_entrada - H_base) / (100 - H_base)) * 100
         const puntosExceso = Math.max(0, humedadEntrada - humedadBase);
@@ -22908,6 +23114,7 @@
           totalServicios,
           categoriaSisa,
           categoriaSisaEtiqueta: tasas.etiqueta,
+          tasasAplicadas: { iva: tasas.iva, ganancias: tasas.ganancias },
           subtotalGranoNeto,
           ivaGrano,
           retencionIvaEstimada,
@@ -22930,8 +23137,11 @@
         const fmtPct = (v) => (v || 0).toFixed(2) + "%";
         const fila = (label, valor, destacado) =>
           `<tr${destacado ? ' style="font-weight:700;background:rgba(59,130,246,0.08);"' : ""}><td>${label}</td><td style="text-align:right;">${valor}</td></tr>`;
-        const tasas =
-          RETENCIONES_SISA[r.categoriaSisa] || RETENCIONES_SISA["Categoría 1"];
+        const tasas = {
+          ...(RETENCIONES_SISA[r.categoriaSisa] ||
+            RETENCIONES_SISA["Categoría 1"]),
+          ...(r.tasasAplicadas || {}),
+        };
         tbody.innerHTML = [
           fila("Cultivo", r.cultivo || "-"),
           fila("Kilos brutos (balanza)", fmtKg(r.kilosBrutos)),
@@ -24053,6 +24263,7 @@
                 cbuInconsistente: datos.cbuInconsistente === "si",
                 acumuladoMes,
                 ctgsVinculados: ctgs,
+                tasasNormativa: tasasNormativaLpg(),
               }),
             });
             const respJson = await respuesta.json();
@@ -24252,6 +24463,10 @@
               monto: respJson.subtotalNeto || 0,
               categoria: "Contratistas",
               actividad: "Agrícola",
+              iva: Number(respJson.iva?.ivaOperacion ?? respJson.iva ?? 0),
+              retenciones: Number(
+                respJson.totalRetenciones ?? respJson.retenciones ?? 0,
+              ),
             });
             // Conexión con Finanzas: egreso por el total a pagar al contratista.
             if (!Array.isArray(state.caja)) state.caja = [];
@@ -28202,10 +28417,24 @@
                 y,
               );
               y += 6;
-              doc.text(`Maquinarias: 17 equipos`, 25, y);
-              y += 6;
               doc.text(
-                `Hacienda: ${state.hacienda.reduce((sum, m) => sum + (m.tipo === "Compra" || m.tipo === "Nacimiento" ? parseInt(m.cantidad) : -parseInt(m.cantidad)), 1785).toLocaleString()} cabezas`,
+                `Maquinarias: ${state.maquinarias.length} equipos`,
+                25,
+                y,
+              );
+              y += 6;
+              // Cabezas de hacienda: solo Compra/Nacimiento suman y Venta/Muerte restan.
+              // Traslado, Vacunación y Cambio de Categoría son movimientos internos que NO cambian el total.
+              const cabezasHacienda = state.hacienda.reduce((sum, m) => {
+                const cant = parseInt(m.cantidad) || 0;
+                if (m.tipo === "Compra" || m.tipo === "Nacimiento")
+                  return sum + cant;
+                if (m.tipo === "Venta" || m.tipo === "Muerte")
+                  return sum - cant;
+                return sum;
+              }, 0);
+              doc.text(
+                `Hacienda: ${cabezasHacienda.toLocaleString()} cabezas`,
                 25,
                 y,
               );
@@ -28216,7 +28445,40 @@
               doc.text("PASIVO", 20, y);
               y += 8;
               doc.setFont(undefined, "normal");
-              doc.text(`Cuentas por Pagar: $5.300.000`, 25, y);
+              const cuentasPorPagarCheques = (state.chequesCubrir || [])
+                .filter(
+                  (c) => c.estado === "Emitido" || c.estado === "Entregado",
+                )
+                .reduce((sum, c) => sum + (parseMonto(c.importe) || 0), 0);
+              const saldoCreditos = (state.creditos || []).reduce(
+                (sum, cr) =>
+                  sum +
+                  (Array.isArray(cr.cuotas)
+                    ? cr.cuotas
+                        .filter((q) => q.estado !== "Pagada")
+                        .reduce((s, q) => s + (Number(q.cuota) || 0), 0)
+                    : 0),
+                0,
+              );
+              doc.text(
+                `Cheques por cubrir: $${cuentasPorPagarCheques.toLocaleString()}`,
+                25,
+                y,
+              );
+              y += 6;
+              doc.text(
+                `Créditos/préstamos pendientes: $${saldoCreditos.toLocaleString()}`,
+                25,
+                y,
+              );
+              y += 6;
+              doc.setFont(undefined, "bold");
+              doc.text(
+                `Total Pasivo: $${(cuentasPorPagarCheques + saldoCreditos).toLocaleString()}`,
+                25,
+                y,
+              );
+              doc.setFont(undefined, "normal");
               y += 15;
 
               // PATRIMONIO
@@ -28224,9 +28486,19 @@
               doc.text("PATRIMONIO NETO", 20, y);
               y += 8;
               doc.setFont(undefined, "normal");
-              doc.text(`Capital Social: $15.000.000`, 25, y);
+              doc.text(
+                "Este sistema no lleva cuentas de Capital Social ni Resultados Acumulados",
+                25,
+                y,
+              );
               y += 6;
-              doc.text(`Resultados Acumulados: $2.450.000`, 25, y);
+              doc.text(
+                "(no es un sistema contable de partida doble). Consultá con tu contador",
+                25,
+                y,
+              );
+              y += 6;
+              doc.text("para el balance patrimonial formal.", 25, y);
               break;
 
             case "resultados": {

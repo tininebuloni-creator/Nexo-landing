@@ -1,10 +1,17 @@
 <!doctype html>
 <html lang="es">
   <head>
+    <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>PampaPorcinos ERP - Gestión Agropecuaria Integral</title>
+    <title>Pampa Porcinos ERP | Software de Gestión de Granjas Porcinas</title>
+    <meta name="description" content="Controlá maternidad, recría, engorde, conversión alimenticia y costos de tu criadero porcino en tiempo real con Pampa Porcinos ERP." />
+    <link rel="canonical" href="https://solucioneseningenieria.com.ar/apps/pampaporcinos-erp/ />
+    <meta property="og:title" content="Pampa Porcinos ERP | Gestión de Granjas Porcinas" />
+    <meta property="og:description" content="Controlá maternidad, recría, engorde y conversión alimenticia de tu criadero porcino." />
+    <meta property="og:url" content="https://solucioneseningenieria.com.ar/apps/pampaporcinos-erp/" />
+    <meta property="og:type" content="website" />
+</head>
 
     <script id="pampa-web-trial-guard">
       /*pampa-ofuscado*/ function pa1fc20_0x3c8a(_0x12d73d, _0x2e5f77) {
@@ -1713,74 +1720,7 @@
         height: 300px;
       }
 
-      /* === FORMS === */
-      .form-group {
-        margin-bottom: 16px;
-      }
-      .form-label {
-        display: block;
-        font-size: 11px;
-        color: var(--text-dim);
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        margin-bottom: 6px;
-      }
-      .form-input,
-      .form-select {
-        width: 100%;
-        background: var(--bg-primary);
-        border: 1px solid var(--border);
-        color: var(--text-primary);
-        padding: 10px 12px;
-        border-radius: 6px;
-        font-size: 13px;
-        outline: none;
-      }
-      .form-input:focus,
-      .form-select:focus {
-        border-color: var(--green);
-      }
-      .form-row {
-        display: flex;
-        gap: 12px;
-      }
-      .form-row .form-group {
-        flex: 1;
-      }
-
       /* === ALERTS === */
-      .alert-list {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-      }
-      .alert-item {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 12px;
-        background: var(--bg-tertiary);
-        border-radius: 6px;
-        border-left: 3px solid var(--orange);
-      }
-      .alert-item.critical {
-        border-left-color: var(--red);
-      }
-      .alert-item.success {
-        border-left-color: var(--green);
-      }
-      .alert-icon {
-        font-size: 18px;
-      }
-      .alert-text {
-        flex: 1;
-        font-size: 13px;
-      }
-      .alert-time {
-        font-size: 11px;
-        color: var(--text-dim);
-        font-family: var(--font-mono);
-      }
 
       /* === MODAL === */
       .modal-overlay {
@@ -1866,127 +1806,10 @@
       .btn-primary:hover {
         background: var(--green-dim);
       }
-      .btn-danger {
-        background: var(--red);
-        border-color: var(--red);
-        color: white;
-      }
-      .btn-danger:hover {
-        opacity: 0.9;
-      }
-
-      /* === SYNC STATUS INDICATOR === */
-      .sync-status {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 6px 12px;
-        border-radius: 6px;
-        font-size: 12px;
-        font-weight: 500;
-        cursor: pointer;
-        transition: all 0.2s;
-      }
-
-      .sync-status.online {
-        background: var(--green-glow);
-        color: var(--green);
-        border: 1px solid var(--green);
-      }
-
-      .sync-status.offline {
-        background: rgba(239, 68, 68, 0.15);
-        color: var(--red);
-        border: 1px solid var(--red);
-      }
-
-      .sync-status.syncing {
-        background: rgba(59, 130, 246, 0.15);
-        color: var(--blue);
-        border: 1px solid var(--blue);
-      }
-
-      .sync-icon {
-        font-size: 14px;
-        animation: none;
-      }
-
-      .sync-status.syncing .sync-icon {
-        animation: spin 1s linear infinite;
-      }
-
-      @keyframes spin {
-        from {
-          transform: rotate(0deg);
-        }
-        to {
-          transform: rotate(360deg);
-        }
-      }
-
-      .sync-modal {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: rgba(0, 0, 0, 0.7);
-        display: none;
-        align-items: center;
-        justify-content: center;
-        z-index: 10001;
-      }
-
-      .sync-modal.active {
-        display: flex;
-      }
-
-      .sync-modal-content {
-        background: var(--bg-secondary);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-lg);
-        padding: 30px;
-        max-width: 500px;
-        width: 90%;
-      }
-
-      .sync-modal-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 20px;
-      }
-
-      .sync-modal-title {
-        font-size: 18px;
-        font-weight: 600;
-      }
-
-      .sync-info {
-        background: var(--bg-tertiary);
-        padding: 15px;
-        border-radius: 8px;
-        margin-bottom: 15px;
-      }
-
-      .sync-info-row {
-        display: flex;
-        justify-content: space-between;
-        margin-bottom: 8px;
-        font-size: 13px;
-      }
-
-      .sync-info-label {
-        color: var(--text-dim);
-      }
-
-      .sync-info-value {
-        color: var(--text-primary);
-        font-weight: 500;
-      }
 
       /* === LICENCIA ACTIVATION SCREEN === */
-      .activation-overlay {
+      .activation-overlay,
+      #licenseActivationOverlay {
         position: fixed;
         top: 0;
         left: 0;
@@ -2032,6 +1855,7 @@
         font-size: 14px;
       }
 
+      #licenseActivationForm,
       .activation-form {
         margin-bottom: 20px;
       }
@@ -2081,26 +1905,6 @@
         background: var(--green-dim);
       }
 
-      .activation-btn-secondary {
-        margin-top: 10px;
-        width: 100%;
-        padding: 11px;
-        background: transparent;
-        color: var(--text-secondary);
-        border: 1px solid var(--border-light);
-        border-radius: 6px;
-        font-weight: 600;
-        font-size: 13px;
-        cursor: pointer;
-        transition: all 0.15s;
-      }
-
-      .activation-btn-secondary:hover {
-        border-color: var(--green);
-        color: var(--green);
-        background: rgba(245, 158, 11, 0.08);
-      }
-
       .activation-info {
         text-align: center;
         padding: 16px;
@@ -2118,30 +1922,6 @@
         display: none;
       }
 
-      .activation-success {
-        text-align: center;
-        padding: 30px;
-      }
-
-      .activation-success-icon {
-        font-size: 64px;
-        margin-bottom: 20px;
-      }
-
-      .license-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 4px 10px;
-        background: var(--green-glow);
-        border: 1px solid var(--green);
-        border-radius: 4px;
-        font-size: 11px;
-        font-weight: 500;
-        color: var(--green);
-        font-family: var(--font-mono);
-      }
-
       /* === TOAST === */
       .toast {
         position: fixed;
@@ -2156,53 +1936,14 @@
         transform: translateY(100px);
         opacity: 0;
         transition: all 0.3s;
-      }
-      .toast.show {
-        transform: translateY(0);
-        opacity: 1;
-      }
-      .toast.success {
         background: rgba(16, 185, 129, 0.9);
         border: 1px solid rgba(16, 185, 129, 1);
         color: #ffffff;
       }
-      .toast.error {
+      .toast[class~="error"] {
         background: rgba(239, 68, 68, 0.92);
         border: 1px solid rgba(239, 68, 68, 1);
         color: #ffffff;
-      }
-      .toast.info {
-        background: rgba(59, 130, 246, 0.9);
-        border: 1px solid rgba(59, 130, 246, 1);
-        color: #ffffff;
-      }
-
-      /* === UPLOAD ZONE === */
-      .upload-zone {
-        border: 2px dashed var(--border);
-        border-radius: var(--radius);
-        padding: 32px;
-        text-align: center;
-        cursor: pointer;
-        transition: all 0.2s;
-        margin-bottom: 16px;
-      }
-      .upload-zone:hover,
-      .upload-zone.dragover {
-        border-color: var(--green);
-        background: var(--green-glow);
-      }
-      .upload-zone .icon {
-        font-size: 32px;
-        margin-bottom: 8px;
-      }
-      .upload-zone .title {
-        font-weight: 600;
-        margin-bottom: 4px;
-      }
-      .upload-zone .subtitle {
-        font-size: 12px;
-        color: var(--text-dim);
       }
 
       /* === MOBILE === */
@@ -2214,10 +1955,6 @@
         }
         .app {
           flex-direction: column;
-        }
-        body.sidebar-open {
-          overflow: hidden;
-          touch-action: none;
         }
         .sidebar {
           display: flex;
@@ -2302,11 +2039,6 @@
           min-width: 0;
           width: 100%;
         }
-        .grid-2,
-        .grid-3,
-        .grid-4 {
-          grid-template-columns: 1fr;
-        }
         body {
           overflow-x: hidden;
         }
@@ -2380,21 +2112,6 @@
         .activation-container {
           padding: 24px 18px;
         }
-      }
-
-      /* === REPORT CARDS === */
-      .report-card {
-        padding: 16px;
-        background: var(--bg-tertiary);
-        border-radius: 8px;
-        cursor: pointer;
-        transition: all 0.2s;
-        border: 1px solid transparent;
-      }
-      .report-card:hover {
-        border-color: var(--green);
-        background: var(--bg-card-hover);
-        transform: translateY(-2px);
       }
     </style>
   </head>
@@ -3208,7 +2925,7 @@
                         <th>Fecha</th>
                         <th>Parte</th>
                         <th>Importe</th>
-                        <th></th>
+                        <th scope="col" aria-label="Acciones">Acciones</th>
                       </tr>
                     </thead>
                     <tbody id="partesVozBody"></tbody>
@@ -3313,7 +3030,7 @@
                         <th>Kg</th>
                         <th>Lote</th>
                         <th>Obs.</th>
-                        <th></th>
+                        <th scope="col">Acciones</th>
                       </tr>
                     </thead>
                     <tbody id="animalTable"></tbody>
@@ -3570,15 +3287,18 @@
               <div class="card" style="margin-top: 15px">
                 <div class="tablewrap">
                   <table>
+                    <caption>
+                      Registros sanitarios
+                    </caption>
                     <thead>
                       <tr>
-                        <th>Fecha</th>
-                        <th>Categoría</th>
-                        <th>Tipo</th>
-                        <th>Producto</th>
-                        <th>Cant.</th>
-                        <th>Costo</th>
-                        <th></th>
+                        <th scope="col">Fecha</th>
+                        <th scope="col">Categoría</th>
+                        <th scope="col">Tipo</th>
+                        <th scope="col">Producto</th>
+                        <th scope="col">Cantidad</th>
+                        <th scope="col">Costo del tratamiento</th>
+                        <th scope="col">Acciones</th>
                       </tr>
                     </thead>
                     <tbody id="healthTable"></tbody>
@@ -3604,12 +3324,11 @@
                   <div class="value" id="hcVademecumTotal">0</div>
                 </div>
               </div>
-
               <div class="card" style="margin-top: 15px">
                 <h3>Vademécum sanitario</h3>
                 <form id="vademecumForm">
                   <div>
-                    <label>Nombre comercial</label
+                    <label for="vdNombre">Nombre comercial</label
                     ><input id="vdNombre" required />
                   </div>
                   <div>
@@ -3670,6 +3389,7 @@
                         <th>Registro SENASA</th>
                         <th>Carencia (días)</th>
                         <th>Unidad</th>
+                        <th scope="col">Acciones</th>
                       </tr>
                     </thead>
                     <tbody id="vademecumTable"></tbody>
@@ -4105,8 +3825,8 @@
                         <th>Categoría</th>
                         <th>Cabezas</th>
                         <th>Lote</th>
-                        <th>Estado</th>
-                        <th></th>
+                        <th scope="col"><span>Estado DT-e</span></th>
+                        <th scope="col">Acciones</th>
                       </tr>
                     </thead>
                     <tbody id="dteTable"></tbody>
@@ -4170,8 +3890,8 @@
                         <th>Lote</th>
                         <th>Afectados</th>
                         <th>Notificado</th>
-                        <th>Estado</th>
-                        <th></th>
+                        <th scope="col">Estado</th>
+                        <th scope="col" aria-label="Acciones">Acciones</th>
                       </tr>
                     </thead>
                     <tbody id="noticesTable"></tbody>
@@ -4429,7 +4149,7 @@
                         <th>Total</th>
                         <th>Animales</th>
                         <th>Obs.</th>
-                        <th></th>
+                        <th scope="col" aria-label="Acciones">Acciones</th>
                       </tr>
                     </thead>
                     <tbody id="feedTable"></tbody>
@@ -4633,7 +4353,7 @@
                         <th>Valor</th>
                         <th>Aplicador</th>
                         <th>Amortización</th>
-                        <th></th>
+                        <th>Acciones</th>
                       </tr>
                     </thead>
                     <tbody id="machineryTable"></tbody>
@@ -4704,7 +4424,7 @@
                         <th>Técnico</th>
                         <th>Costo</th>
                         <th>Próximo</th>
-                        <th></th>
+                        <td></td>
                       </tr>
                     </thead>
                     <tbody id="maintenanceTable"></tbody>
@@ -4782,7 +4502,7 @@
                         <th>Capacidad</th>
                         <th>Estado</th>
                         <th>Ubicación</th>
-                        <th></th>
+                        <td></td>
                       </tr>
                     </thead>
                     <tbody id="facilityTable"></tbody>
@@ -5290,7 +5010,7 @@
                         <th>Nitratos</th>
                         <th>Cu / Zn</th>
                         <th>Laboratorio</th>
-                        <th></th>
+                        <td></td>
                       </tr>
                     </thead>
                     <tbody id="efluentesAnalisisTable"></tbody>
@@ -5367,7 +5087,7 @@
                         <th>Volumen</th>
                         <th>kg N/ha</th>
                         <th>kg P/ha</th>
-                        <th></th>
+                        <td></td>
                       </tr>
                     </thead>
                     <tbody id="efluentesAplicacionesTable"></tbody>
@@ -5378,8 +5098,10 @@
                 <h3 style="margin-bottom: 10px">Destino de la mortandad</h3>
                 <form id="mortandadDestinoForm">
                   <div class="full">
-                    <label>Mortalidad registrada</label
-                    ><select id="mdMortalidad" required></select>
+                    <label>Mortalidad registrada</label>
+                    <select id="mdMortalidad" required>
+                      <option value="">Seleccionar...</option>
+                    </select>
                   </div>
                   <div>
                     <label>Fecha</label
@@ -5434,7 +5156,7 @@
                         <th>Método</th>
                         <th>Lugar / transportista</th>
                         <th>Comprobante</th>
-                        <th></th>
+                        <th>Acciones</th>
                       </tr>
                     </thead>
                     <tbody id="mortandadDestinoTable"></tbody>
@@ -5492,7 +5214,7 @@
                         <th>Kg</th>
                         <th>Transportista</th>
                         <th>Manifiesto</th>
-                        <th></th>
+                        <td></td>
                       </tr>
                     </thead>
                     <tbody id="residuosPatogenicosTable"></tbody>
@@ -5571,7 +5293,7 @@
                         <th>Perforado</th>
                         <th>Destino</th>
                         <th>Comprobante</th>
-                        <th></th>
+                        <td></td>
                       </tr>
                     </thead>
                     <tbody id="residuosEnvasesTable"></tbody>
@@ -5725,7 +5447,7 @@
                         <th>Lng</th>
                         <th>Uso</th>
                         <th>Estado</th>
-                        <th></th>
+                        <td></td>
                       </tr>
                     </thead>
                     <tbody id="geoFieldsTable"></tbody>
@@ -5768,7 +5490,9 @@
                   </div>
                   <div>
                     <label>Recurso</label
-                    ><select id="lcRecurso" required></select>
+                    ><select id="lcRecurso" required>
+                      <option value="">Seleccionar...</option>
+                    </select>
                   </div>
                   <div>
                     <label>Año de implantación</label
@@ -5841,7 +5565,7 @@
                         <th>Implantación</th>
                         <th>Coordenadas</th>
                         <th>Efluentes del año (kg/ha)</th>
-                        <th></th>
+                        <td></td>
                       </tr>
                     </thead>
                     <tbody id="lotesCultivoTable"></tbody>
@@ -5862,20 +5586,24 @@
                 <h3 style="margin-bottom: 10px">Carga del análisis</h3>
                 <form id="sueloForm">
                   <div>
-                    <label>Fecha de muestreo</label
+                    <label for="asFecha">Fecha de muestreo</label
                     ><input type="date" id="asFecha" required />
                   </div>
                   <div>
                     <label>Lote</label
-                    ><select id="asLote" required></select>
+                    ><select id="asLote" required>
+                      <option value="">Seleccionar...</option>
+                    </select>
                   </div>
                   <div>
                     <label>Laboratorio / N° de protocolo</label
                     ><input id="asLaboratorio" />
                   </div>
                   <div>
-                    <label>Cultivo a fertilizar</label
-                    ><select id="asCultivo" required></select>
+                    <label for="asCultivo">Cultivo a fertilizar</label>
+                    <select id="asCultivo" required>
+                      <option value="">Seleccionar cultivo...</option>
+                    </select>
                   </div>
                   <div>
                     <label
@@ -5987,7 +5715,7 @@
                         <th>N-NO₃</th>
                         <th>S</th>
                         <th>Recomendación</th>
-                        <th></th>
+                        <td></td>
                       </tr>
                     </thead>
                     <tbody id="sueloTable"></tbody>
@@ -6059,12 +5787,14 @@
                     ><input id="radAgronomo" required />
                   </div>
                   <div>
-                    <label>Matrícula provincial</label
-                    ><input id="radMatricula" required />
+                    <label for="radMatricula">"Matrícula provincial"</label>
+                    <input type="text" id="radMatricula" required />
                   </div>
                   <div>
-                    <label>Lote</label
-                    ><select id="radLote" required></select>
+                    <label for="radLote">Lote</label
+                    ><select id="radLote" required>
+                      <option value="">Seleccionar cultivo...</option>
+                    </select>
                   </div>
                   <div>
                     <label>Superficie (ha)</label
@@ -6148,7 +5878,7 @@
                             <th>Stock</th>
                             <th>Costo unitario</th>
                             <th>Subtotal</th>
-                            <th></th>
+                            <td></td>
                           </tr>
                         </thead>
                         <tbody id="radProductos"></tbody>
@@ -6197,7 +5927,7 @@
                         <th>Equipo</th>
                         <th>Costo</th>
                         <th>Estado</th>
-                        <th></th>
+                        <td></td>
                       </tr>
                     </thead>
                     <tbody id="radTable"></tbody>
@@ -6238,8 +5968,10 @@
                     <input type="date" id="coFecha" required />
                   </div>
                   <div>
-                    <label>Equipo</label
-                    ><select id="coEquipo" required></select>
+                    <label for="coEquipo">Equipo</label
+                    ><select id="coEquipo" required>
+                      <option value="">Seleccionar equipo...</option>
+                    </select>
                   </div>
                   <div>
                     <label>Tipo de costo</label
@@ -6335,7 +6067,7 @@
                         <th>Costo / hora</th>
                         <th>Próximo</th>
                         <th>Estado</th>
-                        <th></th>
+                        <td></td>
                       </tr>
                     </thead>
                     <tbody id="costosOperativosTable"></tbody>
@@ -6578,7 +6310,7 @@
                         <th>IVA</th>
                         <th>Proveedor / comprobante</th>
                         <th>Detalle</th>
-                        <th></th>
+                        <td></td>
                       </tr>
                     </thead>
                     <tbody id="costTable"></tbody>
@@ -6793,7 +6525,7 @@
                         <th>Tipo</th>
                         <th>Registro</th>
                         <th>Estado</th>
-                        <th></th>
+                        <th>Acciones</th>
                       </tr>
                     </thead>
                     <tbody id="boletoSenalTable"></tbody>
@@ -6814,7 +6546,7 @@
                         <th>Kg</th>
                         <th>Total</th>
                         <th>Comprobante</th>
-                        <th></th>
+                        <td></td>
                       </tr>
                     </thead>
                     <tbody id="saleTable"></tbody>
@@ -7045,7 +6777,7 @@
                         <th>Importe</th>
                         <th>Comprobante</th>
                         <th>Estado</th>
-                        <th></th>
+                        <th scope="col">Acciones</th>
                       </tr>
                     </thead>
                     <tbody id="transportTable"></tbody>
@@ -7202,7 +6934,7 @@
                         <th>Novedad</th>
                         <th>Días aus.</th>
                         <th>Vto apto</th>
-                        <th></th>
+                        <td></td>
                       </tr>
                     </thead>
                     <tbody id="rhTable"></tbody>
@@ -7577,7 +7309,7 @@
                         <th>Vencimiento</th>
                         <th>Estado</th>
                         <th>Referencia</th>
-                        <th></th>
+                        <td></td>
                       </tr>
                     </thead>
                     <tbody id="financeTable"></tbody>
@@ -8641,7 +8373,7 @@
                         <th>Vigencia</th>
                         <th>Fuente</th>
                         <th>Estado</th>
-                        <th></th>
+                        <td></td>
                       </tr>
                     </thead>
                     <tbody id="normativaPropuestasTable"></tbody>
@@ -8654,7 +8386,7 @@
                         <th>Fuente oficial vigilada</th>
                         <th>Último control</th>
                         <th>Estado</th>
-                        <th></th>
+                        <td></td>
                       </tr>
                     </thead>
                     <tbody id="normativaFuentesTable"></tbody>
@@ -8720,7 +8452,7 @@
                         <th>Vigencia</th>
                         <th>Tope para informar</th>
                         <th>Pendientes de informar</th>
-                        <th></th>
+                        <td></td>
                       </tr>
                     </thead>
                     <tbody id="caeaTable"></tbody>
@@ -8866,7 +8598,7 @@
                       <tr>
                         <th>Nombre</th>
                         <th>Perfil</th>
-                        <th></th>
+                        <td></td>
                       </tr>
                     </thead>
                     <tbody id="installedRolesRows"></tbody>
@@ -11223,17 +10955,20 @@
           return "<p>Sin\x20datos\x20para\x20mostrar.</p>";
         const _0x35eb8f = _0x494ffc["slice"](0x0, 0x8),
           _0x552c3f = _0x37b6b4[_0x22148c(0x4c6)]
-            [
-              _0x22148c(0x637)
-            ]((_0x74ba85) => "<th>" + esc(_0x74ba85[_0x22148c(0xe8)]) + "</th>")
+            [_0x22148c(0x637)](
+              (_0x74ba85) => "<th>" + esc(_0x74ba85[_0x22148c(0xe8)]) + "</th>",
+            )
             ["join"](""),
           _0x266c6a = _0x35eb8f[_0x22148c(0x637)](
             (_0x4fa192) =>
               "<tr>" +
               _0x37b6b4[_0x22148c(0x4c6)]
-                [
-                  _0x22148c(0x637)
-                ]((_0xd5ec34) => _0x22148c(0x3c7) + esc(_0x4fa192[_0xd5ec34[_0x22148c(0x283)]]) + _0x22148c(0x331))
+                [_0x22148c(0x637)](
+                  (_0xd5ec34) =>
+                    _0x22148c(0x3c7) +
+                    esc(_0x4fa192[_0xd5ec34[_0x22148c(0x283)]]) +
+                    _0x22148c(0x331),
+                )
                 ["join"]("") +
               _0x22148c(0x433),
           )["join"]("");
@@ -13223,9 +12958,9 @@
                 _0x33c4ac = _0x4368ce
                   ? new Set(
                       (await all(_0x2a90e3))
-                        [
-                          _0x5451a8(0x637)
-                        ]((_0x2b7dfb) => _0x2b7dfb[_0x5451a8(0x2ec)])
+                        [_0x5451a8(0x637)](
+                          (_0x2b7dfb) => _0x2b7dfb[_0x5451a8(0x2ec)],
+                        )
                         [_0x5451a8(0x16e)](Boolean),
                     )
                   : null;
@@ -16651,9 +16386,11 @@
               _0x72b59b[_0x1d6310(0x3e5)] <= 0x1e,
           ),
           _0x36b3d3 = [..._0x9bbfc3, ..._0x3e8e4b]
-            [
-              _0x1d6310(0x598)
-            ]((_0xe4b012, _0x25da8b) => (_0xe4b012["daysToExpire"] ?? 0x270f) - (_0x25da8b[_0x1d6310(0x3e5)] ?? 0x270f))
+            [_0x1d6310(0x598)](
+              (_0xe4b012, _0x25da8b) =>
+                (_0xe4b012["daysToExpire"] ?? 0x270f) -
+                (_0x25da8b[_0x1d6310(0x3e5)] ?? 0x270f),
+            )
             ["slice"](0x0, 0x8);
         if ($(_0x1d6310(0x3ea)))
           $(_0x1d6310(0x3ea))[_0x1d6310(0x541)] = String(
@@ -16756,9 +16493,9 @@
             "</b></div>",
         )[_0x1d6310(0x54d)]("");
         const _0x20f5af = [..._0x42052f]
-          [
-            _0x1d6310(0x598)
-          ]((_0x1cd208, _0x554ee2) => _0x554ee2[_0x1d6310(0x18c)]["localeCompare"](_0x1cd208["fecha"]))
+          [_0x1d6310(0x598)]((_0x1cd208, _0x554ee2) =>
+            _0x554ee2[_0x1d6310(0x18c)]["localeCompare"](_0x1cd208["fecha"]),
+          )
           [_0x1d6310(0x365)](0x0, 0x8);
         $(_0x1d6310(0x600))[_0x1d6310(0x279)] = _0x20f5af[_0x1d6310(0x637)](
           (_0x1ce3df) =>
@@ -17951,9 +17688,9 @@
                 },
               );
             L[_0x344efb(0x2b3)]
-              [
-                "layers"
-              ]({ Satelital: _0x3117c9, Calles: _0x30bb54 }, null, { position: _0x344efb(0x5e1) })
+              ["layers"]({ Satelital: _0x3117c9, Calles: _0x30bb54 }, null, {
+                position: _0x344efb(0x5e1),
+              })
               [_0x344efb(0x1dc)](_0x3526e4);
           })(geoMapInstance),
           (geoMapLayer = L[_0x594abc(0x3bb)]()["addTo"](geoMapInstance)));
@@ -19790,9 +19527,9 @@
       if (p75b5eb_0x54fb1f(0x113) in navigator)
         navigator[p75b5eb_0x54fb1f(0x113)]
           [p75b5eb_0x54fb1f(0x114)](p75b5eb_0x54fb1f(0x116))
-          [
-            p75b5eb_0x54fb1f(0x115)
-          ]((_0x51d826) => console["warn"](p75b5eb_0x54fb1f(0x118), _0x51d826));
+          [p75b5eb_0x54fb1f(0x115)]((_0x51d826) =>
+            console["warn"](p75b5eb_0x54fb1f(0x118), _0x51d826),
+          );
       function p75b5eb_0x271f() {
         var _0x451564 = [
           "3DZrPWH",
@@ -19816,6 +19553,7 @@
         return p75b5eb_0x271f();
       }
     </script>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script src="./pampa-privacy-popup.js?v=sin-instalar"></script>
     <script
       src="vendor/pampa-seat-control.js"
