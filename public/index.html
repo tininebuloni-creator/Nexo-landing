@@ -8,7 +8,9 @@
       name="facebook-domain-verification"
       content="mjb338ssndou20y9dxczg17huibnrq" />
     <meta property="og:url" content="https://solucioneseningenieria.com.ar/" />
+
     <link rel="canonical" href="https://solucioneseningenieria.com.ar/" />
+
     <meta property="og:type" content="website" />
     <meta property="og:title" content="PAMPA N | Software Agronómico" />
     <meta property="og:description" content="Sistemas de gran envergadura diseñados para responder en el lote sin interrupciones." />
@@ -20,6 +22,7 @@
 
     <link rel="icon" type="image/png" href="/logo2.png?v=sm" />
     <link rel="apple-touch-icon" href="/logo2.png?v=sm" />
+
     <!-- Agrega preconexión antes de la fuente para acelerar la descarga -->
 <link rel="preconnect" href="https://googleapis.com">
 <link rel="preconnect" href="https://gstatic.com" crossorigin>
@@ -27,6 +30,8 @@
 <!-- Carga la fuente sin bloquear el renderizado (reemplaza el href por el de tu fuente actual) -->
 <link rel="stylesheet" href="https://googleapis.com" media="print" onload="this.media='all'">
 
+
+    <link rel="stylesheet" href="/styles.css">
 
     <style>
       /* Inyección de tus variables de diseño */
@@ -323,7 +328,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
+      rel="stylesheet" media="print" onload="this.media='all'"
     />
 
     <!-- Tailwind CSS CDN -->
@@ -879,7 +884,11 @@
             </div>
           </div>
 
+
             <!-- PAMPAGANADERIA ERP -->
+=======
+      <!-- PAMPAGANADERIA ERP -->
+>>>>>>> 3bd1ef8b (Reemplazar CDN de Tailwind por CSS compilado y optimizar carga)
 
           <div
             class="bg-[#1e2433] border border-[#2d3548] rounded-xl overflow-hidden hover:border-amber-500 hover:-translate-y-1 transition duration-300"
@@ -994,7 +1003,11 @@
             </div>
           </div>
 
+
         
+=======
+    
+>>>>>>> 3bd1ef8b (Reemplazar CDN de Tailwind por CSS compilado y optimizar carga)
 
           <!-- PAMPACOOP -->
 
@@ -1501,7 +1514,7 @@
       }
     </script>
 
-    <script src="documentos/catalogo.js?v=20261012"></script>
+    <script src="documentos/catalogo.js?v=20261012" defer></script>
     <script>
       const documentosBiblioteca = window.DOCUMENTOS_BIBLIOTECA || [];
 
