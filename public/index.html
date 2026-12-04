@@ -20,6 +20,13 @@
 
     <link rel="icon" type="image/png" href="/logo2.png?v=sm" />
     <link rel="apple-touch-icon" href="/logo2.png?v=sm" />
+    <!-- Agrega preconexión antes de la fuente para acelerar la descarga -->
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+
+<!-- Carga la fuente sin bloquear el renderizado (reemplaza el href por el de tu fuente actual) -->
+<link rel="stylesheet" href="https://googleapis.com" media="print" onload="this.media='all'">
+
 
     <style>
       /* Inyección de tus variables de diseño */
