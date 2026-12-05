@@ -1,6 +1,6 @@
 // functions/api/activar-licencia.js
 const PUBLIC_KEY_PEM = `-----BEGIN PUBLIC KEY-----
-...pega aquí el contenido de packages/core-licensing/security/license-public-key.js...
+MCowBQYDK2VwAyEAq7tUZMWSHD1Q36bRapLV6adFdCUzm9mwrV94npOEW3c=
 -----END PUBLIC KEY-----`;
 
 const corsHeaders = {
