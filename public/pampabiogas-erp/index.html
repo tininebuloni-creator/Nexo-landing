@@ -42,7 +42,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="PampaGanaderia">
-<link rel="apple-touch-icon" href="logo2.png">
+<link rel="apple-touch-icon" href="logo2.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
@@ -431,7 +431,7 @@
 	<body>
 		<div class="app">
 			<aside class="sidebar">
-				<div class="brand"><img class="brand-logo" src="../../logo2.png" alt="PampaN_SIA" /><div class="brand-copy"><strong>Pampa Biogas</strong></div></div>
+				<div class="brand"><img class="brand-logo" src="../../logo2.webp" alt="PampaN_SIA" /><div class="brand-copy"><strong>Pampa Biogas</strong></div></div>
 				<button class="company-link active" type="button" data-module="summary"><span class="nav-icon">⌂</span> Resumen</button>
 				<section class="plant-navigation" aria-label="Empresa y digestor">
 					<p class="eyebrow">Empresa / digestor</p>
@@ -2114,11 +2114,11 @@
 					if (offlineStatus) offlineStatus.textContent = 'El guardado de mapas offline requiere abrir esta app desde HTTPS o localhost.';
 				}
 				const baseLayers = {
-					'OpenStreetMap': window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+					'OpenStreetMap': window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.webp', {
 						attribution: '&copy; OpenStreetMap contributors',
 						maxZoom: 19,
 					}),
-					'Relieve (OpenTopoMap)': window.L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+					'Relieve (OpenTopoMap)': window.L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.webp', {
 						attribution: 'Map data: &copy; OpenStreetMap contributors, SRTM | Map style: &copy; OpenTopoMap (CC-BY-SA)',
 						maxZoom: 17,
 					}),

@@ -78,18 +78,10 @@
 }
 
 .logo-icon--pampa-corner {
-  background-image: url("./logo-sm-esquina.png");
+  background-image: url("./logo-sm-esquina.webp");
   background-image: image-set(
     url("./logo-sm-esquina.webp") type("image/webp"),
-    url("./logo-sm-esquina.png") type("image/png")
-  );
-}
-
-.logo-icon--pampa-inline {
-  background-image: url("./logo-sm-superindice.png");
-  background-image: image-set(
-    url("./logo-sm-superindice.webp") type("image/webp"),
-    url("./logo-sm-superindice.png") type("image/png")
+    url("./logo-sm-esquina.webp") type("image/png")
   );
 }
 

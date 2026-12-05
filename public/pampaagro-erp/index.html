@@ -68,7 +68,7 @@
     />
     <meta name="apple-mobile-web-app-title" content="PampaAgropecuario" />
 
-    <link rel="apple-touch-icon" href="logo2.png" />
+    <link rel="apple-touch-icon" href="logo2.webp" />
     <link rel="stylesheet" href="pampa-brand.css" />
     <link rel="stylesheet" href="vendor/fonts/fonts.css" />
     <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
@@ -180,7 +180,7 @@
       .logo-icon {
         width: 140px;
         height: 140px;
-        background: url("logo2.png") center/contain no-repeat;
+        background: url("logo2.webp") center/contain no-repeat;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -269,7 +269,7 @@
         width: 480px;
         height: 280px;
         background-color: transparent;
-        background-image: url("logo2.png");
+        background-image: url("logo2.webp");
         background-position: center;
         background-repeat: no-repeat;
         background-size: contain;
@@ -1351,7 +1351,7 @@
       .activation-logo {
         width: 120px;
         height: 120px;
-        background: url("logo2.png") center/contain no-repeat;
+        background: url("logo2.webp") center/contain no-repeat;
         margin: 0 auto 20px;
       }
 
@@ -3118,7 +3118,7 @@
                       <input
                         id="pampaIAFile"
                         type="file"
-                        accept=".pdf,.png,.jpg,.jpeg"
+                        accept=".pdf,.png,.jpg,.webp"
                         style="display: none"
                         onchange="pampaIAProcessDocument(this.files[0])"
                       />
@@ -28139,7 +28139,7 @@
             if (!blob) return;
             const file = new File(
               [blob],
-              "foto-camara-" + Date.now() + ".jpg",
+              "foto-camara-" + Date.now() + ".webp",
               { type: "image/jpeg" },
             );
             cerrarPampaIACamera();
@@ -29244,7 +29244,7 @@
           },
         ).addTo(mapaLotes);
         const capaCalles = L.tileLayer(
-          "https://a.tile.openstreetmap.org/{z}/{x}/{y}.png",
+          "https://a.tile.openstreetmap.org/{z}/{x}/{y}.webp",
           {
             attribution: "© OpenStreetMap contributors",
             maxZoom: 19,
@@ -30627,7 +30627,7 @@
         const evidence = {
           id: makeRadEvidenceId(),
           file,
-          nombre: file.name || "evidencia.jpg",
+          nombre: file.name || "evidencia.webp",
           tipo: file.type || "application/octet-stream",
           bytes: Number(file.size || 0),
           sha256: await hashRadEvidence(file),
@@ -30751,7 +30751,7 @@
           },
         ];
         for (const item of evidence) {
-          const safeName = String(item.nombre || "evidencia.jpg").replace(
+          const safeName = String(item.nombre || "evidencia.webp").replace(
             /[^a-zA-Z0-9._-]/g,
             "_",
           );
