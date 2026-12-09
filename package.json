@@ -291,7 +291,9 @@
     "dist": "node scripts/build-dist.js",
     "dist:signed": "node scripts/build-dist.js --signed",
     "dist:no-obfuscate": "node scripts/build-dist.js --no-obfuscate",
-    "dist:final": "node scripts/build-dist.js"
+    "dist:final": "node scripts/build-dist.js",
+    "deploy": "robocopy public _deploy_tmp /E /XD packs /XF *.zip *.exe & npx wrangler pages deploy _deploy_tmp --project-name=nexo-landing --commit-dirty=true && rmdir /s /q _deploy_tmp"
+    
   },
   "keywords": [],
   "author": "",

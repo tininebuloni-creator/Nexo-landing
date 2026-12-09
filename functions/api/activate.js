@@ -2,6 +2,20 @@ const PUBLIC_KEY_PEM = `-----BEGIN PUBLIC KEY-----
 MCowBQYDK2VwAyEAq7tUZMWSHD1Q36bRapLV6adFdCUzm9mwrV94npOEW3c=
 -----END PUBLIC KEY-----`;
 
+const CORS_HEADERS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type'
+};
+
+function jsonResponse(data, status = 200) {
+  return Response.json(data, { status, headers: CORS_HEADERS });
+}
+
+export async function onRequestOptions() {
+  return new Response(null, { status: 204, headers: CORS_HEADERS });
+}
+
 function decodeBase64Url(value) {
   const base64 = String(value).replace(/-/g, '+').replace(/_/g, '/');
   const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, '=');
@@ -29,16 +43,16 @@ export async function onRequestPost({ request, env }) {
   try {
     const { token, deviceId, product } = await request.json();
     if (!token || !deviceId) {
-      return Response.json({ ok: false, error: 'MISSING_PARAMS' }, { status: 400 });
+      return jsonResponse({ ok: false, error: 'MISSING_PARAMS' }, 400);
     }
 
     const payload = await verifyPampaToken(token);
     if (!payload || !payload.licenseId) {
-      return Response.json({ ok: false, error: 'INVALID_SIGNATURE' }, { status: 401 });
+      return jsonResponse({ ok: false, error: 'INVALID_SIGNATURE' }, 401);
     }
 
     if (product && payload.product !== product) {
-      return Response.json({ ok: false, error: 'PRODUCT_MISMATCH' }, { status: 403 });
+      return jsonResponse({ ok: false, error: 'PRODUCT_MISMATCH' }, 403);
     }
 
     const kvKey = `license:${payload.licenseId}`;
@@ -54,12 +68,12 @@ export async function onRequestPost({ request, env }) {
     };
 
     if (record.status === 'revoked') {
-      return Response.json({ ok: false, error: 'LICENSE_REVOKED' }, { status: 403 });
+      return jsonResponse({ ok: false, error: 'LICENSE_REVOKED' }, 403);
     }
 
     const effectiveExpiry = record.expiresAt || payload.expiresAt;
     if (new Date(`${effectiveExpiry}T23:59:59Z`) < new Date()) {
-      return Response.json({ ok: false, error: 'LICENSE_EXPIRED', expiresAt: effectiveExpiry }, { status: 403 });
+      return jsonResponse({ ok: false, error: 'LICENSE_EXPIRED', expiresAt: effectiveExpiry }, 403);
     }
 
     const devices = Array.isArray(record.devices) ? record.devices : [];
@@ -67,12 +81,12 @@ export async function onRequestPost({ request, env }) {
 
     if (!devices.includes(deviceId)) {
       if (maxUsers !== -1 && devices.length >= maxUsers) {
-        return Response.json({
+        return jsonResponse({
           ok: false,
           error: 'MAX_DEVICES_REACHED',
           maxUsers,
           activeDevices: devices.length
-        }, { status: 403 });
+        }, 403);
       }
       devices.push(deviceId);
       record.devices = devices;
@@ -80,7 +94,7 @@ export async function onRequestPost({ request, env }) {
       await env.LICENSE_ACTIVATIONS.put(kvKey, JSON.stringify(record));
     }
 
-    return Response.json({
+    return jsonResponse({
       ok: true,
       licenseId: payload.licenseId,
       product: payload.product,
@@ -88,8 +102,8 @@ export async function onRequestPost({ request, env }) {
       maxUsers,
       expiresAt: effectiveExpiry,
       activeDevices: devices.length
-    });
+    }, 200);
   } catch {
-    return Response.json({ ok: false, error: 'INTERNAL_ERROR' }, { status: 500 });
+    return jsonResponse({ ok: false, error: 'INTERNAL_ERROR' }, 500);
   }
 }
