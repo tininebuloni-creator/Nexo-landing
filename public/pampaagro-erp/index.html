@@ -19,7 +19,7 @@
 
     <link rel="apple-touch-icon" href="logo2.webp" />
     <link rel="stylesheet" href="pampa-brand.css" />
-    <link rel="stylesheet" href="vendor/fonts/fonts.css" />
+    <link rel="stylesheet" href="vendor/fonts/fonts.css" media="print" onload="this.media='all'" />
     <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
     <link rel="preload" as="image" href="logo2.webp" fetchpriority="high" />
 
@@ -32639,149 +32639,7 @@
         </p>
       </div>
     </div>
-    <script>
-      /* PAMPAAGRO V14 - CONFIGURACION PAMPAIA FUNCIONAL */
-      (function () {
-        function el(id) {
-          return document.getElementById(id);
-        }
-        function cfg() {
-          try {
-            return JSON.parse(
-              localStorage.getItem("pampaAgroV9Services") || "{}",
-            );
-          } catch (e) {
-            return {};
-          }
-        }
-        function save(c) {
-          localStorage.setItem("pampaAgroV9Services", JSON.stringify(c));
-        }
-        function device() {
-          let id = localStorage.getItem("pampaAgroDeviceId");
-          if (!id) {
-            id =
-              window.crypto && crypto.randomUUID
-                ? crypto.randomUUID()
-                : "dev-" + Date.now();
-            localStorage.setItem("pampaAgroDeviceId", id);
-          }
-          return id;
-        }
-        window.pampaV10OpenConfig = function () {
-          const o = el("pampaV10Overlay");
-          if (!o) {
-            alert("No se encontró la configuración de PampaIA.");
-            return;
-          }
-          o.style.display = "flex";
-          o.style.alignItems = "center";
-          o.style.justifyContent = "center";
-          window.pampaV10Load();
-        };
-        window.pampaV10CloseConfig = function () {
-          const o = el("pampaV10Overlay");
-          if (o) o.style.display = "none";
-        };
-        window.pampaV10Load = function () {
-          const c = cfg();
-          if (el("pv10SyncUrl")) el("pv10SyncUrl").value = c.syncUrl || "";
-          if (el("pv10AIUrl")) el("pv10AIUrl").value = c.aiUrl || "";
-          if (el("pv10AIMode")) el("pv10AIMode").value = c.aiMode || "server";
-          if (el("pv10DeviceId")) el("pv10DeviceId").value = device();
-          window.pampaV10RefreshDevice();
-        };
-        window.pampaV10Save = function () {
-          save({
-            syncUrl: el("pv10SyncUrl") ? el("pv10SyncUrl").value.trim() : "",
-            aiUrl: el("pv10AIUrl") ? el("pv10AIUrl").value.trim() : "",
-            aiMode: el("pv10AIMode") ? el("pv10AIMode").value : "server",
-          });
-          if (el("pv10SyncStatus"))
-            el("pv10SyncStatus").textContent =
-              "✓ Configuración de PampaIA guardada.";
-          if (el("pv10AIStatus"))
-            el("pv10AIStatus").textContent =
-              "✓ Configuración de PampaIA guardada.";
-        };
-        window.pampaV10TestSync = async function () {
-          const box = el("pv10SyncStatus"),
-            input = el("pv10SyncUrl"),
-            c = cfg();
-          const u = (c.syncUrl || (input ? input.value.trim() : "")).replace(
-            /\/+$/,
-            "",
-          );
-          if (!u) {
-            box.textContent = "⚠️ Configurá primero la URL de sincronización.";
-            return;
-          }
-          if (!navigator.onLine) {
-            box.textContent = "⚡ Estás offline. La prueba requiere conexión.";
-            return;
-          }
-          box.textContent = "🔄 Probando conexión…";
-          try {
-            const r = await fetch(u + "/health", { cache: "no-store" });
-            box.textContent = r.ok
-              ? "🟢 API de sincronización disponible."
-              : "🟠 HTTP " + r.status + ".";
-          } catch (e) {
-            box.textContent = "🔴 No se pudo conectar: " + e.message;
-          }
-        };
-        window.pampaV10TestAI = async function () {
-          const box = el("pv10AIStatus"),
-            input = el("pv10AIUrl"),
-            c = cfg();
-          const u = (c.aiUrl || (input ? input.value.trim() : "")).replace(
-            /\/+$/,
-            "",
-          );
-          if (!u) {
-            box.textContent = "⚠️ Configurá primero el endpoint de PampaIA.";
-            return;
-          }
-          if (!navigator.onLine) {
-            box.textContent = "⚡ Estás offline. La prueba requiere conexión.";
-            return;
-          }
-          box.textContent = "🔄 Probando PampaIA…";
-          try {
-            const r = await fetch(u + "/health", { cache: "no-store" });
-            box.textContent = r.ok
-              ? "🟢 Servicio PampaIA disponible."
-              : "🟠 HTTP " + r.status + ".";
-          } catch (e) {
-            box.textContent = "🔴 No se pudo conectar: " + e.message;
-          }
-        };
-        window.pampaV10RefreshDevice = function () {
-          const box = el("pv10DevStatus");
-          if (!box) return;
-          const pending =
-            (window.pampaOffline && Number(window.pampaOffline.pending)) || 0;
-          box.textContent = navigator.onLine
-            ? pending
-              ? "🟠 Online · " + pending + " pendientes"
-              : "🟢 Online · listo para sincronizar"
-            : "⚡ Offline · " + pending + " pendientes";
-        };
-        window.pampaV10Tab = function (tab) {
-          ["sync", "ai", "dev"].forEach(function (k) {
-            const a = el("pv10s" + k.charAt(0).toUpperCase() + k.slice(1));
-            const b = el("pv10t" + k.charAt(0).toUpperCase() + k.slice(1));
-            if (a) a.classList.toggle("active", k === tab);
-            if (b) b.classList.toggle("active", k === tab);
-          });
-        };
-        document.addEventListener("DOMContentLoaded", function () {
-          window.pampaV10Load();
-        });
-        window.addEventListener("online", window.pampaV10RefreshDevice);
-        window.addEventListener("offline", window.pampaV10RefreshDevice);
-      })();
-    </script>
+   
     <script>
       /* === PAMPAAGRO V11: PAMPAIA COMO SECCIÓN COMPLETA === */
       (function () {
@@ -32949,41 +32807,171 @@
       })();
     </script>
 
-    <script src="js/pampaia-source.js?v=pampaia-published-7"></script>
-    <script src="js/pampa-seat-control.js" data-product="pampa-agro"></script>
-    <script>
+   <script>
+      /* === PAMPAAGRO V11: PAMPAIA COMO SECCIÓN COMPLETA === */
       (function () {
-        // 🔍 1. Revisar automáticamente si la URL viene desde el catálogo web como Trial
-        const urlParams = new URLSearchParams(window.location.search);
-        const esModoTrial = urlParams.get("modo") === "trial";
-        const diasConfigurados = TRIAL_DAYS; // fijo: no se lee de la URL (los días los controla el sistema de licencias)
+        let lastDocument = null;
 
-        if (esModoTrial) {
-          console.log(
-            `🚀 Modo Trial Automatizado Activado por ${diasConfigurados} días.`,
-          );
-
-          // 🛡️ 2. Forzar cartel de privacidad y el cartel azul en la interfaz
-          document.body.classList.add("modo-trial-activo");
-
-          // 💾 3. Automatizar la limpieza: Si es la primera vez, guardar el inicio en localStorage
-          //    (no sessionStorage: así no se reinicia la cuenta de días al cerrar el navegador)
-          if (!localStorage.getItem("pampa_trial_init")) {
-            localStorage.setItem(
-              "pampa_trial_init",
-              sessionStorage.getItem("pampa_trial_init") ||
-                new Date().toISOString(),
-            );
-          }
-
-          // Guardar los días para que tu cartel azul existente los muestre dinámicamente
-          window.PampaTrialDiasRestantes = diasConfigurados;
+        function addChat(text, type) {
+          const box = document.getElementById("piaChat");
+          const div = document.createElement("div");
+          div.className =
+            "pia-msg " + (type === "user" ? "pia-user" : "pia-ai");
+          div.innerHTML =
+            (type === "user"
+              ? "<strong>Vos:</strong> "
+              : "<strong>PampaIA:</strong> ") +
+            String(text).replace(/</g, "&lt;");
+          box.appendChild(div);
+          box.scrollTop = box.scrollHeight;
         }
+        function history(text) {
+          const h = document.getElementById("piaHistory");
+          if (
+            h.querySelector(".pia-history-item")?.textContent ===
+            "Sin operaciones recientes."
+          )
+            h.innerHTML = "";
+          const d = document.createElement("div");
+          d.className = "pia-history-item";
+          d.textContent = new Date().toLocaleString() + " · " + text;
+          h.prepend(d);
+        }
+
+        window.pampaIAOpenFull = function () {
+          document.getElementById("pampaIAFullSection").style.display = "block";
+        };
+        window.pampaIACloseFull = function () {
+          document.getElementById("pampaIAFullSection").style.display = "none";
+        };
+        window.pampaIAQuick = function (q) {
+          document.getElementById("piaQuestion").value = q;
+          pampaIASend();
+        };
+        window.pampaIASend = async function () {
+          const input = document.getElementById("piaQuestion"),
+            q = input.value.trim();
+          if (!q) return;
+          addChat(q, "user");
+          input.value = "";
+          const c = (() => {
+            try {
+              return JSON.parse(
+                localStorage.getItem("pampaAgroV9Services") || "{}",
+              );
+            } catch (e) {
+              return {};
+            }
+          })();
+          if (window.PampaIAAdapter?.responder) {
+            const r = window.PampaIAAdapter.responder(q);
+            addChat(
+              String(r.texto || "").replace(/[*_]/g, "") +
+                (r.nota ? "\n\n" + String(r.nota).replace(/[*_]/g, "") : ""),
+              "ai",
+            );
+            document
+              .querySelector("#piaChat .pia-msg:last-child")
+              ?.style.setProperty("white-space", "pre-line");
+            history("Consulta: " + q);
+            return;
+          }
+          if (c.aiUrl && navigator.onLine && window.pampaServices?.ai) {
+            addChat("Estoy consultando PampaIA…", "ai");
+            try {
+              const r = await pampaServices.ai("consultar_erp", {
+                question: q,
+              });
+              addChat(r.result?.text || r.text || "Consulta procesada.", "ai");
+              history("Consulta: " + q);
+              return;
+            } catch (e) {}
+          }
+          addChat(
+            "La consulta queda preparada para procesarse con la IA configurada. Si estás offline, puedo mantener la solicitud local hasta recuperar conexión.",
+            "ai",
+          );
+          history("Consulta offline: " + q);
+        };
+        window.pampaIAVoice = function () {
+          const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SR) {
+            addChat("El navegador no dispone de reconocimiento de voz.", "ai");
+            return;
+          }
+          const r = new SR();
+          r.lang = "es-AR";
+          r.interimResults = false;
+          r.onresult = (e) => {
+            document.getElementById("piaQuestion").value =
+              e.results[0][0].transcript;
+            pampaIASend();
+          };
+          r.onerror = () =>
+            addChat(
+              "No pude tomar el dictado. Verificá el permiso del micrófono.",
+              "ai",
+            );
+          r.start();
+        };
+        window.pampaIAAnalyzeDocument = function (file) {
+          if (!file) return;
+          lastDocument = file;
+          document.getElementById("piaDocResult").style.display = "block";
+          // Demo-safe extraction placeholders: the real OCR/AI endpoint can replace these.
+          document.getElementById("piaProveedor").textContent =
+            "Pendiente de OCR/IA";
+          document.getElementById("piaCUIT").textContent = "Pendiente";
+          document.getElementById("piaFecha").textContent = "Pendiente";
+          document.getElementById("piaNumero").textContent = "Pendiente";
+          document.getElementById("piaIVA").textContent = "Pendiente";
+          document.getElementById("piaTotal").textContent = "Pendiente";
+          document.getElementById("piaConcepto").textContent = file.name;
+          document.getElementById("piaVencimiento").textContent = "Pendiente";
+          history("Documento cargado: " + file.name);
+        };
+        window.pampaIAConfirmDocument = function () {
+          if (!lastDocument) return;
+          const action = document.getElementById("piaActionList");
+          action.innerHTML =
+            '<div class="pia-msg pia-ai"><strong>Acción propuesta:</strong> registrar documento en el ERP.<br><br><button class="btn btn-primary" onclick="pampaIAExecuteDocument()">✓ Confirmar y ejecutar</button></div>';
+        };
+        window.pampaIARejectDocument = function () {
+          lastDocument = null;
+          document.getElementById("piaDocResult").style.display = "none";
+          history("Documento cancelado");
+        };
+        window.pampaIAExecuteDocument = async function () {
+          const payload = {
+            fileName: lastDocument?.name || "",
+            confirmedAt: new Date().toISOString(),
+          };
+          if (window.pampaOfflineChange)
+            await pampaOfflineChange("documento_ia_confirmado", payload);
+          document.getElementById("piaActionList").innerHTML =
+            '<div class="pia-msg pia-ai">✅ Operación registrada localmente y enviada a la cola Offline First.</div>';
+          history("Documento confirmado y en cola de sincronización");
+          lastDocument = null;
+        };
+
+        // Try to hook existing navigation buttons by text without changing the rest of the ERP.
+        document.addEventListener("DOMContentLoaded", () => {
+          document.querySelectorAll("button,a").forEach((el) => {
+            const t = (el.textContent || "").trim();
+            if (/PampaIA|Pampa AI/i.test(t) && !el.id.includes("Config")) {
+              el.addEventListener(
+                "click",
+                (e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  pampaIAOpenFull();
+                },
+                true,
+              );
+            }
+          });
+        });
       })();
     </script>
-    <!-- 🟢 TU SCRIPT MODULAR DE SEGUIMIENTO (Espera a que 'L' exista y arranca) -->
-    <script src="vendor/leaflet/leaflet-map.js"></script>
-    <!-- 🟦 Panel de trial: guardar/continuar progreso local dentro de los 10 días -->
-    <script src="./boletin-oficial.browser.js"></script>
   </body>
 </html>
