@@ -21,6 +21,8 @@
     <link rel="stylesheet" href="pampa-brand.css" />
     <link rel="stylesheet" href="vendor/fonts/fonts.css" />
     <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+    <link rel="preload" as="image" href="logo2.webp" fetchpriority="high" />
+
 
     <script id="pampa-web-trial-guard">
       const _loadedScripts = {};
@@ -286,18 +288,29 @@
         height: 100%;
       }
       .empresa-portada-logo {
-        width: 480px;
-        height: 280px;
-        background-color: transparent;
-        background-image: url("logo2.webp");
-        background-position: center;
-        background-repeat: no-repeat;
-        background-size: contain;
-        border-radius: 0;
-        flex-shrink: 0;
-        border: none;
-      }
-      .empresa-portada-info {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  aspect-ratio: 480 / 280;
+  background-color: transparent;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  border-radius: 0;
+  flex-shrink: 0;
+  border: none;
+}
+
+.empresa-portada .empresa-portada-logo {
+  background-image: var(--logo-empresa-img, url("logo2.webp"), var(--logo-empresa-generico)) !important;
+}
+
+    
+
+    
+
+
+        .empresa-portada-info {
         flex: 1;
         min-width: 260px;
         text-align: center;
@@ -2806,7 +2819,14 @@
               <div class="dashboard-empresa-col">
                 <div class="empresa-portada" id="empresaPortada">
                   <div class="empresa-portada-content">
-                    <div class="empresa-portada-logo"></div>
+                    <img
+          src="logo2.webp"
+          alt="Pampa Agropecuario ERP"
+          width="480"
+          height="280"
+          fetchpriority="high"
+          class="empresa-portada-logo"
+        />
                     <div class="empresa-portada-info">
                       <div
                         class="empresa-portada-nombre"
