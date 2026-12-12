@@ -10,9 +10,44 @@
     <meta property="og:description" content="Administrá campañas agrícolas, costos, insumos y maquinaria en un solo sistema ERP." />
     <meta property="og:url" content="https://solucioneseningenieria.com.ar/pampaagro-erp/" />
     <meta property="og:type" content="website" />
-</head>
+
+      <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#f59e0b" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+    <meta name="apple-mobile-web-app-title" content="PampaAgropecuario" />
+
+    <link rel="apple-touch-icon" href="logo2.webp" />
+    <link rel="stylesheet" href="pampa-brand.css" />
+    <link rel="stylesheet" href="vendor/fonts/fonts.css" />
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
 
     <script id="pampa-web-trial-guard">
+      const _loadedScripts = {};
+      window.loadScriptOnce = function (src) {
+        if (_loadedScripts[src]) return _loadedScripts[src];
+        _loadedScripts[src] = new Promise((resolve, reject) => {
+          const s = document.createElement("script");
+          s.src = src;
+          s.async = true;
+          s.onload = resolve;
+          s.onerror = () => reject(new Error("Error cargando: " + src));
+          document.head.appendChild(s);
+        });
+        return _loadedScripts[src];
+      };
+
+      window.loadCssOnce = function (href) {
+        if (document.querySelector(`link[href="${href}"]`)) return;
+        const l = document.createElement("link");
+        l.rel = "stylesheet";
+        l.href = href;
+        document.head.appendChild(l);
+      };
+
+      window.PAMPA_LICENSE_STORAGE_KEY = "nexoAgroLicense";
+
+      
       (function () {
         try {
           const url = new URL(window.location.href);
@@ -31,10 +66,8 @@
         }
       })();
     </script>
+    
     <script src="pampa-trial-guard.js"></script>
-    <script>
-      window.PAMPA_LICENSE_STORAGE_KEY = "nexoAgroLicense"; // licencia de esta app (las apps web comparten dominio)
-    </script>
     <script id="pampa-agro-datos-ajenos">
       // En la web, PampaGanadería guardaba sus datos en esta misma clave (mismo dominio). Si lo que
       // hay tiene forma de datos de Ganadería ("equipos" y sin módulos agrícolas), no es de Agro:
@@ -59,33 +92,20 @@
       })();
     </script>
 
-    <!-- PWA Meta Tags -->
-    <meta name="theme-color" content="#f59e0b" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta
-      name="apple-mobile-web-app-status-bar-style"
-      content="black-translucent"
-    />
-    <meta name="apple-mobile-web-app-title" content="PampaAgropecuario" />
-
-    <link rel="apple-touch-icon" href="logo2.webp" />
-    <link rel="stylesheet" href="pampa-brand.css" />
-    <link rel="stylesheet" href="vendor/fonts/fonts.css" />
-    <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  
 
     <script src="vendor/chart.umd.min.js"></script>
     <script src="vendor/jspdf.umd.min.js"></script>
     <script src="vendor/qrcode.js"></script>
     <script src="vendor/leaflet/leaflet.js"></script>
-    <script src="vendor/dexie.min.js"></script>
-    <script src="vendor/pampa-license-key.js"></script>
-    <script src="vendor/pampa-license-verify.js"></script>
-    <script src="vendor/pampa-licensing.js"></script>
-
-    <script src="vendor/pampa-search.js?v=2"></script>
-    <!-- ARCA en la prueba web: operaciones SIMULADAS sin validez fiscal (la web no puede llamar a ARCA). -->
-    <script src="pampa-arca-web.js"></script>
-    <script src="arca-web-agro.js"></script>
+    <script defer src="vendor/dexie.min.js"></script>
+    <script defer src="vendor/pampa-license-key.js"></script>
+    <script defer src="vendor/pampa-license-verify.js"></script>
+    <script defer src="vendor/pampa-licensing.js"></script>
+    <script defer src="vendor/pampa-search.js?v=2"></script>
+    <script defer src="pampa-arca-web.js"></script>
+    <script defer src="arca-web-agro.js"></script>
+  </head>
 
     <style>
       /* === CSS VARIABLES === */
