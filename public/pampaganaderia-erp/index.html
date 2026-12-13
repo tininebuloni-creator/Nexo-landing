@@ -18,7 +18,23 @@
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-</head>
+
+    <style id="pampa-anti-cls">
+      .empresa-portada {
+        min-height: 280px;
+      }
+      .empresa-portada-logo {
+        width: 100%;
+        max-width: 480px;
+        height: auto;
+        aspect-ratio: 480 / 280;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: contain;
+        flex-shrink: 0;
+      }
+    </style>
+  </head>
 
     <script id="pampa-web-trial-guard">
       (function () {
@@ -135,7 +151,6 @@
 
     <link rel="stylesheet" href="vendor/fonts/fonts.css" />
     <script src="vendor/chart.umd.min.js"></script>
-    <script src="vendor/jspdf.umd.min.js"></script>
     <script src="vendor/qrcode.js"></script>
     <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
     <link rel="stylesheet" href="pampa-brand.css" />
@@ -6406,7 +6421,7 @@
         true,
       );
     </script>
-    <script src="vendor/xlsx-0.20.3.full.min.js"></script>
+
     <script>
       /* === ESTADO GLOBAL === */
       const state = {
@@ -13781,8 +13796,9 @@
         showImportPreview(data);
       }
 
-      function parseExcel(buffer) {
+      async function parseExcel(buffer) {
         try {
+         await loadScriptOnce("vendor/xlsx-0.20.3.full.min.js");
           const wb = XLSX.read(buffer, { type: "array" });
           const ws = wb.Sheets[wb.SheetNames[0]];
           const data = XLSX.utils.sheet_to_json(ws);

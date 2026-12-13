@@ -1,4 +1,13 @@
 /* Inter y JetBrains Mono (OFL) - subset latin, locales para offline-first */
+/* Fuente de respaldo calibrada a las proporciones exactas de Inter (CLS = 0) */
+@font-face {
+  font-family: "Inter-Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Roboto");
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
 @font-face{font-family:"Inter";font-style:normal;font-weight:300;font-display:swap;src:url("inter-latin-300-normal.woff2") format("woff2");}
 @font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url("inter-latin-400-normal.woff2") format("woff2");}
 @font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url("inter-latin-500-normal.woff2") format("woff2");}

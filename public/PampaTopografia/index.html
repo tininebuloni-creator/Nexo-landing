@@ -357,7 +357,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
     />
     <link rel="stylesheet" href="./vendor/leaflet/leaflet.css" />
-    <script src="./vendor/xlsx-0.20.3.full.min.js"></script>
+    
     <script src="./vendor/leaflet/leaflet.js"></script>
     <script src="./vendor/three.min.js"></script>
     <script src="./vendor/OrbitControls.js"></script>
@@ -3133,14 +3133,7 @@
       })(p4f18c8_0x1e22, 0x995ed),
         (window[p4f18c8_0x557493(0x150)] = ![]));
     </script>
-    <script
-      src="./vendor/jspdf-2.5.1.umd.min.js"
-      onload="
-        window.jspdfLoaded = true;
-        console.log('jsPDF cargado correctamente');
-      "
-      onerror="console.error('Error al cargar jsPDF')"
-    ></script>
+    
     <script>
       /*pampa-ofuscado*/ const p0c8cea_0x3697d1 = p0c8cea_0x2f4f;
       (function (_0x4abcd1, _0x3fab15) {
@@ -7129,7 +7122,8 @@
         document[_0x2d54a1(0x24a)](_0x2d54a1(0x1a3))["innerHTML"] =
           _0x9bda45 || "—";
       }
-      function generatePDF() {
+      async function generatePDF() {
+    await loadScriptOnce("./vendor/jspdf-2.5.1.umd.min.js");
         const _0x5a6424 = p0c8cea_0x3697d1;
         try {
           if (!window["jspdf"]) {

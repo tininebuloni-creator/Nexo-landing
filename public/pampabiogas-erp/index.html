@@ -10,7 +10,23 @@
     <meta property="og:description" content="Monitoreá biodigestores, sustratos, generación energética y mantenimiento de plantas de biogás." />
     <meta property="og:url" content="https://solucioneseningenieria.com.ar/pampabiogas-erp/" />
     <meta property="og:type" content="website" />
-</head>
+
+    <style id="pampa-anti-cls">
+      .empresa-portada {
+        min-height: 280px;
+      }
+      .empresa-portada-logo {
+        width: 100%;
+        max-width: 480px;
+        height: auto;
+        aspect-ratio: 480 / 280;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: contain;
+        flex-shrink: 0;
+      }
+    </style>
+  </head>
 
 		<script>
 			(function () {
@@ -51,7 +67,7 @@
 
 
 <script src="vendor/chart.umd.min.js"></script>
-<script src="vendor/jspdf.umd.min.js"></script>
+
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/leaflet/leaflet-map.js"></script>
 <script src="vendor/dexie.min.js"></script>
@@ -541,7 +557,7 @@
 				try {
 					mep = await getMepQuote();
 					rateInput.value = mep.venta; updatedInput.value = mep.fechaActualizacion;
-					quote.textContent = `Dólar MEP venta: $${mep.venta.toFixed(2)} ARS/USD · ${mep.stale ? 'última cotización guardada (sin conexión)' : `actualizado ${new Date(mep.fechaActualizacion).toLocaleString('es-AR')}`}. Inversiones y amortización quedan expresadas en USD.`;
+					quote.textContent = `Dólar MEP venta: ${mep.venta.toFixed(2)} ARS/USD · ${mep.stale ? 'última cotización guardada (sin conexión)' : `actualizado ${new Date(mep.fechaActualizacion).toLocaleString('es-AR')}`}. Inversiones y amortización quedan expresadas en USD.`;
 				} catch (error) { quote.textContent = `No se pudo consultar DolarApi: ${error.message}. Podés ingresar directamente el CAPEX en USD.`; }
 				const arsInput = arsLabel.querySelector('input');
 				const showArsEquivalent = () => {
@@ -1097,7 +1113,7 @@
 					if (!dashboard) return;
 					const earnings = document.querySelector('.metrics .metric.featured .metric-detail');
 					const chartTotal = document.querySelector('.chart-note strong');
-					if (earnings) earnings.textContent = `Ingresos hoy: $${dashboard.roi_metrics.earnings_today_usd.toFixed(2)} USD`;
+					if (earnings) earnings.textContent = `Ingresos hoy: ${dashboard.roi_metrics.earnings_today_usd.toFixed(2)} USD`;
 					if (chartTotal) chartTotal.textContent = `${dashboard.energy_output.current_generation_kwh.toFixed(1)} kWh hoy`;
 					const status = document.querySelector('.status');
 					if (status) status.textContent = dashboard.status === 'OPERATIONAL' ? 'Todos los sistemas operativos' : `Estado: ${dashboard.status}`;
@@ -1542,7 +1558,7 @@
 					const months = Number(values.term_months || 0);
 					if (!preview || !principal || !months || !values.due_date) return;
 					const calculation = buildCreditSchedule(values);
-					preview.textContent = `${values.amortization_system === 'GERMAN' ? 'Alemán: cuotas decrecientes' : 'Francés: cuota constante'} · primera cuota $${calculation.first_installment_ars.toFixed(2)} ARS · intereses totales $${calculation.total_interest_ars.toFixed(2)} · total a pagar $${calculation.total_payable_ars.toFixed(2)} ARS.`;
+					preview.textContent = `${values.amortization_system === 'GERMAN' ? 'Alemán: cuotas decrecientes' : 'Francés: cuota constante'} · primera cuota ${calculation.first_installment_ars.toFixed(2)} ARS · intereses totales ${calculation.total_interest_ars.toFixed(2)} · total a pagar ${calculation.total_payable_ars.toFixed(2)} ARS.`;
 				};
 				form.addEventListener('input', update);
 				form.addEventListener('change', update);
@@ -1584,8 +1600,8 @@
 					const dueDiff = next ? (new Date(`${next.due_date}T00:00:00`) - today) / 86400000 : Infinity;
 					const alertDays = Number(credit.alert_days ?? 7);
 					if (next && dueDiff < 0) card.classList.add('overdue'); else if (next && dueDiff <= alertDays) card.classList.add('due-soon');
-					const totals = document.createElement('p'); totals.textContent = `Capital $${Number(credit.principal_ars ?? credit.outstanding_balance ?? 0).toFixed(2)} · intereses estimados $${Number(credit.total_interest_ars || 0).toFixed(2)} · total $${Number(credit.total_payable_ars || 0).toFixed(2)} ARS`;
-					const status = document.createElement('p'); status.textContent = !credit.schedule?.length ? `Sin cronograma detallado · saldo pendiente $${Number(credit.outstanding_balance || 0).toFixed(2)} ARS` : next ? dueDiff < 0 ? `VENCIDA: cuota ${next.number} · ${next.due_date} · $${Number(next.installment_ars).toFixed(2)} ARS` : dueDiff <= alertDays ? `PRÓXIMA: cuota ${next.number} vence ${next.due_date} · $${Number(next.installment_ars).toFixed(2)} ARS` : `Próximo vencimiento ${next.due_date} · $${Number(next.installment_ars).toFixed(2)} ARS` : 'Crédito cancelado.';
+					const totals = document.createElement('p'); totals.textContent = `Capital ${Number(credit.principal_ars ?? credit.outstanding_balance ?? 0).toFixed(2)} · intereses estimados ${Number(credit.total_interest_ars || 0).toFixed(2)} · total ${Number(credit.total_payable_ars || 0).toFixed(2)} ARS`;
+					const status = document.createElement('p'); status.textContent = !credit.schedule?.length ? `Sin cronograma detallado · saldo pendiente ${Number(credit.outstanding_balance || 0).toFixed(2)} ARS` : next ? dueDiff < 0 ? `VENCIDA: cuota ${next.number} · ${next.due_date} · ${Number(next.installment_ars).toFixed(2)} ARS` : dueDiff <= alertDays ? `PRÓXIMA: cuota ${next.number} vence ${next.due_date} · ${Number(next.installment_ars).toFixed(2)} ARS` : `Próximo vencimiento ${next.due_date} · ${Number(next.installment_ars).toFixed(2)} ARS` : 'Crédito cancelado.';
 					const counts = document.createElement('p'); counts.textContent = `${paid.length} cuota(s) pagada(s) · ${pending.length} pendiente(s)`;
 					card.append(title, totals, status, counts);
 					if (credit.schedule?.length) {
@@ -1597,7 +1613,7 @@
 							const due = new Date(`${item.due_date}T00:00:00`); const delta = (due - today) / 86400000;
 							const state = item.status === 'PAID' ? 'Pagada' : delta < 0 ? 'Vencida' : delta <= alertDays ? 'Próxima' : 'Pendiente';
 							const statusClass = item.status === 'PAID' ? 'paid' : delta < 0 ? 'overdue' : delta <= alertDays ? 'due-soon' : '';
-							const values = [`${item.number} · ${item.due_date}`, `$${Number(item.principal_ars).toFixed(2)}`, `$${Number(item.interest_ars).toFixed(2)}`, `$${Number(item.installment_ars).toFixed(2)}`, state];
+							const values = [`${item.number} · ${item.due_date}`, `${Number(item.principal_ars).toFixed(2)}`, `${Number(item.interest_ars).toFixed(2)}`, `${Number(item.installment_ars).toFixed(2)}`, state];
 							values.forEach((value, index) => { const cell = document.createElement(index === 0 ? 'th' : 'td'); cell.textContent = value; if (index === 4) { const badge = document.createElement('span'); badge.className = `credit-status ${statusClass}`; badge.textContent = value; cell.replaceChildren(badge); } row.appendChild(cell); }); body.appendChild(row);
 						});
 						table.appendChild(body); details.appendChild(table); card.appendChild(details);
@@ -1632,31 +1648,31 @@
 				const dueInWeek = (items) => items.filter((item) => { const days = (new Date(`${item.due_date}T00:00:00`) - new Date()) / 86400000; return days >= 0 && days <= 7; });
 				const write = (selector, value) => { const element = moduleWorkspace.querySelector(selector); if (element) element.textContent = value; };
 				const cards = moduleWorkspace.querySelectorAll('.module-grid .module-value');
-				if (cards[0]) cards[0].textContent = `$${(cash + banks).toFixed(2)}`;
+				if (cards[0]) cards[0].textContent = `${(cash + banks).toFixed(2)}`;
 				if (cards[1]) cards[1].textContent = `USD ${receivables.toFixed(2)}`;
 				if (cards[2]) cards[2].textContent = `USD ${reserves.toFixed(2)}`;
-				write('[data-treasury-total]', `$${(cash + banks).toFixed(2)} ARS`);
-				write('[data-treasury-detail]', `Caja: $${cash.toFixed(2)} · Bancos: $${banks.toFixed(2)} · Obligaciones: $${liabilities.toFixed(2)} ARS`);
+				write('[data-treasury-total]', `${(cash + banks).toFixed(2)} ARS`);
+				write('[data-treasury-detail]', `Caja: ${cash.toFixed(2)} · Bancos: ${banks.toFixed(2)} · Obligaciones: ${liabilities.toFixed(2)} ARS`);
 				write('[data-ppa-total]', `USD ${receivables.toFixed(2)}`);
 				write('[data-ppa-detail]', `${ppa.length} contrato(s) · MWh despachados por liquidar: ${ppa.reduce((sum, item) => sum + Number(item.dispatched_mwh || 0), 0).toFixed(2)}`);
 				write('[data-fideicomiso-total]', `USD ${reserves.toFixed(2)}`);
 				write('[data-fideicomiso-detail]', `${restrictedFunds.length} fondo(s) restringido(s). No integra la tesorería disponible.`);
-				write('[data-kpi-cash]', `$${cash.toFixed(2)}`);
-				write('[data-kpi-checks-in]', `$${amount(checksReceivable).toFixed(2)}`);
+				write('[data-kpi-cash]', `${cash.toFixed(2)}`);
+				write('[data-kpi-checks-in]', `${amount(checksReceivable).toFixed(2)}`);
 				write('[data-kpi-checks-in-detail]', `${dueInWeek(checksReceivable).length} cheque(s) vence(n) en 7 días`);
-				write('[data-kpi-checks-out]', `$${amount(checksPayable).toFixed(2)}`);
+				write('[data-kpi-checks-out]', `${amount(checksPayable).toFixed(2)}`);
 				write('[data-kpi-checks-out-detail]', `${dueInWeek(checksPayable).length} cheque(s) debita(n) en 7 días`);
-				write('[data-kpi-credit]', `$${amount(credits, 'outstanding_balance').toFixed(2)}`);
+				write('[data-kpi-credit]', `${amount(credits, 'outstanding_balance').toFixed(2)}`);
 				write('[data-kpi-credit-detail]', `${credits.length} crédito(s) con capital pendiente`);
 				renderCreditScheduleSummary(credits);
 				const biomassTotal = amount(biomassOpex, 'total_ars');
 				const otherOpexTotal = amount(otherOpex, 'amount_usd');
 				const lastUnitCost = unitCosts[0];
-				write('[data-cost-biomass]', `$${biomassTotal.toFixed(2)} ARS`);
+				write('[data-cost-biomass]', `${biomassTotal.toFixed(2)} ARS`);
 				write('[data-cost-biomass-detail]', `${biomassOpex.length} compra(s) con IVA crédito asociado.`);
-				write('[data-cost-opex]', `$${otherOpexTotal.toFixed(2)} USD`);
+				write('[data-cost-opex]', `${otherOpexTotal.toFixed(2)} USD`);
 				write('[data-cost-opex-detail]', `${otherOpex.length} gasto(s) operativo(s) adicional(es).`);
-				write('[data-cost-unit]', lastUnitCost ? `$${Number(lastUnitCost.cost_per_m3_usd).toFixed(4)}/m³` : 'Sin calcular');
+				write('[data-cost-unit]', lastUnitCost ? `${Number(lastUnitCost.cost_per_m3_usd).toFixed(4)}/m³` : 'Sin calcular');
 				write('[data-cost-unit-detail]', lastUnitCost ? `Total incorporado: USD ${Number(lastUnitCost.total_cost_usd).toFixed(2)}.` : 'Calculalo desde Costo por m³.');
 				const arca = moduleWorkspace.querySelector('[data-finance-arca]');
 				if (!arca) return;
@@ -1668,9 +1684,9 @@
 					const base = receivables * exchangeRate;
 					const writeArca = (selector, value) => { const element = arca.querySelector(selector); if (element) element.textContent = value; };
 					writeArca('[data-arca-finance-mwh]', `${mwh.toFixed(2)} MWh`);
-					writeArca('[data-arca-finance-base]', `$${base.toFixed(2)}`);
-					writeArca('[data-arca-finance-iva]', `$${(base * 0.105).toFixed(2)}`);
-					writeArca('[data-arca-finance-iibb]', `$${(base * 0.035).toFixed(2)}`);
+					writeArca('[data-arca-finance-base]', `${base.toFixed(2)}`);
+					writeArca('[data-arca-finance-iva]', `${(base * 0.105).toFixed(2)}`);
+					writeArca('[data-arca-finance-iibb]', `${(base * 0.035).toFixed(2)}`);
 					return { mwh, receivables_usd: receivables, exchange_rate_ars_usd: exchangeRate, taxable_base_ars: base, iva_debit_ars: base * 0.105, iibb_withholding_ars: base * 0.035 };
 				};
 				exchange.oninput = () => { localStorage.setItem('pampa-biogas-arca-exchange', exchange.value); updateArca(); };
@@ -1719,9 +1735,9 @@
 				const generalCostsUsd = records.filter((record) => Number(record.amount_usd) > 0).reduce((sum, record) => sum + Number(record.amount_usd), 0);
 				const operatingCostsArs = totalArs - generalCostsArs;
 				const values = moduleWorkspace.querySelectorAll('.module-grid .module-value');
-				if (values[0]) values[0].textContent = `$${totalArs.toFixed(2)} ARS${totalUsd ? ` · USD ${totalUsd.toFixed(2)}` : ''}`;
-				if (values[1]) values[1].textContent = `$${operatingCostsArs.toFixed(2)} ARS`;
-				if (values[2]) values[2].textContent = `$${generalCostsArs.toFixed(2)} ARS${generalCostsUsd ? ` · USD ${generalCostsUsd.toFixed(2)}` : ''}`;
+				if (values[0]) values[0].textContent = `${totalArs.toFixed(2)} ARS${totalUsd ? ` · USD ${totalUsd.toFixed(2)}` : ''}`;
+				if (values[1]) values[1].textContent = `${operatingCostsArs.toFixed(2)} ARS`;
+				if (values[2]) values[2].textContent = `${generalCostsArs.toFixed(2)} ARS${generalCostsUsd ? ` · USD ${generalCostsUsd.toFixed(2)}` : ''}`;
 				const costCards = moduleWorkspace.querySelectorAll('.module-grid .module-card');
 				if (costCards[0]?.querySelector('p:last-child')) costCards[0].querySelector('p:last-child').textContent = 'Operativos + generales';
 				if (costCards[1]?.querySelector('p:last-child')) costCards[1].querySelector('p:last-child').textContent = 'Producción, personal y operación';
@@ -1749,10 +1765,10 @@
 				const sum = (items) => items.reduce((value, item) => value + Number(item.amount_ars || 0), 0);
 				const write = (selector, value) => { const element = moduleWorkspace.querySelector(selector); if (element) element.textContent = value; };
 				write('[data-cost-kpi-categories]', String(byCategory.length));
-				write('[data-cost-kpi-payments]', `$${sum(payments).toFixed(2)}`);
-				write('[data-cost-kpi-iva]', `$${sum(ivaCredits).toFixed(2)}`);
-				write('[data-cost-kpi-debit]', `$${sum(ivaDebits).toFixed(2)}`);
-				write('[data-cost-kpi-withholdings]', `$${sum(withholdings).toFixed(2)}`);
+				write('[data-cost-kpi-payments]', `${sum(payments).toFixed(2)}`);
+				write('[data-cost-kpi-iva]', `${sum(ivaCredits).toFixed(2)}`);
+				write('[data-cost-kpi-debit]', `${sum(ivaDebits).toFixed(2)}`);
+				write('[data-cost-kpi-withholdings]', `${sum(withholdings).toFixed(2)}`);
 			}
 
 			function configureSessionView() {
@@ -1907,8 +1923,8 @@
 						const latest = balance?.data?.[0];
 						if (latest) {
 							const values = moduleWorkspace.querySelectorAll('.module-card .module-value');
-							values[0].textContent = `$${latest.consolidated_revenue_usd.toFixed(0)}`;
-							values[1].textContent = `$${latest.opex_usd.toFixed(0)}`;
+							values[0].textContent = `${latest.consolidated_revenue_usd.toFixed(0)}`;
+							values[1].textContent = `${latest.opex_usd.toFixed(0)}`;
 							values[2].textContent = `${latest.ebitda_margin_percentage.toFixed(1)}%`;
 						}
 					}
@@ -2454,7 +2470,7 @@
 				if (submodule === 'balance') {
 					const balance = offlineStore ? await offlineStore.load(`finance:balance:${plantId || 'default'}`, null) : null;
 					loading.remove();
-					content.insertAdjacentHTML('beforeend', balance ? `<ul class="module-list"><li><strong>Ingresos</strong><span>$${balance.revenue || 0}</span></li><li><strong>OPEX</strong><span>$${balance.opex || 0}</span></li><li><strong>Margen EBITDA</strong><span>${balance.margin || 0}%</span></li></ul>` : '<p>El balance se actualizará cuando haya registros financieros locales.</p>');
+					content.insertAdjacentHTML('beforeend', balance ? `<ul class="module-list"><li><strong>Ingresos</strong><span>${balance.revenue || 0}</span></li><li><strong>OPEX</strong><span>${balance.opex || 0}</span></li><li><strong>Margen EBITDA</strong><span>${balance.margin || 0}%</span></li></ul>` : '<p>El balance se actualizará cuando haya registros financieros locales.</p>');
 					return;
 				}
 				if (submodule === 'exports') {
@@ -2597,7 +2613,7 @@
 					if (form.dataset.form === 'transport-fleet') { title.textContent = record.plate || 'Vehículo'; detail.textContent = `${record.vehicle_type || ''} · ${record.capacity_tons || 0} t · ${record.status || ''}`; }
 					else if (form.dataset.form === 'transport-route') { title.textContent = `${record.vehicle_plate || 'Vehículo'} · ${record.origin || ''} → ${record.destination || ''}`; detail.textContent = `${record.cargo_tons || 0} t · ${record.status || ''}`; }
 					else if (form.dataset.form === 'transport-tracking') { title.textContent = `${record.vehicle_plate || 'Vehículo'} · ${record.latitude}, ${record.longitude}`; detail.textContent = record.recorded_at ? new Date(record.recorded_at).toLocaleString('es-AR') : ''; }
-					else { title.textContent = `${record.vehicle_plate || 'Vehículo'} · ${record.maintenance_type || ''}`; detail.textContent = `${record.scheduled_date || ''} · ${record.status || ''} · $${Number(record.amount_ars || 0).toFixed(2)} ARS`; }
+					else { title.textContent = `${record.vehicle_plate || 'Vehículo'} · ${record.maintenance_type || ''}`; detail.textContent = `${record.scheduled_date || ''} · ${record.status || ''} · ${Number(record.amount_ars || 0).toFixed(2)} ARS`; }
 					item.append(title, detail); list.appendChild(item);
 				});
 				if (!records.length) { const empty = document.createElement('li'); empty.textContent = 'Todavía no hay registros guardados.'; list.appendChild(empty); }
@@ -2711,7 +2727,7 @@
 					const unitCost = volume > 0 ? totalCost / volume : 0;
 					const biometaneCost = unitCost + value('upgrading_cost_usd_m3');
 					const margin = value('sale_price_usd_m3') - biometaneCost;
-					form.querySelector('[data-cost-calculation]').textContent = `Sustratos manuales: $${substrateCost.toFixed(2)} · Costos operativos: $${value('operational_costs_ars').toFixed(2)} ARS / USD ${purchasedBiomassUsd.toFixed(2)} · Volumen: ${volume.toFixed(2)} m³ · Costo unitario: $${unitCost.toFixed(4)}/m³ · Biometano: $${biometaneCost.toFixed(4)}/m³ · Margen: $${margin.toFixed(4)}/m³${margin < 0 ? ' · ALERTA: margen negativo' : ''}`;
+					form.querySelector('[data-cost-calculation]').textContent = `Sustratos manuales: ${substrateCost.toFixed(2)} · Costos operativos: ${value('operational_costs_ars').toFixed(2)} ARS / USD ${purchasedBiomassUsd.toFixed(2)} · Volumen: ${volume.toFixed(2)} m³ · Costo unitario: ${unitCost.toFixed(4)}/m³ · Biometano: ${biometaneCost.toFixed(4)}/m³ · Margen: ${margin.toFixed(4)}/m³${margin < 0 ? ' · ALERTA: margen negativo' : ''}`;
 				};
 				fields.forEach((name) => form.querySelector(`[name="${name}"]`)?.addEventListener('input', calculate));
 				calculate();
@@ -2968,7 +2984,7 @@
 					const reasons = [trh < minimumTrh ? `TRH ${trh.toFixed(1)} días menor al mínimo ${minimumTrh}` : '', olr > maximumOlr ? `OLR ${olr.toFixed(2)} supera ${maximumOlr}` : '', heatBalance < 0 ? 'déficit térmico: biogás derivado a caldera' : ''].filter(Boolean);
 					const electricRevenue = netElectricity * read('energy_sale_price_usd_kwh');
 					const digestate = tons * 0.85;
-					result.textContent = `${viable ? 'DISEÑO VIABLE' : 'DISEÑO NO VIABLE'} · ${thermophilic ? 'TERMOFÍLICO' : 'MESOFÍLICO'} · Biogás: ${biogasPotential.toFixed(0)} m³/día · CH₄ Chen-Hashimoto: ${methane.toFixed(0)} m³/día (${ch4Weighted.toFixed(1)}%) · TRH: ${trh.toFixed(1)} días · OLR: ${olr.toFixed(2)} / máximo ${maximumOlr} · Q total: ${totalHeatDemand.toFixed(0)} kWh/día · Caldera: ${boilerBiogas.toFixed(0)} m³/día · Electricidad neta: ${netElectricity.toFixed(0)} kWh/día · Ingreso CEBE-A: $${electricRevenue.toFixed(2)}/día · Digestato: ${digestate.toFixed(2)} t/día${thermophilic ? ' · Riesgo: ALTO · pH recomendado 3 veces/día' : ''}${reasons.length ? ` · Motivo: ${reasons.join(', ')}` : ''}`;
+					result.textContent = `${viable ? 'DISEÑO VIABLE' : 'DISEÑO NO VIABLE'} · ${thermophilic ? 'TERMOFÍLICO' : 'MESOFÍLICO'} · Biogás: ${biogasPotential.toFixed(0)} m³/día · CH₄ Chen-Hashimoto: ${methane.toFixed(0)} m³/día (${ch4Weighted.toFixed(1)}%) · TRH: ${trh.toFixed(1)} días · OLR: ${olr.toFixed(2)} / máximo ${maximumOlr} · Q total: ${totalHeatDemand.toFixed(0)} kWh/día · Caldera: ${boilerBiogas.toFixed(0)} m³/día · Electricidad neta: ${netElectricity.toFixed(0)} kWh/día · Ingreso CEBE-A: ${electricRevenue.toFixed(2)}/día · Digestato: ${digestate.toFixed(2)} t/día${thermophilic ? ' · Riesgo: ALTO · pH recomendado 3 veces/día' : ''}${reasons.length ? ` · Motivo: ${reasons.join(', ')}` : ''}`;
 				};
 				approve.addEventListener('click', () => { const feedback = form.querySelector('.module-feedback'); if (feedback) feedback.textContent = 'Diseño viable aprobado y transferido a Planeación.'; });
 				form.addEventListener('input', calculate);
@@ -3096,7 +3112,7 @@
 				const update = () => {
 					const net = Number(tons.value || 0) * Number(price.value || 0);
 					const iva = net * 0.21;
-					if (preview) preview.textContent = net ? `Neto OPEX: $${net.toFixed(2)} ARS | Crédito fiscal IVA 21%: $${iva.toFixed(2)} | Egreso total: $${(net + iva).toFixed(2)} ARS.` : 'Ingresá toneladas y precio para calcular OPEX e IVA.';
+					if (preview) preview.textContent = net ? `Neto OPEX: ${net.toFixed(2)} ARS | Crédito fiscal IVA 21%: ${iva.toFixed(2)} | Egreso total: ${(net + iva).toFixed(2)} ARS.` : 'Ingresá toneladas y precio para calcular OPEX e IVA.';
 				};
 				tons.addEventListener('input', update);
 				price.addEventListener('input', update);
@@ -3116,7 +3132,7 @@
 					const mep = await getMepQuote();
 					form.querySelector('[data-amortization-mep-rate]').value = mep.venta;
 					form.querySelector('[data-amortization-mep-updated]').value = mep.fechaActualizacion;
-					mepFeedback.textContent = `Referencia para inversiones: dólar MEP venta $${mep.venta.toFixed(2)} ARS/USD · ${mep.stale ? 'cotización guardada sin conexión' : `actualizado ${new Date(mep.fechaActualizacion).toLocaleString('es-AR')}`}. La amortización se calcula y registra en USD.`;
+					mepFeedback.textContent = `Referencia para inversiones: dólar MEP venta ${mep.venta.toFixed(2)} ARS/USD · ${mep.stale ? 'cotización guardada sin conexión' : `actualizado ${new Date(mep.fechaActualizacion).toLocaleString('es-AR')}`}. La amortización se calcula y registra en USD.`;
 				} catch (error) { mepFeedback.textContent = `Cotización MEP no disponible (${error.message}); el cálculo se mantiene en USD.`; }
 				const calculate = () => {
 					const civil = Number(form.querySelector('[name="civil_usd"]').value || 0) / 20;
@@ -3366,7 +3382,7 @@
 				try {
 					const quote = await getMepQuote();
 					exchangeInput.value = quote.venta.toFixed(2);
-					info.textContent = `OPEX se registra en ARS; su equivalente financiero USD ${quote.stale ? 'usa la última cotización guardada' : 'usa MEP venta'} $${quote.venta.toFixed(2)} ARS/USD.`;
+					info.textContent = `OPEX se registra en ARS; su equivalente financiero USD ${quote.stale ? 'usa la última cotización guardada' : 'usa MEP venta'} ${quote.venta.toFixed(2)} ARS/USD.`;
 				} catch (error) { info.textContent = `No se obtuvo MEP: ingresá una cotización para calcular el equivalente USD. ${error.message}`; }
 			}
 
@@ -3500,7 +3516,7 @@
 					const net = gross - socialDeductions - Number(form.querySelector('[name="deductions_ars"]').value || 0);
 					form.querySelector('[name="net_amount_preview"]').value = net > 0 ? net.toFixed(2) : '';
 					const otherDeductions = Number(form.querySelector('[name="deductions_ars"]').value || 0);
-					form.querySelector('[data-payroll-net-preview]').textContent = `Aportes personales: $${socialDeductions.toFixed(2)} · otros descuentos: $${otherDeductions.toFixed(2)} · Neto estimado: $${net.toFixed(2)} ARS. Confirmar según convenio y situación del empleado.`;
+					form.querySelector('[data-payroll-net-preview]').textContent = `Aportes personales: ${socialDeductions.toFixed(2)} · otros descuentos: ${otherDeductions.toFixed(2)} · Neto estimado: ${net.toFixed(2)} ARS. Confirmar según convenio y situación del empleado.`;
 				};
 				const employeeInput = form.querySelector('[name="user_id"]');
 				const variablePreview = form.querySelector('[data-payroll-variable-preview]');
@@ -3517,7 +3533,7 @@
 					const kmAmount = km * kmRate;
 					const gross = base + tonsAmount + kmAmount;
 					localGrossInput.value = gross.toFixed(2);
-					variablePreview.textContent = `Base $${base.toFixed(2)} · ${tons.toFixed(2)} t × $${tonsRate.toFixed(2)} = $${tonsAmount.toFixed(2)} · ${km.toFixed(2)} km × $${kmRate.toFixed(2)} = $${kmAmount.toFixed(2)} · Bruto antes de bonificaciones: $${gross.toFixed(2)} ARS.`;
+					variablePreview.textContent = `Base ${base.toFixed(2)} · ${tons.toFixed(2)} t × ${tonsRate.toFixed(2)} = ${tonsAmount.toFixed(2)} · ${km.toFixed(2)} km × ${kmRate.toFixed(2)} = ${kmAmount.toFixed(2)} · Bruto antes de bonificaciones: ${gross.toFixed(2)} ARS.`;
 					updateNetPreview();
 				};
 				const loadEmployeeRate = async () => {
@@ -3648,7 +3664,7 @@
 					const key = `cost-per-m3:${plantId || 'default'}`;
 					const results = await offlineStore.load(key, []);
 					await offlineStore.save(key, [result, ...results]);
-					if (feedback) feedback.textContent = `Costo guardado: $${unitCost.toFixed(4)}/m³. ${result.margin_per_m3_usd < 0 ? 'Alerta: margen negativo.' : 'Margen positivo.'}`;
+					if (feedback) feedback.textContent = `Costo guardado: ${unitCost.toFixed(4)}/m³. ${result.margin_per_m3_usd < 0 ? 'Alerta: margen negativo.' : 'Margen positivo.'}`;
 					return;
 				}
 				if (form.dataset.form === 'cost-record') {
@@ -4117,7 +4133,7 @@
 						const principal = Number(values.principal_ars);
 						const credit = { id: crypto.randomUUID(), ...values, principal_ars: principal, outstanding_balance: principal, installment: calculation.first_installment_ars, annual_rate: Number(values.annual_rate), term_months: Number(values.term_months), alert_days: Number(values.alert_days || 7), schedule: calculation.schedule, total_interest_ars: calculation.total_interest_ars, total_payable_ars: calculation.total_payable_ars, savedAt: new Date().toISOString() };
 						await offlineStore.save(key, [credit, ...records]);
-						if (feedback) feedback.textContent = `Crédito calculado: intereses $${credit.total_interest_ars.toFixed(2)} · total a pagar $${credit.total_payable_ars.toFixed(2)} ARS.`;
+						if (feedback) feedback.textContent = `Crédito calculado: intereses ${credit.total_interest_ars.toFixed(2)} · total a pagar ${credit.total_payable_ars.toFixed(2)} ARS.`;
 					} else {
 						await offlineStore.save(key, [{ id: crypto.randomUUID(), ...values, amount: Number(values.amount), savedAt: new Date().toISOString() }, ...records]);
 						if (feedback) feedback.textContent = 'Cheque guardado localmente.';
@@ -4215,7 +4231,7 @@
 						const amount = values.payment_source === 'CREDITO_PROVEEDOR' ? totalAmount : -totalAmount;
 						await offlineStore.save(treasuryKey, [{ id: transactionId, type, reference: `Compra biomasa: ${values.supplier_name}`, amount, date: localEntry.savedAt.slice(0, 10), savedAt: localEntry.savedAt }, ...treasury]);
 						if (plantId) await queuePendingOperation({ path: `/v1/operations/plants/${plantId}/biomass-ingress`, body: { ...localEntry } });
-						if (feedback) feedback.textContent = window.electronAPI ? `Compra firmada. Stock actualizado; OPEX neto $${netAmount.toFixed(2)} e IVA crédito $${ivaCredit.toFixed(2)} registrados.` : `Compra guardada. Stock actualizado; OPEX neto $${netAmount.toFixed(2)} e IVA crédito $${ivaCredit.toFixed(2)} registrados.`;
+						if (feedback) feedback.textContent = window.electronAPI ? `Compra firmada. Stock actualizado; OPEX neto ${netAmount.toFixed(2)} e IVA crédito ${ivaCredit.toFixed(2)} registrados.` : `Compra guardada. Stock actualizado; OPEX neto ${netAmount.toFixed(2)} e IVA crédito ${ivaCredit.toFixed(2)} registrados.`;
 						form.reset();
 					} catch (error) {
 						if (feedback) feedback.textContent = `No se pudo guardar localmente: ${error.message}`;
@@ -4249,7 +4265,7 @@
 					const employerContributionsArs = Number(values.employer_contributions_ars || 0);
 					if (netAmountArs < 0) { if (feedback) feedback.textContent = 'Los descuentos no pueden superar el haber bruto.'; return; }
 					await offlineStore.save(key, [{ id: crypto.randomUUID(), ...values, base_amount_ars: baseAmountArs, payment_per_km_ars: paymentPerKmArs, payment_per_ton_ars: paymentPerTonArs, amount_ars: netAmountArs, gross_amount_ars: grossAmountArs, pension_amount_ars: pensionAmountArs, health_insurance_amount_ars: healthInsuranceAmountArs, union_amount_ars: unionAmountArs, deductions_ars: deductionsArs, employer_contributions_ars: employerContributionsArs, employer_total_ars: grossAmountArs + employerContributionsArs, status: values.status, paid_at: values.status === 'PAID' ? values.paid_at || new Date().toISOString().slice(0, 10) : null, savedAt: new Date().toISOString() }, ...settlements]);
-					if (feedback) feedback.textContent = `Liquidación local guardada · x km: $${paymentPerKmArs.toFixed(2)} · x t: $${paymentPerTonArs.toFixed(2)} · neto: $${netAmountArs.toFixed(2)} ARS.`;
+					if (feedback) feedback.textContent = `Liquidación local guardada · x km: ${paymentPerKmArs.toFixed(2)} · x t: ${paymentPerTonArs.toFixed(2)} · neto: ${netAmountArs.toFixed(2)} ARS.`;
 					form.reset(); form.hidden = true;
 					return;
 				}
@@ -4321,7 +4337,7 @@
 						const settlements = await offlineStore.load(key, []);
 						const settlement = { id: calculated.id || crypto.randomUUID(), ...body, base_amount_ars: Number(calculated.baseAmountArs || 0), payment_per_km_ars: Number(calculated.variableKmAmountArs || 0), payment_per_ton_ars: Number(calculated.variableTonsAmountArs || 0), bonus_amount_ars: Number(calculated.bonusAmountArs || 0), amount_ars: Number(calculated.netAmountArs || 0), calculated_amount_ars: Number(calculated.netAmountArs || 0), gross_amount_ars: Number(calculated.grossAmountArs || 0), employer_contributions_ars: Number(calculated.employerContributionsArs || 0), employer_total_ars: Number(calculated.employerTotalArs || 0), status: values.status, paid_at: values.status === 'PAID' ? values.paid_at || new Date().toISOString().slice(0, 10) : null, savedAt: new Date().toISOString(), syncStatus: 'synced' };
 						await offlineStore.save(key, [settlement, ...settlements]);
-						if (feedback) feedback.textContent = `Liquidación ARS · base: $${settlement.base_amount_ars.toFixed(2)} · x km: $${settlement.payment_per_km_ars.toFixed(2)} · x t: $${settlement.payment_per_ton_ars.toFixed(2)} · neto: $${settlement.calculated_amount_ars.toFixed(2)} · costo patronal: $${settlement.employer_total_ars.toFixed(2)} · estado ${values.status === 'PAID' ? 'pagada' : 'pendiente de aprobación'}.`;
+						if (feedback) feedback.textContent = `Liquidación ARS · base: ${settlement.base_amount_ars.toFixed(2)} · x km: ${settlement.payment_per_km_ars.toFixed(2)} · x t: ${settlement.payment_per_ton_ars.toFixed(2)} · neto: ${settlement.calculated_amount_ars.toFixed(2)} · costo patronal: ${settlement.employer_total_ars.toFixed(2)} · estado ${values.status === 'PAID' ? 'pagada' : 'pendiente de aprobación'}.`;
 						form.reset(); form.hidden = true; return;
 					}
 					if (form.dataset.form === 'opex' && offlineStore) {

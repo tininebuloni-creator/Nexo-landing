@@ -13,7 +13,23 @@
     <meta property="og:url" content="https://solucioneseningenieria.com.ar/pampafiscal-erp/" />
     <meta property="og:type" content="website" />
 <meta name="theme-color" content="#f59e0b" />
-</head>
+
+    <style id="pampa-anti-cls">
+      .empresa-portada {
+        min-height: 280px;
+      }
+      .empresa-portada-logo {
+        width: 100%;
+        max-width: 480px;
+        height: auto;
+        aspect-ratio: 480 / 280;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: contain;
+        flex-shrink: 0;
+      }
+    </style>
+  </head>
 
     
     <script id="pampa-web-trial-guard">
@@ -374,7 +390,7 @@
     <script src="./vendor/pampa-license-key.js"></script>
     <script src="./vendor/pampa-license-verify.js"></script>
     <script src="./vendor/pampa-license-renewal.js"></script>
-    <script src="./vendor/jspdf.umd.min.js"></script>
+    
     <script src="./vendor/qrcode.js"></script>
     <script src="./motores/granos.js"></script>
     <script src="./motores/hacienda.js"></script>
