@@ -40,7 +40,28 @@
         background-size: contain;
         flex-shrink: 0;
       }
-    </style>
+      /* 1. Evita que el sidebar ocupe espacio antes de colapsar en celulares */
+@media (max-width: 900px) {
+  .sidebar {
+    position: fixed !important;
+    transform: translateX(-100%);
+  }
+  .sidebar.is-open,
+  .sidebar.open {
+    transform: translateX(0);
+  }
+}
+
+/* 2. Si el aviso de trial se inserta arriba, que flote o no empuje .app */
+#pampa-trial-banner,
+.pampa-trial-banner {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  z-index: 9998;
+}
+</style>
+      
   </head>
 
     <script id="pampa-web-trial-guard">
