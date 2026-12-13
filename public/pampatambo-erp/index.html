@@ -40,7 +40,29 @@
         background-size: contain;
         flex-shrink: 0;
       }
-    </style>
+      /* 1. Evita que el sidebar ocupe espacio antes de colapsar en celulares */
+@media (max-width: 900px) {
+  .sidebar {
+    position: fixed !important;
+    transform: translateX(-100%);
+  }
+  .sidebar.is-open,
+  .sidebar.open {
+    transform: translateX(0);
+  }
+}
+
+/* 2. Si el aviso de trial se inserta arriba, que flote o no empuje .app */
+.pampa-trial,
+body > div:not(.app):not(#pampa-local-data-notice) {
+  position: fixed !important;
+  bottom: 12px;
+  right: 12px;
+  z-index: 9998;
+}
+
+</style>
+      
   </head>
 
     <script id="pampa-web-trial-guard">
@@ -2022,6 +2044,7 @@
       }
     </style>
   </head>
+  
   <body>
     <div
       class="sidebar-backdrop"
@@ -19112,7 +19135,11 @@
           "mes",
           "Retención\x20IIBB\x20",
           "<div\x20class=\x22hint\x22\x20style=\x22font-size:.72rem;color:var(--text-dim);margin-top:3px;\x22>",
-          "</title><style>body{font-family:Arial,sans-serif;padding:18px;font-size:13px}table{width:100%;border-collapse:collapse;margin-bottom:10px}td,th{padding:5px;border-bottom:1px\x20solid\x20#ddd;text-align:left}</style></head><body>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<h2>Receta\x20Agronómica\x20",
+          "</title><style>body{font-family:Arial,sans-serif;padding:18px;font-size:13px}table{width:100%;border-collapse:collapse;margin-bottom:10px}td,th{padding:5px;border-bottom:1px\x20solid\x20#ddd;text-align:left}</style>
+          </head>
+          
+          <body>
+          \x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<h2>Receta\x20Agronómica\x20",
           "ACREDITACION",
           "\x20tiene\x20un\x20período\x20de\x20retiro\x20activo\x20por\x20",
           "boro",
