@@ -63,24 +63,24 @@
 <link rel="apple-touch-icon" href="logo2.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="vendor/leaflet/leaflet.css" /></noscript>
 
 
-<script src="vendor/chart.umd.min.js"></script>
+<script defer src="vendor/chart.umd.min.js"></script>
 
-<script src="vendor/leaflet/leaflet.js"></script>
-<script src="vendor/leaflet/leaflet-map.js"></script>
-<script src="vendor/dexie.min.js"></script>
-<script src="vendor/pampa-license-key.js"></script>
-  <script src="vendor/pampa-license-verify.js"></script>
-  <script src="vendor/pampa-licensing.js"></script>
+<script defer src="vendor/leaflet/leaflet.js"></script>
+<script defer src="vendor/leaflet/leaflet-map.js"></script>
+<script defer src="vendor/dexie.min.js"></script>
+<script defer src="vendor/pampa-license-key.js"></script>
+  <script defer src="vendor/pampa-license-verify.js"></script>
+  <script defer src="vendor/pampa-licensing.js"></script>
  
 <!-- 🔍 Buscador general del ecosistema -->
-  <script src="vendor/pampa-search.js?v=2"></script>
+  <script defer src="vendor/pampa-search.js?v=2"></script>
 
 <!-- Google Drive API -->
-<script src="https://apis.google.com/js/api.js"></script>
-<script src="https://accounts.google.com/gsi/client"></script>
+<script defer src="https://apis.google.com/js/api.js"></script>
+<script defer src="https://accounts.google.com/gsi/client"></script>
 		<style>
 			:root {
 				--ink: var(--text-primary);
@@ -498,7 +498,7 @@
 				<section class="module-workspace" aria-live="polite" hidden></section>
 			</main>
 		</div>
-		<script src="core-offline.js"></script>
+		<script defer src="core-offline.js"></script>
 		<script>
 			const telemetryReadings = [
 				{ sensor_tag: 'DIG_01_TEMP', metric_type: 'temperature', value: 37.8, unit: 'celsius' },

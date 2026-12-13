@@ -1089,17 +1089,17 @@ a.tag { cursor: pointer; text-decoration: none; }
 </style>
 <!-- Módulos comunes PAMPA (packages/, copiados en pampa/). Mismo orden que las demás apps. -->
 <script>window.PAMPA_LICENSE_STORAGE_KEY = 'hidroponia_license';</script>
-<script src="./pampa/pampa-trial-guard.js"></script>
-<script src="./pampa/pampa-licensing.js"></script>
-<script src="./pampa/pampa-license-key.js"></script>
-<script src="./pampa/pampa-license-verify.js"></script>
-<script src="./pampa/pampa-license-renewal.js"></script>
-<script src="./pampa/pampa-license-expiry-ui.js"></script>
-<script src="./pampa/pampa-datos.js"></script>
-<script src="./pampa/pampa-sync.js"></script>
-<script src="./pampa/pampa-search.js"></script>
-<script src="./pampa/pampa-report-voice.js"></script>
-<script src="vendor/chart.umd.min.js"></script>
+<script defer src="./pampa/pampa-trial-guard.js"></script>
+<script defer src="./pampa/pampa-licensing.js"></script>
+<script defer src="./pampa/pampa-license-key.js"></script>
+<script defer src="./pampa/pampa-license-verify.js"></script>
+<script defer src="./pampa/pampa-license-renewal.js"></script>
+<script defer src="./pampa/pampa-license-expiry-ui.js"></script>
+<script defer src="./pampa/pampa-datos.js"></script>
+<script defer src="./pampa/pampa-sync.js"></script>
+<script defer src="./pampa/pampa-search.js"></script>
+<script defer src="./pampa/pampa-report-voice.js"></script>
+<script defer src="vendor/chart.umd.min.js"></script>
 
 
 
@@ -1182,7 +1182,7 @@ a.tag { cursor: pointer; text-decoration: none; }
 </div>
 
 <!-- Datos offline-first y sincronización comunes (packages/core-offline y packages/core-sync). -->
-<script src="./pampa/pampa-conectividad.js"></script>
+<script defer src="./pampa/pampa-conectividad.js"></script>
 <script>
   (function () {
     const datos = PampaDatos.crear({ appId: 'hidroponia' });
@@ -1200,22 +1200,22 @@ a.tag { cursor: pointer; text-decoration: none; }
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('./sw.js').catch(() => {});
   })();
 </script>
-<script src="js/hidro-calculos.js"></script>
-<script src="js/hidro-modulos.js"></script>
-<script src="js/hidro-demo.js"></script>
-<script src="js/hidro-ia.js"></script>
-<script src="js/hidro-reportes.js"></script>
-<script src="js/hidro-importar.js"></script>
-<script src="./pampa-arca-web.js"></script>
-<script src="js/hidro-arca.js"></script>
-<script src="js/hidro-mqtt.js"></script>
-<script src="js/hidro-controladores.js"></script>
-<script src="js/hidro-app.js"></script>
+<script defer src="js/hidro-calculos.js"></script>
+<script defer src="js/hidro-modulos.js"></script>
+<script defer src="js/hidro-demo.js"></script>
+<script defer src="js/hidro-ia.js"></script>
+<script defer src="js/hidro-reportes.js"></script>
+<script defer src="js/hidro-importar.js"></script>
+<script defer src="./pampa-arca-web.js"></script>
+<script defer src="js/hidro-arca.js"></script>
+<script defer src="js/hidro-mqtt.js"></script>
+<script defer src="js/hidro-controladores.js"></script>
+<script defer src="js/hidro-app.js"></script>
 <!-- Paneles comunes: van al final, cuando la página ya está armada. -->
-<script src="./pampa/pampaia-source.js"></script>
-<script src="./pampa/pampa-privacy-popup.js"></script>
-<script src="./pampa/pampa-trial-links.js"></script>
-<script src="./pampa/trial-progress.js"></script>
-<script src="./pampa/pampa-seat-control.js" data-product="pampa-hidroponia"></script>
+<script defer src="./pampa/pampaia-source.js"></script>
+<script defer src="./pampa/pampa-privacy-popup.js"></script>
+<script defer src="./pampa/pampa-trial-links.js"></script>
+<script defer src="./pampa/trial-progress.js"></script>
+<script defer src="./pampa/pampa-seat-control.js" data-product="pampa-hidroponia"></script>
 </body>
 </html>
