@@ -1102,7 +1102,23 @@ a.tag { cursor: pointer; text-decoration: none; }
 <script src="vendor/chart.umd.min.js"></script>
 
 
-</head>
+
+    <style id="pampa-anti-cls">
+      .empresa-portada {
+        min-height: 280px;
+      }
+      .empresa-portada-logo {
+        width: 100%;
+        max-width: 480px;
+        height: auto;
+        aspect-ratio: 480 / 280;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: contain;
+        flex-shrink: 0;
+      }
+    </style>
+  </head>
 <body>
 <button class="mobile-menu-btn" id="mobileMenuBtn" type="button">☰ Menú</button>
 <div class="sidebar-backdrop" id="sidebarBackdrop"></div>

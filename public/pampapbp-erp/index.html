@@ -183,7 +183,23 @@
     @media(max-width:768px){.audit-check{grid-template-columns:auto 1fr}.audit-check input[type=text]{grid-column:1/-1}.list-editor-row,.list-editor-row.zones{grid-template-columns:1fr}.quick-grid{grid-template-columns:1fr}.empresa-portada-nombre{font-size:22px}.empresa-portada-logo{height:130px}.form-grid-3{grid-template-columns:1fr}.market-links{grid-template-columns:1fr}.lot-tenure-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.coverage-row{grid-template-columns:120px 1fr 48px}.head-actions{width:100%}.app{display:block}.sidebar{transform:translateX(-100%);transition:transform .25s ease;width:min(86vw,320px);z-index:2200}.sidebar.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}.main{grid-column:auto}.topbar{padding:0 16px}.menu-btn{display:block}.date-label{display:none}.workspace{padding:20px 16px}.page-head{align-items:flex-start;flex-direction:column}.page-head h2{font-size:22px}.metrics,.quality-grid,.two-col,.three-col,.doc-grid,.recipe-cards{grid-template-columns:1fr}.metric{padding:16px}.process-line{grid-template-columns:repeat(3,1fr);gap:20px 0}.process-line:before{display:none}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.result-hero{grid-template-columns:1fr 1fr}.main-result{grid-column:1/-1}.financial-grid{grid-template-columns:1fr}.progress-row{grid-template-columns:130px 1fr 38px}.top-actions .ghost-btn{display:none}.inline-form{flex-direction:column;align-items:stretch}.sensor-layout{grid-template-columns:1fr}}
   </style>
   <style>@media(min-width:761px){body:has(#pampaTrialControlPanel) .sidebar{top:51px;height:calc(100vh - 51px)}body:has(#pampaTrialControlPanel) .topbar{top:51px}}</style>
-</head>
+
+    <style id="pampa-anti-cls">
+      .empresa-portada {
+        min-height: 280px;
+      }
+      .empresa-portada-logo {
+        width: 100%;
+        max-width: 480px;
+        height: auto;
+        aspect-ratio: 480 / 280;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: contain;
+        flex-shrink: 0;
+      }
+    </style>
+  </head>
 <body>
   <div class="app">
     <div class="nav-backdrop" id="navBackdrop" hidden></div>
