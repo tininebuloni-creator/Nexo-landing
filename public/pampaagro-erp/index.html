@@ -8769,8 +8769,6 @@
       </div>
     </div>
 
-    <script src="vendor/xlsx.full.min.js"></script>
-    <script src="vendor/tesseract.min.js"></script>
     <script>
       /* === ESTADO GLOBAL === */
       const state = {
@@ -18131,8 +18129,9 @@
         showImportPreview(data);
       }
 
-      function parseExcel(buffer) {
+     async function parseExcel(buffer) {
         try {
+          await loadScriptOnce("vendor/xlsx.full.min.js");
           const wb = XLSX.read(buffer, { type: "array" });
           const ws = wb.Sheets[wb.SheetNames[0]];
           const data = XLSX.utils.sheet_to_json(ws);
@@ -23723,6 +23722,7 @@
       document
         .getElementById("agricolaLpgAnterioresPlantilla")
         ?.addEventListener("click", () => {
+          await loadScriptOnce("vendor/xlsx.full.min.js");
           const libro = XLSX.utils.book_new();
           XLSX.utils.book_append_sheet(
             libro,
@@ -27775,6 +27775,11 @@
             status.textContent =
               "📷 OCR en proceso… mantené esta ventana abierta.";
         }
+         try {
+    await loadScriptOnce("vendor/tesseract.min.js");
+  } catch (e) {
+    /* Si falla la descarga, sigue a la validación de abajo */
+  }
         if (!window.Tesseract) {
           if (overlay?.querySelector(".pampaia-doc-status"))
             overlay.querySelector(".pampaia-doc-status").textContent =
