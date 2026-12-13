@@ -3,6 +3,7 @@
   <head>
     <head>
     <meta charset="UTF-8" />
+    <meta name="theme-color" content="#f59e0b" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pampa Tambo ERP | Software de Gestión y Control Lechero</title>
     <meta name="description" content="Optimizá la producción de leche, control reproductivo, alimentación y sanidad de tu tambo con nuestro sistema ERP especializado en Argentina." />
@@ -11,6 +12,19 @@
     <meta property="og:description" content="Optimizá la producción de leche, control reproductivo, alimentación y sanidad de tu tambo." />
     <meta property="og:url" content="https://solucioneseningenieria.com.ar/pampatambo-erp/" />
     <meta property="og:type" content="website" />
+    <!-- CSS de Leaflet cargado sin bloquear el pintado inicial -->
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href="vendor/leaflet/leaflet.css" /></noscript>
+
+<!-- JS de Leaflet descargado en paralelo sin detener el HTML -->
+<script defer src="vendor/leaflet/leaflet.js"></script>
+
+    <link rel="stylesheet" href="pampa-brand.css" />  
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
 
     <style id="pampa-anti-cls">
       .empresa-portada {
@@ -406,42 +420,31 @@
       })(p4f18c8_0x3545, 0xefeb3),
         (window[p4f18c8_0x33d055(0x13b)] = "tambo_license"));
     </script>
-
-    <script
-      src="./vendor/pampa-seat-control.js"
-      data-product="pampa-tambo"
-    ></script>
-    <script src="./pampa-license-expiry-ui.js"></script>
-    <script src="./pampa-sync-envelope.js?v=1"></script>
-    <script src="./vendor/dexie.min.js"></script>
+    <!-- JS de Leaflet descargado en paralelo sin detener el HTML -->
+    <script defer src="vendor/leaflet/leaflet.js"></script>
+    <script defer src="./vendor/pampa-seat-control.js" data-product="pampa-tambo"></script>
+    <script defer src="./pampa-license-expiry-ui.js"></script>
+    <script defer src="./pampa-sync-envelope.js?v=1"></script>
+    <script defer src="./vendor/dexie.min.js"></script>
     <!-- Licencia firmada PAMPAN1 verificada en el equipo: la PWA del pack acepta la misma licencia que el exe. -->
-    <script src="./vendor/pampa-license-key.js"></script>
-    <script src="./vendor/pampa-license-verify.js"></script>
-    <script src="./pampa-core-sync.js"></script>
-    <script src="./pampa-report-voice.js"></script>
-    <script src="./vendor/pampa-search.js?v=5"></script>
-    <script src="./vendor/pampa-fiscal-normativa.js" data-app="tambo"></script>
-    <script src="./vendor/boletin-oficial.browser.js"></script>
-    <meta name="theme-color" content="#f59e0b" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    
-    
-    <script src="./lume-retenciones.js"></script>
+    <script defer src="./vendor/pampa-license-key.js"></script>
+    <script defer src="./vendor/pampa-license-verify.js"></script>
+    <script defer src="./pampa-core-sync.js"></script>
+    <script defer src="./pampa-report-voice.js"></script>
+    <script defer src="./vendor/pampa-search.js?v=5"></script>
+    <script defer src="./vendor/pampa-fiscal-normativa.js" data-app="tambo"></script>
+    <script defer src="./vendor/boletin-oficial.browser.js"></script>
+    <script defer src="./lume-retenciones.js"></script>
     <!-- ARCA en la prueba web: fiscal simulado en este equipo, sin validez fiscal (la web no puede llamar a ARCA). -->
-    <script src="./pampa-arca-web.js"></script>
-    <script src="./arca-web-tambo.js"></script>
+    <script defer src="./pampa-arca-web.js"></script>
+    <script defer src="./arca-web-tambo.js"></script>
     <!-- ARCA · Liquidación pecuaria (WSLSP) de la venta de hacienda: controles y vista previa, sin envío. -->
-    <script src="./lsp-hacienda-tambo.js"></script>
-    <script src="./collares.js"></script>
-    <script src="./analisis-suelo.js?v=1"></script>
-    <script src="./sigsa-txt.js?v=1"></script>
-    <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="pampa-brand.css" />
-    <script src="vendor/leaflet/leaflet.js"></script>
+    <script defer src="./lsp-hacienda-tambo.js"></script>
+    <script defer src="./collares.js"></script>
+    <script defer src="./analisis-suelo.js?v=1"></script>
+    <script defer src="./sigsa-txt.js?v=1"></script>
+    
+    
     <style>
       :root {
         --bg-primary: #0f1419;
