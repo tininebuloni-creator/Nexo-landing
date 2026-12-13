@@ -1,6 +1,29 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+
+    <script id="pampa-lazy-helper">
+      const _loadedScripts = {};
+      window.loadScriptOnce = function (src) {
+        if (_loadedScripts[src]) return _loadedScripts[src];
+        _loadedScripts[src] = new Promise((resolve, reject) => {
+          const s = document.createElement("script");
+          s.src = src;
+          s.async = true;
+          s.onload = resolve;
+          s.onerror = () => reject(new Error("Error cargando: " + src));
+          document.head.appendChild(s);
+        });
+        return _loadedScripts[src];
+      };
+      window.loadCssOnce = function (href) {
+        if (document.querySelector('link[href="' + href + '"]')) return;
+        const l = document.createElement("link");
+        l.rel = "stylesheet";
+        l.href = href;
+        document.head.appendChild(l);
+      };
+    </script>
 <script id="pampa-web-no-install">(function(){try{window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();});var sw=navigator.serviceWorker;if(sw){sw.register=function(){return Promise.reject(new Error('La prueba web no se instala'));};sw.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}}catch(error){}}());</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">

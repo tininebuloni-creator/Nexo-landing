@@ -1,6 +1,29 @@
 <!doctype html>
 <html lang="es">
   <head>
+
+    <script id="pampa-lazy-helper">
+      const _loadedScripts = {};
+      window.loadScriptOnce = function (src) {
+        if (_loadedScripts[src]) return _loadedScripts[src];
+        _loadedScripts[src] = new Promise((resolve, reject) => {
+          const s = document.createElement("script");
+          s.src = src;
+          s.async = true;
+          s.onload = resolve;
+          s.onerror = () => reject(new Error("Error cargando: " + src));
+          document.head.appendChild(s);
+        });
+        return _loadedScripts[src];
+      };
+      window.loadCssOnce = function (href) {
+        if (document.querySelector('link[href="' + href + '"]')) return;
+        const l = document.createElement("link");
+        l.rel = "stylesheet";
+        l.href = href;
+        document.head.appendChild(l);
+      };
+    </script>
     <head>
     <meta charset="UTF-8" />
     <meta name="theme-color" content="#f59e0b" />
@@ -14,12 +37,13 @@
     <meta property="og:type" content="website" />
     <!-- CSS de Leaflet cargado sin bloquear el pintado inicial -->
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css" media="print" onload="this.media='all'" />
-<noscript><link rel="stylesheet" href="vendor/leaflet/leaflet.css" /></noscript>
+<noscript><link rel="stylesheet" href="vendor/leaflet/leaflet.css" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="vendor/leaflet/leaflet.css" /></noscript></noscript>
 
 <!-- JS de Leaflet descargado en paralelo sin detener el HTML -->
 <script defer src="vendor/leaflet/leaflet.js"></script>
 
-    <link rel="stylesheet" href="pampa-brand.css" />  
+    <link rel="stylesheet" href="pampa-brand.css" />
+    <link rel="preload" as="image" href="logo2.webp" fetchpriority="high" />  
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
@@ -53,8 +77,7 @@
 }
 
 /* 2. Si el aviso de trial se inserta arriba, que flote o no empuje .app */
-.pampa-trial,
-body > div:not(.app):not(#pampa-local-data-notice) {
+.pampa-trial{
   position: fixed !important;
   bottom: 12px;
   right: 12px;
@@ -387,7 +410,7 @@ body > div:not(.app):not(#pampa-local-data-notice) {
           } catch (_0x2fe1ec) {}
         })());
     </script>
-    <script src="pampa-trial-guard.js"></script>
+    <script defer src="pampa-trial-guard.js"></script>
     <script>
       /*pampa-ofuscado*/ function p4f18c8_0x3545() {
         var _0x24b856 = [
@@ -35801,8 +35824,8 @@ body > div:not(.app):not(#pampa-local-data-notice) {
             setTimeout(() => renderMantenimientoUI(), 0x64));
       };
     </script>
-    <script src="asistente-ia.js?v=3"></script>
-    <script src="pampaia-source.js?v=pampaia-published-8"></script>
+    <script defer src="asistente-ia.js?v=3"></script>
+    <script defer src="pampaia-source.js?v=pampaia-published-8"></script>
     <script>
       /*pampa-ofuscado*/ function peb2159_0x3576(_0x5cdbba, _0x5a78d5) {
         _0x5cdbba = _0x5cdbba - 0x167;
@@ -35923,7 +35946,7 @@ body > div:not(.app):not(#pampa-local-data-notice) {
         return p75b5eb_0x2ed9();
       }
     </script>
-    <script src="./pampa-privacy-popup.js?v=sin-instalar"></script>
-    <script src="./trial-progress.js"></script>
+    <script defer src="./pampa-privacy-popup.js?v=sin-instalar"></script>
+    <script defer src="./trial-progress.js"></script>
   </body>
 </html>

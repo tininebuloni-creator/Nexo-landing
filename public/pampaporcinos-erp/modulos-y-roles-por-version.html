@@ -1,6 +1,29 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+
+    <script id="pampa-lazy-helper">
+      const _loadedScripts = {};
+      window.loadScriptOnce = function (src) {
+        if (_loadedScripts[src]) return _loadedScripts[src];
+        _loadedScripts[src] = new Promise((resolve, reject) => {
+          const s = document.createElement("script");
+          s.src = src;
+          s.async = true;
+          s.onload = resolve;
+          s.onerror = () => reject(new Error("Error cargando: " + src));
+          document.head.appendChild(s);
+        });
+        return _loadedScripts[src];
+      };
+      window.loadCssOnce = function (href) {
+        if (document.querySelector('link[href="' + href + '"]')) return;
+        const l = document.createElement("link");
+        l.rel = "stylesheet";
+        l.href = href;
+        document.head.appendChild(l);
+      };
+    </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PampaPorcinos ERP | Módulos y roles por versión</title>
@@ -49,7 +72,41 @@ th { background:#18372d; color:#fff; text-align:left; padding:7px 6px; } td { bo
 @media print { body { background:#fff; } .sheet { margin:0; box-shadow:none; } .actions { display:none; } }
 @media screen and (max-width:900px) { .sheet { width:auto; min-height:auto; margin:0; padding:8vw; } .roles { grid-template-columns:1fr; } }
 </style>
-</head>
+
+    <style id="pampa-anti-cls">
+      .empresa-portada {
+        min-height: 280px;
+      }
+      .empresa-portada-logo {
+        width: 100%;
+        max-width: 480px;
+        height: auto;
+        aspect-ratio: 480 / 280;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: contain;
+        flex-shrink: 0;
+      }
+      @media (max-width: 900px) {
+        .sidebar {
+          position: fixed !important;
+          transform: translateX(-100%);
+        }
+        .sidebar.is-open,
+        .sidebar.open {
+          transform: translateX(0);
+        }
+      }
+      .pampa-trial,
+      #pampa-trial-banner,
+      .pampa-trial-banner{
+        position: fixed !important;
+        bottom: 12px;
+        right: 12px;
+        z-index: 9998;
+      }
+    </style>
+  </head>
 <body>
 <div class="actions"><button onclick="window.print()">Imprimir / guardar PDF</button></div>
 <main class="sheet cover">

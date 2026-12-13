@@ -1,6 +1,29 @@
 <!DOCTYPE html>
 <html lang="es-AR">
 <head>
+
+    <script id="pampa-lazy-helper">
+      const _loadedScripts = {};
+      window.loadScriptOnce = function (src) {
+        if (_loadedScripts[src]) return _loadedScripts[src];
+        _loadedScripts[src] = new Promise((resolve, reject) => {
+          const s = document.createElement("script");
+          s.src = src;
+          s.async = true;
+          s.onload = resolve;
+          s.onerror = () => reject(new Error("Error cargando: " + src));
+          document.head.appendChild(s);
+        });
+        return _loadedScripts[src];
+      };
+      window.loadCssOnce = function (href) {
+        if (document.querySelector('link[href="' + href + '"]')) return;
+        const l = document.createElement("link");
+        l.rel = "stylesheet";
+        l.href = href;
+        document.head.appendChild(l);
+      };
+    </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Términos y Condiciones — Pampa N - S.I.A. en Ingeniería Agronomica</title>
@@ -32,7 +55,41 @@
   .toc ol{margin:0; padding-left:22px}
   footer.legal{margin-top:56px; padding-top:20px; border-top:1px solid var(--border); font-size:13px; color:var(--muted)}
 </style>
-</head>
+
+    <style id="pampa-anti-cls">
+      .empresa-portada {
+        min-height: 280px;
+      }
+      .empresa-portada-logo {
+        width: 100%;
+        max-width: 480px;
+        height: auto;
+        aspect-ratio: 480 / 280;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: contain;
+        flex-shrink: 0;
+      }
+      @media (max-width: 900px) {
+        .sidebar {
+          position: fixed !important;
+          transform: translateX(-100%);
+        }
+        .sidebar.is-open,
+        .sidebar.open {
+          transform: translateX(0);
+        }
+      }
+      .pampa-trial,
+      #pampa-trial-banner,
+      .pampa-trial-banner{
+        position: fixed !important;
+        bottom: 12px;
+        right: 12px;
+        z-index: 9998;
+      }
+    </style>
+  </head>
 <body>
 <div class="wrap">
 
@@ -108,5 +165,5 @@
     © 2026 Pampa N - S.I.A. en Ingeniería. Todos los derechos reservados.
   </footer>
 </div>
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
+<script defer data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
 </html>

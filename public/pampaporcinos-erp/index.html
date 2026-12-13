@@ -1,6 +1,29 @@
 <!doctype html>
 <html lang="es">
   <head>
+
+    <script id="pampa-lazy-helper">
+      const _loadedScripts = {};
+      window.loadScriptOnce = function (src) {
+        if (_loadedScripts[src]) return _loadedScripts[src];
+        _loadedScripts[src] = new Promise((resolve, reject) => {
+          const s = document.createElement("script");
+          s.src = src;
+          s.async = true;
+          s.onload = resolve;
+          s.onerror = () => reject(new Error("Error cargando: " + src));
+          document.head.appendChild(s);
+        });
+        return _loadedScripts[src];
+      };
+      window.loadCssOnce = function (href) {
+        if (document.querySelector('link[href="' + href + '"]')) return;
+        const l = document.createElement("link");
+        l.rel = "stylesheet";
+        l.href = href;
+        document.head.appendChild(l);
+      };
+    </script>
     <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -372,8 +395,9 @@
     <script defer src="vendor/chart.umd.min.js"></script>
     
     
-    <link rel="stylesheet" href="vendor/leaflet/leaflet.css" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="vendor/leaflet/leaflet.css" /></noscript>
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="vendor/leaflet/leaflet.css" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="vendor/leaflet/leaflet.css" /></noscript></noscript>
     <link rel="stylesheet" href="pampa-brand.css" />
+    <link rel="preload" as="image" href="logo2.webp" fetchpriority="high" />
     <script defer src="vendor/leaflet/leaflet.js"></script>
     <style>
       /* === CSS VARIABLES === */

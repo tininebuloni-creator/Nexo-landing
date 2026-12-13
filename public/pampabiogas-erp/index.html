@@ -1,6 +1,29 @@
 <!doctype html>
 <html lang="es">
 	<head>
+
+    <script id="pampa-lazy-helper">
+      const _loadedScripts = {};
+      window.loadScriptOnce = function (src) {
+        if (_loadedScripts[src]) return _loadedScripts[src];
+        _loadedScripts[src] = new Promise((resolve, reject) => {
+          const s = document.createElement("script");
+          s.src = src;
+          s.async = true;
+          s.onload = resolve;
+          s.onerror = () => reject(new Error("Error cargando: " + src));
+          document.head.appendChild(s);
+        });
+        return _loadedScripts[src];
+      };
+      window.loadCssOnce = function (href) {
+        if (document.querySelector('link[href="' + href + '"]')) return;
+        const l = document.createElement("link");
+        l.rel = "stylesheet";
+        l.href = href;
+        document.head.appendChild(l);
+      };
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pampa Biogás ERP | Software de Gestión de Plantas de Biogás</title>
@@ -53,6 +76,7 @@
 		<link rel="stylesheet" href="global.css" />
 		<link rel="stylesheet" href="shared/share-styles/variables.css" />
 		<link rel="stylesheet" href="pampa-brand.css" />
+    <link rel="preload" as="image" href="logo2.webp" fetchpriority="high" />
 		<!-- PWA Meta Tags -->
 <meta name="theme-color" content="#0f1419">
 <!-- Replace or supplement the old tag with the standard version -->
@@ -63,7 +87,7 @@
 <link rel="apple-touch-icon" href="logo2.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="vendor/leaflet/leaflet.css" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="vendor/leaflet/leaflet.css" /></noscript>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="vendor/leaflet/leaflet.css" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="vendor/leaflet/leaflet.css" /></noscript></noscript>
 
 
 <script defer src="vendor/chart.umd.min.js"></script>
