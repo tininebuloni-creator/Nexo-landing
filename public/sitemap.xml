@@ -1,82 +1,93 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://sitemaps.org">
-<url>   
-    <loc>https://solucioneseningenieria.com.ar</loc>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://solucioneseningenieria.com.ar/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
-<url>
-    <loc>https://solucioneseningenieria.com.ar</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://solucioneseningenieria.com.ar</loc>
+  <url>
+    <loc>https://solucioneseningenieria.com.ar/PampaTopografia/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-<url>
-    <loc>https://solucioneseningenieria.com.ar</loc>
-    <lastmod>2026-09-25</lastmod>
+  <url>
+    <loc>https://solucioneseningenieria.com.ar/pampa-hidroponia/</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-<url>
-    <loc>https://solucioneseningenieria.com.ar</loc>
-    <lastmod>2026-09-25</lastmod>
+  <url>
+    <loc>https://solucioneseningenieria.com.ar/pampaagricola-erp/</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-<url>
-    <loc>https://solucioneseningenieria.com.ar</loc>
-    <lastmod>2026-09-25</lastmod>
+  <url>
+    <loc>https://solucioneseningenieria.com.ar/pampaagro-erp/</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-<url>
-    <loc>https://solucioneseningenieria.com.ar</loc>
-    <lastmod>2026-09-25</lastmod>
+  <url>
+    <loc>https://solucioneseningenieria.com.ar/pampabiogas-erp/</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-<url>
-    <loc>https://solucioneseningenieria.com.ar</loc>
-    <lastmod>2026-09-25</lastmod>
+  <url>
+    <loc>https://solucioneseningenieria.com.ar/pampacooperativas-erp/</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-<url>
-    <loc>https://solucioneseningenieria.com.ar</loc>
-    <lastmod>2026-09-25</lastmod>
+  <url>
+    <loc>https://solucioneseningenieria.com.ar/pampafiscal-erp/</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-</url>
-<url>
-    <loc>https://solucioneseningenieria.com.ar</loc>
-    <lastmod>2026-09-25</lastmod>
+  </url>
+  <url>
+    <loc>https://solucioneseningenieria.com.ar/pampaganaderia-erp/</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-</url>
-<url>
-    <loc>https://solucioneseningenieria.com.ar</loc>
-    <lastmod>2026-09-25</lastmod>
+  </url>
+  <url>
+    <loc>https://solucioneseningenieria.com.ar/pampapbp-erp/</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-</url>
-<url>
-    <loc>https://solucioneseningenieria.com.ar</loc>
-    <lastmod>2026-09-25</lastmod>
+  </url>
+  <url>
+    <loc>https://solucioneseningenieria.com.ar/pampaporcinos-erp/</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-</url>
-<url>
-    <loc>https://solucioneseningenieria.com.ar</loc>
-    <lastmod>2026-09-25</lastmod>
+  </url>
+  <url>
+    <loc>https://solucioneseningenieria.com.ar/pampaprecision-erp/</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-</url>
-
+  </url>
+  <url>
+    <loc>https://solucioneseningenieria.com.ar/pampatambo-erp/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://solucioneseningenieria.com.ar/terminos.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://solucioneseningenieria.com.ar/privacidad.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
 </urlset>
