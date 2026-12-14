@@ -27,8 +27,9 @@
 <script id="pampa-web-no-install">(function(){try{window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();});var sw=navigator.serviceWorker;if(sw){sw.register=function(){return Promise.reject(new Error('La prueba web no se instala'));};sw.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}}catch(error){}}());</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pampa Hidroponía ERP | Gestión de Cultivos Hidropónicos</title>
-<meta name="description" content="Gestioná soluciones nutritivas, ciclos de cultivo, costos e inventario de tu producción hidropónica en tiempo real con Pampa Hidroponía ERP." />
+<title>Pampa Hidroponía | Software de Gestión de Cultivos Hidropónicos, CE, pH y Producción Offline</title>
+<meta name="description" content="Software de gestión hidropónica offline-first para productores e invernaderos en Argentina. Control de solución nutritiva (CE y pH), siembra, trasplante, cosecha, insumos y costos sin internet.">
+
 <meta name="theme-color" content="#0f1419">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1240,5 +1241,53 @@ a.tag { cursor: pointer; text-decoration: none; }
 <script defer src="./pampa/pampa-trial-links.js"></script>
 <script defer src="./pampa/trial-progress.js"></script>
 <script defer src="./pampa/pampa-seat-control.js" data-product="pampa-hidroponia"></script>
+<section id="info-pampa-hidroponia" style="max-width: 900px; margin: 40px auto 24px; padding: 24px; background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 12px; color: #e2e8f0; font-family: system-ui, sans-serif;">
+  <h2 style="color: #f3c669; font-size: 1.35rem; margin-bottom: 12px;">
+    Software de Gestión para Hidroponía Offline-First: Solución Nutritiva, Ciclos y Cosecha
+  </h2>
+  <p style="line-height: 1.6; color: #cbd5e1; margin-bottom: 18px; font-size: 0.95rem;">
+    <strong>Pampa Hidroponía</strong> es un sistema de administración productiva diseñado para emprendimientos hidropónicos, invernaderos comerciales y cultivos sin suelo (sistemas NFT, raíz flotante y sustrato) en Argentina. Permite planificar almácigos, trasplantes y cosechas por módulo o bancada, llevar el registro diario de <strong>conductividad eléctrica (CE), pH y temperatura de solución nutritiva</strong>, controlar stock de sales fertilizantes e insumos, y calcular el <strong>costo real por planta o kilogramo cosechado sin depender de conexión a internet</strong>.
+  </p>
+
+  <h3 style="color: #f3c669; font-size: 1.1rem; margin-bottom: 10px;">Preguntas frecuentes sobre Pampa Hidroponía</h3>
+
+  <details style="margin-bottom: 8px; padding: 10px 14px; background: rgba(0, 0, 0, 0.3); border-radius: 8px;">
+    <summary style="cursor: pointer; font-weight: 600; color: #f8fafc;">¿Puedo registrar mediciones de pH, CE y cosechas dentro del invernadero sin señal?</summary>
+    <p style="margin-top: 8px; color: #cbd5e1; font-size: 0.92rem; line-height: 1.5;">
+      Sí. Al ser un sistema 100% Offline-First, puedes cargar mediciones diarias de tanques, correcciones de nutrientes, siembras y entregas directamente en el módulo sin internet y guardar toda la información localmente en tu dispositivo.
+    </p>
+  </details>
+
+  <details style="margin-bottom: 8px; padding: 10px 14px; background: rgba(0, 0, 0, 0.3); border-radius: 8px;">
+    <summary style="cursor: pointer; font-weight: 600; color: #f8fafc;">¿Qué parámetros productivos y económicos permite controlar?</summary>
+    <p style="margin-top: 8px; color: #cbd5e1; font-size: 0.92rem; line-height: 1.5;">
+      Controla evolución de CE y pH por reservorio, consumo de sales nutritivas, fechas estimadas de cosecha por lote, mermas, ventas por cliente y margen neto por ciclo productivo.
+    </p>
+  </details>
+
+  <details style="padding: 10px 14px; background: rgba(0, 0, 0, 0.3); border-radius: 8px;">
+    <summary style="cursor: pointer; font-weight: 600; color: #f8fafc;">¿Cobra abonos mensuales por cantidad de plantas o módulos?</summary>
+    <p style="margin-top: 8px; color: #cbd5e1; font-size: 0.92rem; line-height: 1.5;">
+      No. Pampa Hidroponía funciona sin abonos mensuales obligatorios ni límites de bancadas o variedades cultivadas.
+    </p>
+  </details>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Pampa Hidroponía",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Windows, Web, Android",
+  "description": "Software de gestión hidropónica offline-first en Argentina: control de solución nutritiva (CE y pH), ciclos de cultivo NFT y sustrato, cosecha, insumos y costos.",
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "ARS",
+    "price": "0"
+  }
+}
+</script>
 </body>
+
 </html>

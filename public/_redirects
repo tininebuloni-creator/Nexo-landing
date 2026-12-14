@@ -2,4 +2,6 @@
 /apps/pampatambo-erp /pampatambo-erp/ 301
 /apps/pampaporcinos-erp/* /pampaporcinos-erp/:splat 301
 /apps/pampatambo-erp/* /pampatambo-erp/:splat 301
+/pampabiogas /pampabiogas-erp/ 301
+/pampabiogas/* /pampabiogas-erp/:splat 301
 
