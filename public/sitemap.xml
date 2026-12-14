@@ -1,73 +1,79 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://sitemaps.org">
 <url>   
- <loc>https://solucioneseningenieria.com.ar</loc>
-    <lastmod>2026-09-25</lastmod>
+    <loc>https://solucioneseningenieria.com.ar</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 <url>
-    <loc>https://solucioneseningenieria.com.ar/pampaagro-erp/</loc>
+    <loc>https://solucioneseningenieria.com.ar</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 <url>
-    <loc>https://solucioneseningenieria.com.ar/pampatambo-erp/</loc>
+    <loc>https://solucioneseningenieria.com.ar</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://solucioneseningenieria.com.ar</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 <url>
-    <loc>https://solucioneseningenieria.com.ar/PampaTopografia/</loc>
+    <loc>https://solucioneseningenieria.com.ar</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 <url>
-    <loc>https://solucioneseningenieria.com.ar/pampaganaderia-erp/</loc>
+    <loc>https://solucioneseningenieria.com.ar</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 <url>
-    <loc>https://solucioneseningenieria.com.ar/pampaporcinos-erp/</loc>
+    <loc>https://solucioneseningenieria.com.ar</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 <url>
-    <loc>https://solucioneseningenieria.com.ar/pampaprecision-erp/</loc>
+    <loc>https://solucioneseningenieria.com.ar</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 <url>
-    <loc>https://solucioneseningenieria.com.ar/pampapbp-erp/</loc>
+    <loc>https://solucioneseningenieria.com.ar</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
 </url>
 <url>
-    <loc>https://solucioneseningenieria.com.ar/pampabiogas-erp/</loc>
+    <loc>https://solucioneseningenieria.com.ar</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
 </url>
 <url>
-    <loc>https://solucioneseningenieria.com.ar/pampacooperativas-erp/</loc>
+    <loc>https://solucioneseningenieria.com.ar</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
 </url>
 <url>
-    <loc>https://solucioneseningenieria.com.ar/pampa-hidroponia/</loc>
+    <loc>https://solucioneseningenieria.com.ar</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
 </url>
 <url>
-    <loc>https://solucioneseningenieria.com.ar/pampafiscal-erp/</loc>
+    <loc>https://solucioneseningenieria.com.ar</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
