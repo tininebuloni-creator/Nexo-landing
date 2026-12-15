@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="ERP para gestión de planta de alimentos balanceados porcinos">
+  <title>PlantaBase | ERP Agroindustrial</title>
+  <style>
+    :root {
+      --navy:#10231c; --navy-2:#17372a; --paper:#f4f1e8; --surface:#fffdf8;
+      --line:#dcd8cc; --ink:#18231e; --muted:#6f776f; --green:#335e45;
+      --lime:#c9de75; --amber:#e3a43f; --red:#bd5844; --blue:#4c7780;
+      --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+      --sans:"Avenir Next","Trebuchet MS",sans-serif;
+      --shadow:0 18px 50px rgba(21,40,30,.09);
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px}
+    button,input,select{font:inherit} button{cursor:pointer} .app{min-height:100vh;display:grid;grid-template-columns:260px 1fr}
+    .sidebar{position:fixed;inset:0 auto 0 0;width:260px;background:var(--navy);color:#eaf0e7;padding:25px 17px;display:flex;flex-direction:column;z-index:30;overflow-y:auto}
+    .brand{display:flex;align-items:center;gap:11px;padding:3px 8px 25px;border-bottom:1px solid rgba(255,255,255,.12)}
+    .brand-mark{width:39px;height:39px;border-radius:10px 10px 10px 3px;background:var(--lime);color:var(--navy);display:grid;place-items:center;font-family:var(--serif);font-weight:800;font-size:18px}
+    .brand strong{display:block;font-family:var(--serif);font-size:18px}.brand small{font-size:10px;color:#9db1a4;letter-spacing:.06em;text-transform:uppercase}
+    .plant-state{margin:20px 5px 9px;padding:13px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.035)}
+    .plant-state span{display:flex;align-items:center;gap:7px;font-weight:700;font-size:12px}.plant-state i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 5px rgba(201,222,117,.1)}
+    .plant-state small{display:block;color:#91a699;margin:7px 0 0 15px;font-size:10px}
+    .nav-title{margin:20px 10px 8px;text-transform:uppercase;letter-spacing:.17em;font-size:9px;color:#799184}
+    .nav-btn{width:100%;border:0;background:transparent;color:#b9c8bd;display:grid;grid-template-columns:34px 1fr;align-items:center;text-align:left;padding:9px;border-radius:10px;margin:2px 0;transition:.18s}
+    .nav-btn:hover{background:rgba(255,255,255,.06);color:white}.nav-btn.active{background:var(--lime);color:var(--navy)}
+    .nav-code{font-family:var(--serif);font-size:11px;opacity:.7}.nav-btn b{font-size:12px}.sidebar-foot{margin-top:auto;padding:20px 8px 0;border-top:1px solid rgba(255,255,255,.1);font-size:10px;color:#82998b;line-height:1.5}
+    .main{grid-column:2;min-width:0}.topbar{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 34px;border-bottom:1px solid var(--line);background:rgba(244,241,232,.91);backdrop-filter:blur(12px);position:sticky;top:0;z-index:20}
+    .topbar h1{font-family:var(--serif);font-size:19px;margin:0}.topbar-left{display:flex;align-items:center;gap:12px}.date-label{color:var(--muted);font-size:11px}
+    .top-actions{display:flex;gap:9px;align-items:center}.ghost-btn,.primary-btn,.danger-btn{border-radius:9px;padding:9px 14px;border:1px solid var(--line);font-size:11px;font-weight:800;letter-spacing:.01em}
+    .ghost-btn{background:var(--surface);color:var(--ink)}.primary-btn{background:var(--navy);border-color:var(--navy);color:white}.primary-btn:hover{background:var(--green)}.danger-btn{background:#fff4ef;color:var(--red);border-color:#eacbc3}
+    .menu-btn{display:none;width:37px;height:37px;border:1px solid var(--line);background:var(--surface);border-radius:9px}
+    .workspace{padding:34px;max-width:1500px;margin:auto}.page{display:none;animation:pageIn .28s ease}.page.active{display:block}@keyframes pageIn{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+    .page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:25px}.eyebrow{font-size:9px;text-transform:uppercase;letter-spacing:.17em;color:var(--green);font-weight:900}.page-head h2{font-family:var(--serif);font-size:36px;line-height:1;margin:8px 0 6px;letter-spacing:-.025em}.page-head p{margin:0;color:var(--muted);font-size:12px;max-width:650px;line-height:1.55}
+    .grid{display:grid;gap:18px}.metrics{grid-template-columns:repeat(4,1fr);margin-bottom:18px}.metric{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:20px;position:relative;overflow:hidden}.metric:after{content:"";position:absolute;width:70px;height:70px;border-radius:50%;right:-32px;bottom:-37px;background:var(--metric-color,#dce7ce)}
+    .metric-label{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em}.metric-value{font-family:var(--serif);font-size:28px;margin:7px 0 5px;letter-spacing:-.03em}.metric-foot{font-size:10px;color:var(--muted)}.positive{color:var(--green);font-weight:800}.warning{color:#9a691b;font-weight:800}.negative{color:var(--red);font-weight:800}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:14px}.card-head h3{font-family:var(--serif);font-size:20px;margin:0}.card-head small{color:var(--muted)}
+    .dashboard-grid{grid-template-columns:minmax(0,1.5fr) minmax(280px,.8fr)}.chart-wrap{height:250px;position:relative}.chart-wrap canvas{width:100%;height:100%}
+    .alert-list{display:grid;gap:10px}.alert{border-left:4px solid var(--alert);background:#f7f5ee;border-radius:5px 10px 10px 5px;padding:12px 13px;display:grid;grid-template-columns:1fr auto;gap:3px 10px}.alert b{font-size:12px}.alert p{grid-column:1/3;margin:0;color:var(--muted);font-size:10px;line-height:1.45}.alert time{font-size:9px;color:var(--muted)}
+    .process-card{margin-top:18px}.process-line{display:grid;grid-template-columns:repeat(6,1fr);position:relative}.process-line:before{content:"";position:absolute;left:7%;right:7%;top:20px;border-top:1px dashed #b6bbae}.stage{text-align:center;position:relative}.stage-dot{width:40px;height:40px;margin:0 auto 9px;border:6px solid var(--surface);border-radius:50%;background:var(--lime);box-shadow:0 0 0 1px #aabb8d;display:grid;place-items:center;font-family:var(--serif);font-size:10px;font-weight:800;position:relative}.stage span{font-size:10px;font-weight:800;display:block}.stage small{font-size:9px;color:var(--muted)}
+    .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;background:#eeece4;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.08em;padding:11px 13px}td{padding:13px;border-top:1px solid var(--line);font-size:11px}tbody tr:hover{background:#faf8f1}.badge{display:inline-flex;align-items:center;border-radius:999px;padding:5px 9px;font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.04em}.badge.green{background:#e5eed6;color:#416334}.badge.amber{background:#faecd2;color:#8c5f19}.badge.blue{background:#deecee;color:#315e66}.badge.red{background:#f8ded7;color:#944533}
+    .two-col{grid-template-columns:repeat(2,minmax(0,1fr))}.three-col{grid-template-columns:repeat(3,minmax(0,1fr))}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field label{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0 0 6px;font-weight:800}.field input,.field select{width:100%;border:1px solid var(--line);background:#fffefa;border-radius:8px;padding:10px 11px;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(51,94,69,.1)}.field.full{grid-column:1/-1}.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+    .quality-grid{grid-template-columns:repeat(4,1fr)}.quality-tile{border:1px solid var(--line);background:var(--surface);border-radius:15px;padding:18px}.quality-tile .ring{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;margin-bottom:16px;background:conic-gradient(var(--green) var(--value),#e6e4dc 0);position:relative}.quality-tile .ring:after{content:"";width:43px;height:43px;background:var(--surface);border-radius:50%;position:absolute}.quality-tile .ring b{position:relative;z-index:1;font-family:var(--serif);font-size:13px}.quality-tile h3{font-size:12px;margin:0 0 5px}.quality-tile p{font-size:10px;color:var(--muted);line-height:1.45;margin:0}
+    .checklist{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}.check{background:var(--surface);padding:13px;display:flex;align-items:flex-start;gap:10px}.check input{accent-color:var(--green);margin-top:2px}.check label{font-size:11px;line-height:1.45}.check label small{display:block;color:var(--muted);margin-top:2px}
+    .sim-layout{grid-template-columns:minmax(310px,.8fr) minmax(0,1.35fr)}.result-hero{background:var(--navy);color:white;border-radius:14px;padding:24px;margin-bottom:15px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:15px}.result-hero span{display:block;color:#a7b8aa;font-size:9px;text-transform:uppercase;letter-spacing:.08em}.result-hero strong{display:block;font-family:var(--serif);font-size:27px;margin-top:6px}.result-hero .main-result strong{color:var(--lime);font-size:35px}.financial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.financial-box{border:1px solid var(--line);padding:14px;border-radius:11px}.financial-box span{font-size:9px;color:var(--muted);text-transform:uppercase}.financial-box b{display:block;font-family:var(--serif);font-size:19px;margin-top:6px}.status-strip{margin-top:14px;padding:13px;border-radius:10px;border-left:4px solid var(--status-color);background:#f6f4ed;font-size:11px;line-height:1.5}
+    .bars{display:flex;align-items:flex-end;height:220px;gap:7px;padding-top:12px}.bar-col{height:100%;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:24px}.bar{width:100%;max-width:35px;background:var(--green);border-radius:5px 5px 0 0;min-height:4px;transition:.3s;position:relative}.bar:hover{background:var(--lime)}.bar-col span{font-size:8px;color:var(--muted);margin-top:7px}.bar-tip{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:8px;white-space:nowrap;margin-bottom:4px;color:var(--ink);opacity:0}.bar:hover .bar-tip{opacity:1}
+    .cost-stack{height:24px;display:flex;border-radius:8px;overflow:hidden;margin:17px 0}.cost-stack span{height:100%}.legend{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.legend div{font-size:10px;color:var(--muted);display:flex;align-items:center;gap:7px}.legend i{width:9px;height:9px;border-radius:2px;display:block}
+    .calc-output{background:var(--navy);color:white;border-radius:13px;padding:20px}.calc-output span{font-size:10px;color:#aebdaf;text-transform:uppercase}.calc-output strong{font-family:var(--serif);font-size:31px;display:block;color:var(--lime);margin:7px 0}.calc-output small{color:#aebdaf}.doc-grid{grid-template-columns:repeat(3,1fr)}.doc-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}.doc-card .doc-code{font-family:var(--serif);font-size:11px;color:var(--green)}.doc-card h3{font-size:13px;margin:10px 0 5px}.doc-card p{font-size:10px;color:var(--muted);line-height:1.5;min-height:45px}.doc-card button{width:100%;margin-top:8px}
+    .progress-row{display:grid;grid-template-columns:210px 1fr 45px;align-items:center;gap:12px;margin:13px 0;font-size:10px}.track{height:7px;background:#e5e2d8;border-radius:99px;overflow:hidden}.track span{display:block;height:100%;background:var(--green);border-radius:99px}.progress-row b{text-align:right;font-family:var(--serif)}
+    dialog{border:0;border-radius:18px;padding:0;width:min(600px,calc(100vw - 30px));background:var(--surface);color:var(--ink);box-shadow:0 30px 100px rgba(0,0,0,.3)}dialog::backdrop{background:rgba(9,24,17,.7);backdrop-filter:blur(3px)}.dialog-head{padding:22px 25px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.dialog-head h2{font-family:var(--serif);margin:0;font-size:24px}.dialog-close{border:0;background:transparent;font-size:20px}.dialog-body{padding:24px}.toast{position:fixed;right:24px;bottom:24px;background:var(--navy);color:white;border-left:4px solid var(--lime);padding:13px 17px;border-radius:8px;box-shadow:var(--shadow);z-index:80;transform:translateY(120px);opacity:0;transition:.25s;font-size:11px}.toast.show{transform:none;opacity:1}
+    @media(max-width:1100px){.metrics,.quality-grid{grid-template-columns:repeat(2,1fr)}.dashboard-grid,.sim-layout{grid-template-columns:1fr}.doc-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:760px){.app{display:block}.sidebar{transform:translateX(-100%);transition:.25s;width:min(86vw,300px)}.sidebar.open{transform:none}.main{grid-column:auto}.topbar{padding:0 16px}.menu-btn{display:block}.date-label{display:none}.workspace{padding:22px 14px}.page-head{align-items:flex-start;flex-direction:column}.page-head h2{font-size:31px}.metrics,.quality-grid,.two-col,.three-col,.doc-grid{grid-template-columns:1fr}.metric{padding:17px}.process-line{grid-template-columns:repeat(3,1fr);gap:20px 0}.process-line:before{display:none}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.result-hero{grid-template-columns:1fr 1fr}.main-result{grid-column:1/-1}.financial-grid{grid-template-columns:1fr}.progress-row{grid-template-columns:130px 1fr 38px}.top-actions .ghost-btn{display:none}}
+  </style>
+</head>
+<body>
+
+<h1>Simulador de Balanza / Sensores</h1>
+    <button id="btnSimular">Enviar Alerta de Amperaje Alto</button>
+
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">PB</div><div><strong>PlantaBase</strong><small>ERP agroindustrial</small></div></div>
+      <div class="plant-state"><span><i></i> Planta operativa</span><small>Turno A · Línea principal</small></div>
+      <div class="nav-title">Control</div>
+      <nav>
+        <button class="nav-btn active" data-page="dashboard"><span class="nav-code">01</span><b>Dashboard</b></button>
+        <button class="nav-btn" data-page="production"><span class="nav-code">02</span><b>Producción</b></button>
+        <button class="nav-btn" data-page="equipment"><span class="nav-code">03</span><b>Equipamiento</b></button>
+        <button class="nav-btn" data-page="quality"><span class="nav-code">04</span><b>Calidad y bioseguridad</b></button>
+        <button class="nav-btn" data-page="finance"><span class="nav-code">05</span><b>Finanzas</b></button>
+        <button class="nav-btn" data-page="supply"><span class="nav-code">06</span><b>Abastecimiento</b></button>
+        <button class="nav-btn" data-page="tender"><span class="nav-code">07</span><b>Pliego y compras</b></button>
+      </nav>
+      <div class="sidebar-foot">Planta de alimento balanceado porcino<br><b>Capacidad nominal: 10–15 TM/h</b></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left"><button class="menu-btn" id="menuBtn" aria-label="Abrir navegación">≡</button><div><h1 id="pageTitle">Dashboard operativo</h1><span class="date-label" id="today"></span></div></div>
+        <div class="top-actions"><button class="ghost-btn" id="exportBtn">Exportar datos</button><button class="primary-btn" id="newBatchBtn">Nuevo lote</button></div>
+      </header>
+      <div class="workspace">
+        <section class="page active" id="page-dashboard">
+          <div class="page-head"><div><span class="eyebrow">Vista general</span><h2>Control de planta</h2><p>Seguimiento operacional para una línea automatizada de alimento balanceado porcino.</p></div><button class="ghost-btn" data-go="finance">Abrir simulador financiero</button></div>
+          <div class="grid metrics">
+            <article class="metric" style="--metric-color:#d9e6b0"><span class="metric-label">Producción mensual</span><div class="metric-value" id="monthlyProduction">1.684 TM</div><span class="metric-foot positive">+1,1% sobre el plan</span></article>
+            <article class="metric" style="--metric-color:#c7dbdf"><span class="metric-label">Costo de proceso</span><div class="metric-value">USD 7,86/TM</div><span class="metric-foot positive">USD 0,14 bajo objetivo</span></article>
+            <article class="metric" style="--metric-color:#f2d5a0"><span class="metric-label">Eficiencia de línea</span><div class="metric-value">92,4%</div><span class="metric-foot warning">Meta operativa: 95%</span></article>
+            <article class="metric" style="--metric-color:#d6e1ce"><span class="metric-label">Ahorro neto</span><div class="metric-value" id="dashMargin">USD 30/TM</div><span class="metric-foot positive">Operación óptima</span></article>
+          </div>
+          <div class="grid dashboard-grid">
+            <article class="card"><div class="card-head"><div><h3>Producción mensual</h3><small>Toneladas terminadas · últimos 12 meses</small></div><span class="badge green">En objetivo</span></div><div class="chart-wrap"><canvas id="productionChart" aria-label="Gráfico de producción mensual"></canvas></div></article>
+            <article class="card"><div class="card-head"><div><h3>Alertas operativas</h3><small>Prioridad y seguimiento</small></div><b>3</b></div><div class="alert-list">
+              <div class="alert" style="--alert:var(--amber)"><b>Stock de lisina bajo</b><time>08:42</time><p>Disponible para 4,2 días de producción.</p></div>
+              <div class="alert" style="--alert:var(--red)"><b>Criba próxima a recambio</b><time>Ayer</time><p>Acumula 1.438 TM de las 1.500 TM recomendadas.</p></div>
+              <div class="alert" style="--alert:var(--blue)"><b>Calibración programada</b><time>12 oct.</time><p>Básculas de dosificación y masas patrón INTI.</p></div>
+            </div></article>
+          </div>
+          <article class="card process-card"><div class="card-head"><div><h3>Flujo de proceso</h3><small>Línea unidireccional con separación sanitaria</small></div><span class="badge green">SCADA conectado</span></div><div class="process-line">
+            <div class="stage"><div class="stage-dot">01</div><span>Recepción</span><small>12,4 TM/h</small></div><div class="stage"><div class="stage-dot">02</div><span>Silos</span><small>68% ocupación</small></div><div class="stage"><div class="stage-dot">03</div><span>Molienda</span><small>612 µm</small></div><div class="stage"><div class="stage-dot">04</div><span>Mezclado</span><small>CV 3,8%</small></div><div class="stage"><div class="stage-dot">05</div><span>Pelletizado</span><small>84 °C</small></div><div class="stage"><div class="stage-dot">06</div><span>Despacho</span><small>4 cargas</small></div>
+          </div></article>
+        </section>
+
+        <section class="page" id="page-production">
+          <div class="page-head"><div><span class="eyebrow">Operaciones</span><h2>Producción y trazabilidad</h2><p>Control de lotes desde la materia prima hasta el silo de producto terminado.</p></div><button class="primary-btn open-batch">Crear lote de producción</button></div>
+          <div class="grid metrics">
+            <article class="metric"><span class="metric-label">Ritmo actual</span><div class="metric-value">12,4 TM/h</div><span class="metric-foot">82,7% de capacidad máxima</span></article>
+            <article class="metric"><span class="metric-label">Lotes activos</span><div class="metric-value" id="activeLots">3</div><span class="metric-foot">2 en proceso · 1 en control</span></article>
+            <article class="metric"><span class="metric-label">Pellet conforme</span><div class="metric-value">98,2%</div><span class="metric-foot positive">Meta ≥ 97%</span></article>
+            <article class="metric"><span class="metric-label">Energía específica</span><div class="metric-value">20,1 kWh</div><span class="metric-foot">por tonelada producida</span></article>
+          </div>
+          <article class="card"><div class="card-head"><div><h3>Órdenes de producción</h3><small>Datos persistidos en el backend</small></div><button class="ghost-btn open-batch">Agregar lote</button></div><div class="table-wrap"><table><thead><tr><th>Lote</th><th>Fórmula / Fase</th><th>Volumen</th><th>Micras</th><th>Temperatura</th><th>Estado</th><th>Inicio</th></tr></thead><tbody id="batchRows"></tbody></table></div></article>
+          <div class="grid two-col" style="margin-top:18px">
+            <article class="card"><div class="card-head"><h3>Parámetros por fase</h3></div><div class="table-wrap"><table><thead><tr><th>Fase</th><th>Formato</th><th>Partícula</th><th>Proteína</th></tr></thead><tbody><tr><td>Preiniciador</td><td>Pellet 2–3 mm</td><td>400–500 µm</td><td>21%</td></tr><tr><td>Inicio / desarrollo</td><td>Pellet 3–4 mm</td><td>550–650 µm</td><td>19%</td></tr><tr><td>Engorde</td><td>Pellet / harina</td><td>600–700 µm</td><td>14,5%</td></tr><tr><td>Reproductoras</td><td>Pellet grueso</td><td>650–750 µm</td><td>18% lactancia</td></tr></tbody></table></div></article>
+            <article class="card"><div class="card-head"><h3>Capacidad de almacenamiento</h3><small>Ocupación actual</small></div><div class="progress-row"><span>Silos de maíz · 2.000 t</span><div class="track"><span style="width:72%"></span></div><b>72%</b></div><div class="progress-row"><span>Silos de producto · 180 t</span><div class="track"><span style="width:58%"></span></div><b>58%</b></div><div class="progress-row"><span>Tanques de líquidos</span><div class="track"><span style="width:44%"></span></div><b>44%</b></div><div class="progress-row"><span>Microingredientes</span><div class="track"><span style="width:81%"></span></div><b>81%</b></div></article>
+          </div>
+        </section>
+        <section class="page" id="page-equipment">
+          <div class="page-head"><div><span class="eyebrow">Activos de planta</span><h2>Equipamiento y mantenimiento</h2><p>Inventario técnico, estado operativo, horas de uso y planificación de intervenciones.</p></div><button class="primary-btn open-equipment">Registrar equipo</button></div>
+          <div class="grid metrics">
+            <article class="metric"><span class="metric-label">Equipos registrados</span><div class="metric-value" id="equipmentTotal">0</div><span class="metric-foot">Activos electromecánicos y de control</span></article>
+            <article class="metric"><span class="metric-label">En operación</span><div class="metric-value" id="equipmentOperating">0</div><span class="metric-foot positive" id="equipmentAvailability">0% disponibles</span></article>
+            <article class="metric"><span class="metric-label">Inversión inventariada</span><div class="metric-value" id="equipmentValue">USD 0</div><span class="metric-foot">Valor de adquisición registrado</span></article>
+            <article class="metric"><span class="metric-label">Mantenimiento anual</span><div class="metric-value" id="equipmentMaintenanceBudget">USD 0</div><span class="metric-foot warning" id="equipmentAlerts">0 equipos requieren atención</span></article>
+          </div>
+          <article class="card"><div class="card-head"><div><h3>Inventario técnico</h3><small>El cambio de estado se guarda automáticamente</small></div><div style="display:flex;gap:8px"><select id="equipmentAreaFilter" class="form-select" style="width:auto"><option value="">Todas las áreas</option></select><button class="ghost-btn open-equipment">Nuevo equipo</button></div></div><div class="table-wrap"><table><thead><tr><th>Código</th><th>Equipo</th><th>Área</th><th>Especificación</th><th>Horas</th><th>Inversión</th><th>Mant. anual</th><th>Próximo mantenimiento</th><th>Criticidad</th><th>Estado</th></tr></thead><tbody id="equipmentRows"></tbody></table></div></article>
+          <div class="grid two-col" style="margin-top:18px">
+            <article class="card"><div class="card-head"><h3>Plan preventivo</h3><small>Frecuencias operativas</small></div><div class="checklist"><div class="check"><input type="checkbox" checked disabled><label>Peletizadora: matrices y rodillos<small>Inspección cada 500 h; recambio entre 3.000 y 5.000 TM.</small></label></div><div class="check"><input type="checkbox" checked disabled><label>Molino: martillos y cribas<small>Inversión de martillos cada 1.500 TM.</small></label></div><div class="check"><input type="checkbox" checked disabled><label>Mezclador: prueba de homogeneidad<small>Validación mensual con objetivo CV menor al 5%.</small></label></div><div class="check"><input type="checkbox" checked disabled><label>Balanzas y celdas de carga<small>Calibración con masas patrón y trazabilidad INTI.</small></label></div></div></article>
+            <article class="card"><div class="card-head"><h3>Repuestos críticos</h3><small>Disponibilidad mínima recomendada</small></div><div class="progress-row"><span>Matrices peletizadora</span><div class="track"><span style="width:50%"></span></div><b>2 u.</b></div><div class="progress-row"><span>Juegos de martillos</span><div class="track"><span style="width:75%"></span></div><b>3 u.</b></div><div class="progress-row"><span>Cribas de molino</span><div class="track"><span style="width:50%"></span></div><b>2 u.</b></div><div class="progress-row"><span>Rodamientos críticos</span><div class="track"><span style="width:80%"></span></div><b>8 u.</b></div></article>
+          </div>
+        </section>
+        <section class="page" id="page-quality">
+          <div class="page-head"><div><span class="eyebrow">Inocuidad</span><h2>Calidad y bioseguridad</h2><p>Puntos críticos del proceso, segregación sanitaria y prevención de contaminación cruzada.</p></div><button class="ghost-btn" id="saveChecks">Guardar auditoría</button></div>
+          <div class="grid quality-grid">
+            <article class="quality-tile"><div class="ring" style="--value:96%"><b>96%</b></div><h3>Homogeneidad</h3><p>CV de mezcla 3,8%. Objetivo obligatorio menor al 5%.</p></article>
+            <article class="quality-tile"><div class="ring" style="--value:84%"><b>84 °C</b></div><h3>Control térmico</h3><p>Dentro del rango PCC de 82–85 °C durante 30–45 segundos.</p></article>
+            <article class="quality-tile"><div class="ring" style="--value:88%"><b>612</b></div><h3>Granulometría</h3><p>Micras promedio del lote de engorde actual.</p></article>
+            <article class="quality-tile"><div class="ring" style="--value:92%"><b>92%</b></div><h3>Cumplimiento</h3><p>Resultado consolidado de la auditoría mensual.</p></article>
+          </div>
+          <div class="grid two-col" style="margin-top:18px">
+            <article class="card"><div class="card-head"><div><h3>Auditoría de contaminación cruzada</h3><small>Lista mensual de verificación</small></div><span class="badge amber" id="checkProgress">5 / 8</span></div><div class="checklist" id="qualityChecklist">
+              <div class="check"><input type="checkbox" checked id="q1"><label for="q1">Secuencia de producción validada<small>Dietas medicadas procesadas al final de la secuencia.</small></label></div>
+              <div class="check"><input type="checkbox" checked id="q2"><label for="q2">Flushing documentado<small>Lote de arrastre identificado y trazable.</small></label></div>
+              <div class="check"><input type="checkbox" checked id="q3"><label for="q3">Imanes y cribas inspeccionados<small>Sin acumulación ni cuerpos extraños.</small></label></div>
+              <div class="check"><input type="checkbox" checked id="q4"><label for="q4">Puntos ciegos liberados<small>Compuertas, elevadores y transportadores revisados.</small></label></div>
+              <div class="check"><input type="checkbox" checked id="q5"><label for="q5">Control de plagas vigente<small>Estaciones y registros sin desvíos.</small></label></div>
+              <div class="check"><input type="checkbox" id="q6"><label for="q6">Microtrazadores analizados<small>Muestras pendientes de laboratorio.</small></label></div>
+              <div class="check"><input type="checkbox" id="q7"><label for="q7">Arco de desinfección verificado<small>Control químico de camiones tolva.</small></label></div>
+              <div class="check"><input type="checkbox" id="q8"><label for="q8">Indumentaria por zona auditada<small>Separación zona sucia, transición y limpia.</small></label></div>
+            </div></article>
+            <article class="card"><div class="card-head"><h3>Zonificación sanitaria</h3><small>Flujo sin retrocesos</small></div><div class="alert-list"><div class="alert" style="--alert:var(--red)"><b>Zona sucia</b><span class="badge red">Ingreso</span><p>Recepción de camiones, tolvas de materia prima y muestreo rápido.</p></div><div class="alert" style="--alert:var(--amber)"><b>Zona de transición</b><span class="badge amber">Proceso</span><p>Molienda, dosificación, mezclado y torre central.</p></div><div class="alert" style="--alert:var(--green)"><b>Zona limpia</b><span class="badge green">Controlada</span><p>Pelletizado, enfriado, silos finales y despacho.</p></div></div><div class="status-strip" style="--status-color:var(--green)"><b>Punto crítico térmico conforme.</b><br>La masa alcanzó 84 °C con 38 segundos de retención, dentro del rango definido para reducción de Salmonella, PPA y PRRS.</div></article>
+          </div>
+        </section>
+
+        <section class="page" id="page-finance">
+          <div class="page-head"><div><span class="eyebrow">Modelo dinámico</span><h2>Viabilidad financiera</h2><p>Simulación de demanda, margen de integración, VAN, TIR estimada y período de recupero.</p></div><button class="ghost-btn" id="resetFinance">Restablecer base</button></div>
+          <div class="grid sim-layout">
+            <article class="card"><div class="card-head"><div><h3>Variables del modelo</h3><small>Modifique los valores para recalcular</small></div></div><form id="financeForm" class="form-grid">
+              <div class="field"><label for="capex">Inversión inicial (USD)</label><input id="capex" type="number" value="1450000" min="0" step="10000"></div>
+              <div class="field"><label for="wacc">Tasa de corte WACC (%)</label><input id="wacc" type="number" value="12" min="0" step="0.1"></div>
+              <div class="field"><label for="sows">Madres productivas</label><input id="sows" type="number" value="4000" min="0" step="100"></div>
+              <div class="field"><label for="consumption">Consumo anual / madre (TM)</label><input id="consumption" type="number" value="5" min="0" step="0.1"></div>
+              <div class="field"><label for="commercialPrice">Alimento comercial (USD/TM)</label><input id="commercialPrice" type="number" value="380" min="0" step="1"></div>
+              <div class="field"><label for="rawCost">Materias primas (USD/TM)</label><input id="rawCost" type="number" value="342" min="0" step="1"></div>
+              <div class="field full"><label for="opex">Procesamiento interno (USD/TM)</label><input id="opex" type="number" value="8" min="0" step="0.1"></div>
+            </form></article>
+            <article class="card"><div class="result-hero"><div class="main-result"><span>Ahorro neto anual</span><strong id="annualSaving">USD 600.000</strong></div><div><span>Demanda anual</span><strong id="annualDemand">20.000 TM</strong></div><div><span>Margen unitario</span><strong id="unitMargin">USD 30</strong></div></div><div class="financial-grid"><div class="financial-box"><span>VAN a 5 años</span><b id="npv">USD 713.000</b></div><div class="financial-box"><span>TIR estimada</span><b id="irr">31,6%</b></div><div class="financial-box"><span>Payback simple</span><b id="payback">2,4 años</b></div></div><div class="status-strip" id="financeStatus" style="--status-color:var(--green)"></div></article>
+          </div>
+          <div class="grid two-col" style="margin-top:18px">
+            <article class="card"><div class="card-head"><div><h3>Cronograma CAPEX</h3><small>USD 1,45 M · desembolsos mensuales</small></div></div><div class="bars" id="capexBars"></div></article>
+            <article class="card"><div class="card-head"><div><h3>Estructura OPEX</h3><small>USD 8,00 por tonelada</small></div></div><div class="cost-stack"><span style="width:43.75%;background:#335e45"></span><span style="width:15.625%;background:#6e8c64"></span><span style="width:18.75%;background:#e3a43f"></span><span style="width:12.5%;background:#4c7780"></span><span style="width:3.125%;background:#98aa78"></span><span style="width:6.25%;background:#bd5844"></span></div><div class="legend"><div><i style="background:#335e45"></i>Energía · USD 3,50</div><div><i style="background:#6e8c64"></i>Caldera · USD 1,25</div><div><i style="background:#e3a43f"></i>Mantenimiento · USD 1,50</div><div><i style="background:#4c7780"></i>Mano de obra · USD 1,00</div><div><i style="background:#98aa78"></i>Director técnico · USD 0,25</div><div><i style="background:#bd5844"></i>Seguros · USD 0,50</div></div></article>
+          </div>
+        </section>
+        <section class="page" id="page-supply">
+          <div class="page-head"><div><span class="eyebrow">Granos y servicios</span><h2>Abastecimiento y maquila</h2><p>Control de contratos, conversión técnica, mermas y cobro del servicio mediante canje.</p></div><button class="primary-btn" id="saveExchange">Registrar operación</button></div>
+          <div class="grid two-col">
+            <article class="card"><div class="card-head"><div><h3>Calculadora de conversión</h3><small>Contrato de maquila · Ley 25.113</small></div></div><div class="form-grid">
+              <div class="field"><label for="grainTons">Grano recibido (TM)</label><input type="number" id="grainTons" value="120" min="0" step="1"></div>
+              <div class="field"><label for="yieldRate">Rendimiento técnico (%)</label><input type="number" id="yieldRate" value="97.5" min="0" max="100" step="0.1"></div>
+              <div class="field"><label for="serviceRate">Tarifa servicio (USD/TM)</label><input type="number" id="serviceRate" value="28" min="0" step="1"></div>
+              <div class="field"><label for="grainPrice">Valor del grano (USD/TM)</label><input type="number" id="grainPrice" value="195" min="0" step="1"></div>
+            </div><div class="grid two-col" style="margin-top:18px"><div class="calc-output"><span>Producto terminado</span><strong id="finishedTons">117,0 TM</strong><small id="lossTons">Merma técnica: 3,0 TM</small></div><div class="calc-output"><span>Grano aplicado al pago</span><strong id="paymentGrain">17,2 TM</strong><small id="serviceTotal">Servicio: USD 3.360</small></div></div></article>
+            <article class="card"><div class="card-head"><div><h3>Documentación de la operación</h3><small>Control fiscal y de trazabilidad</small></div><span class="badge amber">4 / 6</span></div><div class="checklist">
+              <div class="check"><input type="checkbox" checked><label>Carta de Porte Electrónica<small>Traslado del grano a planta.</small></label></div><div class="check"><input type="checkbox" checked><label>Comprobante C1116A<small>Recepción y depósito del grano.</small></label></div><div class="check"><input type="checkbox" checked><label>Anexo de maquila firmado<small>Propiedad, conversión y mermas pactadas.</small></label></div><div class="check"><input type="checkbox" checked><label>Certificado de calidad<small>Humedad, materias extrañas y granos dañados.</small></label></div><div class="check"><input type="checkbox"><label>Liquidación del servicio<small>Factura y valorización del canje.</small></label></div><div class="check"><input type="checkbox"><label>Constancia de retiro<small>Entrega del producto elaborado.</small></label></div>
+            </div></article>
+          </div>
+          <article class="card" style="margin-top:18px"><div class="card-head"><div><h3>Contratos vigentes</h3><small>Seguimiento de cupos y entregas</small></div></div><div class="table-wrap"><table><thead><tr><th>Contrato</th><th>Productor</th><th>Modalidad</th><th>Grano comprometido</th><th>Entregado</th><th>Vigencia</th><th>Estado</th></tr></thead><tbody><tr><td>MQ-2026-014</td><td>Los Aromos S.A.</td><td>Maquila</td><td>1.200 TM</td><td>63%</td><td>Dic. 2026</td><td><span class="badge green">Activo</span></td></tr><tr><td>CJ-2026-008</td><td>Agropecuaria Norte</td><td>Canje</td><td>850 TM</td><td>88%</td><td>Nov. 2026</td><td><span class="badge green">Activo</span></td></tr><tr><td>MQ-2026-019</td><td>El Trébol Coop.</td><td>Maquila</td><td>2.100 TM</td><td>21%</td><td>Mar. 2027</td><td><span class="badge blue">Inicial</span></td></tr></tbody></table></div></article>
+        </section>
+
+        <section class="page" id="page-tender">
+          <div class="page-head"><div><span class="eyebrow">Adquisiciones</span><h2>Pliego técnico y compras</h2><p>Matriz de cumplimiento para cotización, contratación, montaje y aceptación de equipos.</p></div><button class="primary-btn" id="saveTender">Guardar evaluación</button></div>
+          <div class="grid metrics"><article class="metric"><span class="metric-label">CAPEX electromecánico</span><div class="metric-value">USD 910 K</div><span class="metric-foot">Base sin obra civil</span></article><article class="metric"><span class="metric-label">Cumplimiento técnico</span><div class="metric-value" id="tenderCompliance">83%</div><span class="metric-foot warning">5 puntos por validar</span></article><article class="metric"><span class="metric-label">Garantía requerida</span><div class="metric-value">24 meses</div><span class="metric-foot">Incluye repuestos y viáticos</span></article><article class="metric"><span class="metric-label">Retención de pago</span><div class="metric-value">10%</div><span class="metric-foot">Hasta aceptación definitiva</span></article></div>
+          <div class="grid doc-grid">
+            <article class="doc-card"><span class="doc-code">BLOQUE A</span><h3>Recepción y limpieza</h3><p>Piquera rápida, cribado, imanes y dos silos de 1.000 toneladas.</p><button class="ghost-btn tender-check" data-checked="true">Conforme</button></article>
+            <article class="doc-card"><span class="doc-code">BLOQUE B</span><h3>Molienda</h3><p>Molino de martillos de 75 HP, variador y control de granulometría.</p><button class="ghost-btn tender-check" data-checked="true">Conforme</button></article>
+            <article class="doc-card"><span class="doc-code">BLOQUE C</span><h3>Dosificación y mezcla</h3><p>Mezclador de doble eje de 2 t/lote y micro-bins; CV menor al 5%.</p><button class="ghost-btn tender-check" data-checked="true">Conforme</button></article>
+            <article class="doc-card"><span class="doc-code">BLOQUE D</span><h3>Pelletizado</h3><p>Prensa de 120 HP y acondicionador para 82–85 °C.</p><button class="ghost-btn tender-check" data-checked="true">Conforme</button></article>
+            <article class="doc-card"><span class="doc-code">CONTROL</span><h3>SCADA / PLC</h3><p>Trazabilidad por lote, recetas, pesaje, alarmas y reportes.</p><button class="ghost-btn tender-check" data-checked="true">Conforme</button></article>
+            <article class="doc-card"><span class="doc-code">LEGAL</span><h3>Garantías y penalidades</h3><p>Caución, fondo de reparo, ART, indemnidad y cláusula resolutoria.</p><button class="danger-btn tender-check" data-checked="false">Pendiente</button></article>
+          </div>
+          <article class="card" style="margin-top:18px"><div class="card-head"><div><h3>Hitos contractuales</h3><small>Condiciones mínimas de aceptación</small></div></div><div class="table-wrap"><table><thead><tr><th>Hito</th><th>Criterio</th><th>Garantía / penalidad</th><th>Responsable</th><th>Estado</th></tr></thead><tbody><tr><td>Entrega</td><td>Cronograma contractual</td><td>0,5% semanal · tope 10%</td><td>Proveedor</td><td><span class="badge green">Definido</span></td></tr><tr><td>Capacidad</td><td>10–15 TM/h sostenidas</td><td>Prueba con producto</td><td>Proveedor + planta</td><td><span class="badge green">Definido</span></td></tr><tr><td>Homogeneidad</td><td>CV menor al 5%</td><td>Ensayo con trazadores</td><td>Laboratorio</td><td><span class="badge amber">A validar</span></td></tr><tr><td>Bioseguridad</td><td>82–85 °C · 30–45 s</td><td>Rechazo por incumplimiento</td><td>Director técnico</td><td><span class="badge green">Definido</span></td></tr><tr><td>Aceptación</td><td>Marcha continua y documentación</td><td>Libera retención del 10%</td><td>Comitente</td><td><span class="badge blue">Programado</span></td></tr></tbody></table></div></article>
+        </section>
+      </div>
+    </main>
+  </div>
+
+<!-- Cartel flotante de estado de red. Por defecto oculto -->
+<div id="network-toast" style="
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 25px;
+    border-radius: 4px;
+    font-weight: bold;
+    z-index: 9999;
+    display: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    font-family: sans-serif;
+    text-transform: uppercase;">
+    Estado de Red
+</div>
+
+  <dialog id="batchDialog">
+    <div class="dialog-head"><h2>Nuevo lote de producción</h2><button class="dialog-close" id="closeDialog" aria-label="Cerrar">×</button></div>
+    <form class="dialog-body" id="batchForm">
+      <div class="form-grid">
+        <div class="field"><label for="batchId">Identificador</label><input id="batchId" required value="LT-2026-"></div>
+        <div class="field"><label for="batchPhase">Fase</label><select id="batchPhase"><option>Preiniciador</option><option>Inicio / desarrollo</option><option selected>Engorde</option><option>Reproductoras</option></select></div>
+        <div class="field"><label for="batchVolume">Volumen (TM)</label><input id="batchVolume" type="number" required value="24" min="1" step="1"></div>
+        <div class="field"><label for="batchMicrons">Granulometría (µm)</label><input id="batchMicrons" type="number" required value="620" min="300" step="10"></div>
+        <div class="field"><label for="batchTemp">Temperatura (°C)</label><input id="batchTemp" type="number" required value="84" min="0" step="1"></div>
+        <div class="field"><label for="batchStatus">Estado inicial</label><select id="batchStatus"><option>Programado</option><option selected>En proceso</option><option>Control</option></select></div>
+      </div>
+      <div class="form-actions"><button type="button" class="ghost-btn" id="cancelDialog">Cancelar</button><button class="primary-btn" type="submit">Crear lote</button></div>
+    </form>
+  </dialog>
+  <dialog id="equipmentDialog">
+    <div class="dialog-head"><h2>Registrar equipamiento</h2><button class="dialog-close" id="closeEquipmentDialog" aria-label="Cerrar">×</button></div>
+    <form class="dialog-body" id="equipmentForm">
+      <div class="form-grid">
+        <div class="field"><label for="equipmentId">Código interno</label><input id="equipmentId" required placeholder="EQ-AREA-01"></div>
+        <div class="field"><label for="equipmentName">Nombre del equipo</label><input id="equipmentName" required></div>
+        <div class="field"><label for="equipmentArea">Área</label><input id="equipmentArea" required placeholder="Molienda"></div>
+        <div class="field"><label for="equipmentCriticality">Criticidad</label><select id="equipmentCriticality"><option>Media</option><option selected>Alta</option><option>Crítica</option></select></div>
+        <div class="field full"><label for="equipmentSpecification">Especificación técnica</label><input id="equipmentSpecification" required placeholder="Potencia, capacidad y características principales"></div>
+        <div class="field"><label for="equipmentHours">Horas iniciales</label><input id="equipmentHours" type="number" required value="0" min="0" step="1"></div>
+        <div class="field"><label for="equipmentStatus">Estado</label><select id="equipmentStatus"><option selected>Operativo</option><option>Alerta</option><option>Mantenimiento</option><option>Fuera de servicio</option></select></div>
+        <div class="field"><label for="equipmentInvestment">Costo de adquisición (USD)</label><input id="equipmentInvestment" type="number" required value="0" min="0" step="100"></div>
+        <div class="field"><label for="equipmentMaintenanceCost">Mantenimiento anual (USD)</label><input id="equipmentMaintenanceCost" type="number" required value="0" min="0" step="100"></div>
+        <div class="field full"><label for="equipmentNextMaintenance">Próximo mantenimiento</label><input id="equipmentNextMaintenance" type="date" required value="2026-11-01"></div>
+      </div>
+      <div class="form-actions"><button type="button" class="ghost-btn" id="cancelEquipmentDialog">Cancelar</button><button class="primary-btn" type="submit">Guardar equipo</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>
+    const $ = (q, root=document) => root.querySelector(q);
+    const $$ = (q, root=document) => [...root.querySelectorAll(q)];
+    const money = n => new Intl.NumberFormat('es-AR',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(Number.isFinite(n)?n:0).replace('US$','USD');
+    const num = (n,d=0) => new Intl.NumberFormat('es-AR',{maximumFractionDigits:d,minimumFractionDigits:d}).format(Number.isFinite(n)?n:0);
+    const escapeHTML = value => String(value).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+    const toast = message => {const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove('show'),2400)};
+    async function api(path, options={}) {
+      const response=await fetch(path,{...options,headers:{'Content-Type':'application/json',...(options.headers||{})}});
+      const payload=await response.json().catch(()=>({error:'Respuesta inválida del servidor'}));
+      if(!response.ok)throw new Error(payload.error||'No se pudo completar la operación');
+      return payload;
+    }
+
+    const titles={dashboard:'Dashboard operativo',production:'Producción y trazabilidad',equipment:'Equipamiento y mantenimiento',quality:'Calidad y bioseguridad',finance:'Viabilidad financiera',supply:'Abastecimiento y maquila',tender:'Pliego técnico y compras'};
+    function go(page){
+      $$('.page').forEach(el=>el.classList.toggle('active',el.id===`page-${page}`));
+      $$('.nav-btn').forEach(el=>el.classList.toggle('active',el.dataset.page===page));
+      $('#pageTitle').textContent=titles[page]; $('#sidebar').classList.remove('open');
+      history.replaceState(null,'',`#${page}`); window.scrollTo({top:0,behavior:'smooth'});
+      if(page==='dashboard') setTimeout(drawProductionChart,60);
+    }
+    $$('.nav-btn').forEach(btn=>btn.addEventListener('click',()=>go(btn.dataset.page)));
+    $$('[data-go]').forEach(btn=>btn.addEventListener('click',()=>go(btn.dataset.go)));
+    $('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('open');
+    $('#today').textContent=new Intl.DateTimeFormat('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
+
+    const production=[1420,1510,1488,1595,1630,1560,1690,1715,1662,1740,1658,1684];
+    const monthNames=['Nov','Dic','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct'];
+    function drawProductionChart(){
+      const canvas=$('#productionChart'); if(!canvas||!canvas.offsetWidth)return;
+      const dpr=window.devicePixelRatio||1,w=canvas.offsetWidth,h=canvas.offsetHeight;
+      canvas.width=w*dpr;canvas.height=h*dpr;const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+      const pad={l:43,r:15,t:15,b:30},cw=w-pad.l-pad.r,ch=h-pad.t-pad.b,min=1300,max=1800;
+      ctx.font='9px Avenir Next, sans-serif';ctx.fillStyle='#7a817b';ctx.textAlign='right';ctx.strokeStyle='#dedbd1';ctx.lineWidth=1;
+      [1300,1400,1500,1600,1700,1800].forEach(v=>{const y=pad.t+ch-(v-min)/(max-min)*ch;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText(v,pad.l-8,y+3)});
+      ctx.textAlign='center';monthNames.forEach((m,i)=>ctx.fillText(m,pad.l+i*cw/(monthNames.length-1),h-8));
+      const pts=production.map((v,i)=>({x:pad.l+i*cw/(production.length-1),y:pad.t+ch-(v-min)/(max-min)*ch}));
+      const grad=ctx.createLinearGradient(0,pad.t,0,pad.t+ch);grad.addColorStop(0,'rgba(51,94,69,.28)');grad.addColorStop(1,'rgba(51,94,69,0)');
+      ctx.beginPath();ctx.moveTo(pts[0].x,pad.t+ch);pts.forEach(p=>ctx.lineTo(p.x,p.y));ctx.lineTo(pts.at(-1).x,pad.t+ch);ctx.closePath();ctx.fillStyle=grad;ctx.fill();
+      ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle='#335e45';ctx.lineWidth=2.5;ctx.stroke();
+      pts.forEach((p,i)=>{ctx.beginPath();ctx.arc(p.x,p.y,i===pts.length-1?4:2.5,0,Math.PI*2);ctx.fillStyle=i===pts.length-1?'#c9de75':'#335e45';ctx.fill();if(i===pts.length-1){ctx.strokeStyle='#335e45';ctx.lineWidth=2;ctx.stroke()}});
+    }
+    window.addEventListener('resize',drawProductionChart);setTimeout(drawProductionChart,40);
+
+    const defaultBatches=[
+      {id:'LT-2026-184',phase:'Engorde',volume:48,microns:620,temp:84,status:'En proceso',start:'04/10 07:15'},
+      {id:'LT-2026-183',phase:'Inicio / desarrollo',volume:32,microns:580,temp:83,status:'Control',start:'04/10 03:40'},
+      {id:'LT-2026-182',phase:'Reproductoras',volume:40,microns:690,temp:84,status:'Terminado',start:'03/10 21:10'},
+      {id:'LT-2026-181',phase:'Preiniciador',volume:18,microns:460,temp:85,status:'Terminado',start:'03/10 17:25'}
+    ];
+    let batches=[...defaultBatches];
+    const badgeClass=s=>s==='Terminado'?'green':s==='En proceso'?'blue':s==='Control'?'amber':'red';
+    function renderBatches(){
+      $('#batchRows').innerHTML=batches.map(b=>`<tr><td><b>${escapeHTML(b.id)}</b></td><td>${escapeHTML(b.phase)}</td><td>${num(+b.volume)} TM</td><td>${num(+b.microns)} µm</td><td>${num(+b.temp)} °C</td><td><span class="badge ${badgeClass(b.status)}">${escapeHTML(b.status)}</span></td><td>${escapeHTML(b.start)}</td></tr>`).join('');
+      $('#activeLots').textContent=batches.filter(b=>b.status!=='Terminado').length;
+    }
+    renderBatches();
+    const batchDialog=$('#batchDialog');
+    function openBatch(){batchDialog.showModal();setTimeout(()=>$('#batchId').focus(),50)}
+    $('#newBatchBtn').onclick=openBatch;$$('.open-batch').forEach(x=>x.onclick=openBatch);
+    $('#closeDialog').onclick=()=>batchDialog.close();$('#cancelDialog').onclick=()=>batchDialog.close();
+    $('#batchForm').addEventListener('submit',async e=>{e.preventDefault();const submit=e.submitter;submit.disabled=true;try{const now=new Date(),draft={id:$('#batchId').value.trim(),phase:$('#batchPhase').value,volume:+$('#batchVolume').value,microns:+$('#batchMicrons').value,temp:+$('#batchTemp').value,status:$('#batchStatus').value,start:new Intl.DateTimeFormat('es-AR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(now).replace(',','')};const created=await api('/api/batches',{method:'POST',body:JSON.stringify(draft)});batches.unshift(created);renderBatches();batchDialog.close();go('production');toast('Lote guardado en la base de datos')}catch(error){toast(error.message)}finally{submit.disabled=false}});
+
+    let equipment=[];
+    const equipmentStatuses=['Operativo','Alerta','Mantenimiento','Fuera de servicio'];
+    function renderEquipmentFilters(){const select=$('#equipmentAreaFilter'),current=select.value,areas=[...new Set(equipment.map(x=>x.area))].sort((a,b)=>a.localeCompare(b,'es'));select.innerHTML='<option value="">Todas las áreas</option>'+areas.map(area=>`<option value="${escapeHTML(area)}">${escapeHTML(area)}</option>`).join('');select.value=areas.includes(current)?current:''}
+    function renderEquipment(){
+      const area=$('#equipmentAreaFilter').value,visible=area?equipment.filter(x=>x.area===area):equipment;
+      $('#equipmentRows').innerHTML=visible.map(item=>`<tr><td><b>${escapeHTML(item.id)}</b></td><td>${escapeHTML(item.name)}</td><td>${escapeHTML(item.area)}</td><td>${escapeHTML(item.specification)}</td><td>${num(+item.hours)} h</td><td>${money(+item.investment)}</td><td>${money(+item.maintenanceCost)}</td><td>${new Date(item.nextMaintenance+'T00:00:00').toLocaleDateString('es-AR')}</td><td><span class="badge ${item.criticality==='Crítica'?'red':item.criticality==='Alta'?'amber':'blue'}">${escapeHTML(item.criticality)}</span></td><td><select class="equipment-state" data-equipment-id="${escapeHTML(item.id)}">${equipmentStatuses.map(status=>`<option ${status===item.status?'selected':''}>${status}</option>`).join('')}</select></td></tr>`).join('');
+      const total=equipment.length,operating=equipment.filter(x=>x.status==='Operativo').length,alerts=total-operating;
+      $('#equipmentTotal').textContent=total;$('#equipmentOperating').textContent=operating;$('#equipmentAvailability').textContent=`${total?num(operating/total*100,0):0}% disponibles`;$('#equipmentAlerts').textContent=`${alerts} equipo${alerts===1?'':'s'} requieren atención`;$('#equipmentValue').textContent=money(equipment.reduce((sum,x)=>sum+(+x.investment||0),0));$('#equipmentMaintenanceBudget').textContent=money(equipment.reduce((sum,x)=>sum+(+x.maintenanceCost||0),0));
+      $$('.equipment-state').forEach(select=>select.addEventListener('change',async()=>{const id=select.dataset.equipmentId;select.disabled=true;try{const updated=await api(`/api/equipment/${encodeURIComponent(id)}`,{method:'PUT',body:JSON.stringify({status:select.value})});const index=equipment.findIndex(x=>x.id===id);if(index>=0)equipment[index]=updated;renderEquipment();toast('Estado del equipo actualizado')}catch(error){toast(error.message);renderEquipment()}finally{select.disabled=false}}));
+    }
+    $('#equipmentAreaFilter').addEventListener('change',renderEquipment);
+    const equipmentDialog=$('#equipmentDialog');
+    function openEquipment(){equipmentDialog.showModal();setTimeout(()=>$('#equipmentId').focus(),50)}
+    $$('.open-equipment').forEach(button=>button.addEventListener('click',openEquipment));
+    $('#closeEquipmentDialog').onclick=()=>equipmentDialog.close();$('#cancelEquipmentDialog').onclick=()=>equipmentDialog.close();
+    $('#equipmentForm').addEventListener('submit',async event=>{event.preventDefault();const submit=event.submitter;submit.disabled=true;try{const draft={id:$('#equipmentId').value.trim(),name:$('#equipmentName').value.trim(),area:$('#equipmentArea').value.trim(),specification:$('#equipmentSpecification').value.trim(),status:$('#equipmentStatus').value,hours:+$('#equipmentHours').value,nextMaintenance:$('#equipmentNextMaintenance').value,criticality:$('#equipmentCriticality').value,investment:+$('#equipmentInvestment').value,maintenanceCost:+$('#equipmentMaintenanceCost').value};const created=await api('/api/equipment',{method:'POST',body:JSON.stringify(draft)});equipment.unshift(created);renderEquipmentFilters();renderEquipment();equipmentDialog.close();event.target.reset();go('equipment');toast('Equipo y costos guardados')}catch(error){toast(error.message)}finally{submit.disabled=false}});
+
+    const checkboxes=$$('#qualityChecklist input');
+    function updateChecks(){const count=checkboxes.filter(c=>c.checked).length;$('#checkProgress').textContent=`${count} / ${checkboxes.length}`;$('#checkProgress').className=`badge ${count===checkboxes.length?'green':'amber'}`}
+    checkboxes.forEach(c=>c.onchange=updateChecks);updateChecks();
+    $('#saveChecks').onclick=async()=>{try{await api('/api/settings/quality',{method:'PUT',body:JSON.stringify({value:checkboxes.map(c=>c.checked)})});toast('Auditoría guardada en la base de datos')}catch(error){toast(error.message)}};
+
+    const financeIds=['capex','wacc','sows','consumption','commercialPrice','rawCost','opex'];
+    const financeDefaults={capex:1450000,wacc:12,sows:4000,consumption:5,commercialPrice:380,rawCost:342,opex:8};
+    function irr(cashflows){let lo=-.9999,hi=10;const calc=r=>cashflows.reduce((s,c,i)=>s+c/Math.pow(1+r,i),0);if(calc(lo)*calc(hi)>0)return NaN;for(let i=0;i<180;i++){const mid=(lo+hi)/2;if(calc(mid)>0)lo=mid;else hi=mid}return(lo+hi)/2}
+    function calculateFinance(){
+      const v=Object.fromEntries(financeIds.map(id=>[id,+$(`#${id}`).value||0]));
+      const demand=v.sows*v.consumption,margin=v.commercialPrice-v.rawCost-v.opex,saving=demand*margin,rate=v.wacc/100;
+      const npv=-v.capex+[1,2,3,4,5].reduce((s,t)=>s+saving/Math.pow(1+rate,t),0);
+      const projectIrr=irr([-v.capex,saving,saving,saving,saving,saving]);const payback=saving>0?v.capex/saving:Infinity;
+      $('#annualDemand').textContent=`${num(demand)} TM`;$('#unitMargin').textContent=`USD ${num(margin,1)}`;$('#annualSaving').textContent=money(saving);$('#npv').textContent=money(npv);$('#irr').textContent=Number.isFinite(projectIrr)?`${num(projectIrr*100,1)}%`:'No calculable';$('#payback').textContent=Number.isFinite(payback)?`${num(payback,1)} años`:'No recuperable';$('#dashMargin').textContent=`USD ${num(margin,0)}/TM`;
+      const status=$('#financeStatus');let color,title,text;if(margin>25){color='var(--green)';title='Operación óptima';text='El margen sostiene una TIR proyectada competitiva. Mantener producción y planificar compras.'}else if(margin>=15){color='var(--amber)';title='Umbral de monitoreo';text='Revisar consumo energético, cobertura de granos y formulación de mínimo costo.'}else{color='var(--red)';title='Pérdida de viabilidad';text='El margen no cubre adecuadamente amortización y mantenimiento. Evaluar turnos y compra externa.'}status.style.setProperty('--status-color',color);status.innerHTML=`<b>${title}.</b> ${text}`;
+      return v;
+    }
+    let financeSaveTimer;
+    function scheduleFinanceSave(){clearTimeout(financeSaveTimer);const values=calculateFinance();financeSaveTimer=setTimeout(async()=>{try{await api('/api/settings/finance',{method:'PUT',body:JSON.stringify({value:values})})}catch(error){toast(error.message)}},550)}
+    financeIds.forEach(id=>$(`#${id}`).addEventListener('input',scheduleFinanceSave));calculateFinance();
+    $('#resetFinance').onclick=async()=>{financeIds.forEach(id=>$(`#${id}`).value=financeDefaults[id]);const values=calculateFinance();try{await api('/api/settings/finance',{method:'PUT',body:JSON.stringify({value:values})});toast('Valores base restablecidos y guardados')}catch(error){toast(error.message)}};
+    const capex=[180,150,100,100,100,120,120,200,180,120,50,30],maxCapex=Math.max(...capex);
+    $('#capexBars').innerHTML=capex.map((v,i)=>`<div class="bar-col"><div class="bar" style="height:${v/maxCapex*90}%"><span class="bar-tip">USD ${v} K</span></div><span>M${i+1}</span></div>`).join('');
+
+    const exchangeIds=['grainTons','yieldRate','serviceRate','grainPrice'];
+    function calculateExchange(){const grain=+$('#grainTons').value||0,yieldRate=(+$('#yieldRate').value||0)/100,rate=+$('#serviceRate').value||0,price=+$('#grainPrice').value||0,finished=grain*yieldRate,loss=grain-finished,total=finished*rate,payment=price?total/price:0;$('#finishedTons').textContent=`${num(finished,1)} TM`;$('#lossTons').textContent=`Merma técnica: ${num(loss,1)} TM`;$('#paymentGrain').textContent=`${num(payment,1)} TM`;$('#serviceTotal').textContent=`Servicio: ${money(total)}`}
+    exchangeIds.forEach(id=>$(`#${id}`).addEventListener('input',calculateExchange));calculateExchange();
+    $('#saveExchange').onclick=async()=>{try{const operation=Object.fromEntries(exchangeIds.map(id=>[id,+$(`#${id}`).value||0]));await api('/api/exchanges',{method:'POST',body:JSON.stringify(operation)});toast('Operación de maquila guardada')}catch(error){toast(error.message)}};
+
+    $$('.tender-check').forEach(btn=>btn.onclick=()=>{const ok=btn.dataset.checked!=='true';btn.dataset.checked=ok;btn.textContent=ok?'Conforme':'Pendiente';btn.className=`${ok?'ghost-btn':'danger-btn'} tender-check`;const all=$$('.tender-check'),done=all.filter(x=>x.dataset.checked==='true').length;$('#tenderCompliance').textContent=`${Math.round(done/all.length*100)}%`});
+    $('#saveTender').onclick=async()=>{try{await api('/api/settings/tender',{method:'PUT',body:JSON.stringify({value:$$('.tender-check').map(btn=>btn.dataset.checked==='true')})});toast('Evaluación del pliego guardada')}catch(error){toast(error.message)}};
+    $('#exportBtn').onclick=async()=>{try{const data=await api('/api/export'),blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='plantabase-datos.json';a.click();URL.revokeObjectURL(url);toast('Datos del servidor exportados')}catch(error){toast(error.message)}};
+    function applyTender(values){if(!Array.isArray(values))return;const buttons=$$('.tender-check');buttons.forEach((btn,i)=>{const ok=!!values[i];btn.dataset.checked=ok;btn.textContent=ok?'Conforme':'Pendiente';btn.className=`${ok?'ghost-btn':'danger-btn'} tender-check`});const done=buttons.filter(x=>x.dataset.checked==='true').length;$('#tenderCompliance').textContent=`${Math.round(done/buttons.length*100)}%`}
+    async function loadBackend(){
+      try{
+        const data=await api('/api/bootstrap');
+        if(Array.isArray(data.batches)){batches=data.batches;renderBatches()}
+        if(Array.isArray(data.equipment)){equipment=data.equipment;renderEquipmentFilters();renderEquipment()}
+        if(data.settings?.quality){checkboxes.forEach((box,i)=>box.checked=!!data.settings.quality[i]);updateChecks()}
+        if(data.settings?.finance){financeIds.forEach(id=>{if(data.settings.finance[id]!==undefined)$(`#${id}`).value=data.settings.finance[id]});calculateFinance()}
+        applyTender(data.settings?.tender);
+      }catch(error){toast(`Backend no disponible: ${error.message}`)}
+    }
+    loadBackend();
+    const initial=location.hash.slice(1);if(titles[initial])go(initial);
+  </script>
+
+<!-- Conectamos con el JS del navegador, NO con Node.js directamente -->
+    <script src="app.js">
+</script>
+
+</body>
+</html>

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="es">
   <head>
+  <meta name="robots" content="noindex, nofollow" />
 
     <script id="pampa-lazy-helper">
       const _loadedScripts = {};
@@ -25,11 +26,10 @@
       };
     </script>
     <meta charset="UTF-8" />
-    <title><title>Pampa Agrícola ERP | Software de Gestión Agrícola Offline y Márgenes por Lote</title></title>
-    <meta name="description" content="Software de gestión agrícola offline-first para productores y contratistas en Argentina. Control de campañas, lotes, labores, stock de insumos, acopio y márgenes brutos sin internet."
-     
-    
-    <script>
+    <title>PampaAgricola</title>
+    <meta name="description" content="Administrá campañas agrícolas, costos, insumos, maquinaria y rentabilidad de tu campo en un solo sistema ERP en Argentina. Probá Pampa Agricola." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <!-- PWA Meta Tags -->
     <meta name="theme-color" content="#f59e0b" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -49,8 +49,7 @@
     <link rel="stylesheet" href="pampa-brand.css" />
     <link rel="stylesheet" href="vendor/fonts/fonts.css" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="vendor/fonts/fonts.css" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="vendor/fonts/fonts.css" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="vendor/fonts/fonts.css" /></noscript></noscript></noscript>
     <link rel="stylesheet" href="vendor/leaflet/leaflet.css" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="vendor/leaflet/leaflet.css" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="vendor/leaflet/leaflet.css" /></noscript></noscript>
-   
-</script>
+    
     <script id="pampa-web-trial-guard">
       (function () {
         try {
@@ -13050,114 +13049,7 @@
         return `${prefix}-${String(maxNum + 1).padStart(padLength, "0")}`;
       }
       
-      /* === ESTADO GLOBAL === */
-      const state = {
-        // F6: % de la estructura asignado a agricultura ({ agricola: 0-100 }); null = proporcional.
-        prorrateoEstructura: null,
-        // Antes estas colecciones no estaban acá y loadState() solo recupera las claves de este
-        // objeto: los costos, la cola de CPE y las operaciones ARCA se perdían al recargar la página.
-        costos: [],
-        agricolaCpeQueue: [],
-        // Propuestas y registro de "Actualización de normativa" (normative-update.browser.js).
-        normativaFiscalPropuestas: [],
-        normativaFiscalLedger: [],
-        arcaOperaciones: [],
-        pampaIAAcciones: [],
-        // Datos de ejemplo del Trial cargados ({ version, cargadoEn, empresa }) o null.
-        demoCargado: null,
-        // Partes de campo por nota de voz (compartidos desde WhatsApp, archivo o WhatsApp por QR).
-        partesVoz: [],
-        agronomos: [],
-        campos: [],
-        campañas: [],
-        lotes: [],
-        analisisSuelo: [],
-        contratosArrendamiento: [],
-        ordenesPago: [],
-        retencionesPendientesDepositar: [],
-        fiscalCartasPorte: [],
-        lpgEmitidasLocal: [],
-        siembra: [],
-        aplicaciones: [],
-        cosecha: [],
-        ventasCereal: [],
-        inventario: [],
-        movimientoStock: [],
-        maquinarias: [],
-        cargacombustible: [],
-        costosOperativos: [],
-        residuosEnvases: [],
-        residuosTripleLavado: [],
-        residuosCAT: [],
-        residuosOtros: [],
-        mantenimiento: [],
-        caja: [],
-        bancos: [],
-        cuentasBancarias: [],
-        saldosIniciales: {},
-        bancosLista: [],
-        tiposCuentaLista: [
-          "Cuenta Corriente",
-          "Caja de Ahorro",
-          "Plazo Fijo",
-          "Cuenta Única",
-          "Cuenta Sueldo",
-        ],
-        conceptosBancos: [
-          "Cobro factura",
-          "Transferencia recibida",
-          "Transferencia enviada",
-          "Pago de sueldos",
-          "Pago de proveedor",
-          "Impuestos",
-          "Comisión bancaria",
-          "Intereses",
-          "Cuota préstamo",
-          "Plazo fijo constitución",
-          "Plazo fijo vencimiento",
-          "Cobro cheque",
-          "Pago cheque",
-          "Débito automático",
-          "Cargos por mantenimiento",
-        ],
-        conceptosCaja: [
-          "Pago en efectivo",
-          "Cobro en efectivo",
-          "Gastos varios",
-          "Ingresos varios",
-          "Caja chica",
-          "Reintegro",
-          "Adelanto",
-          "Viáticos",
-          "Flete",
-          "Peajes",
-          "Mantenimiento",
-          "Reparaciones",
-          "Combustible",
-          "Limpieza",
-          "Oficina",
-        ],
-        operadores: [],
-        chequesCobrar: [],
-        chequesCubrir: [],
-        creditos: [],
-        empleados: [],
-        documentos: [],
-        empresa: {
-          nombre: "",
-          cuit: "",
-          condicionIva: "",
-          inicioActividades: "",
-          direccion: "",
-          telefono: "",
-          email: "",
-          iibr: "",
-          subtitulo: "",
-          whatsappPropietario: "",
-          whatsappAdministracion: "",
-          whatsappIngeniero: "",
-        },
-      };
+      
 
       function seedEmptyStateForDelivery() {
         Object.keys(state).forEach((key) => {
@@ -28402,23 +28294,8 @@
         window.quitarLogoEmpresa = quitarLogoEmpresa;
       })();
     </script>
-    
-   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Pampa Agrícola ERP",
-  "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Windows, Web, Android",
-  "description": "Sistema ERP agrícola offline-first para gestión de campañas, rotación de cultivos, stock de agroquímicos y semillas, contratistas y cálculo de márgenes brutos por lote en Argentina.",
-  "offers": {
-    "@type": "Offer",
-    "priceCurrency": "ARS",
-    "price": "0"
-  }
-}
-</script>
+    <!-- LOGO-EMPRESA:FIN -->
+    <script defer src="trial-progress.js"></script>
+  <script defer src="pwa-activation.js"></script>
 </body>
-
-  </body>
 </html>

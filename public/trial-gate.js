@@ -67,7 +67,7 @@
         if (!trialMatch) return;
         var trialCode = trialMatch[1].toLowerCase();
         dialog('pampaLandingTrialConsent', 'Prueba gratuita de 10 días', 'La aplicación se abrirá en modo de prueba. Los datos que cargues durante la prueba se guardan localmente en este dispositivo.', [
-          { label: 'Aceptar y ver aplicación', primary: true, onClick: function () { localStorage.setItem('pampaWebTrialConsent:' + trialCode, 'accepted'); location.href = href + '?trial=auto'; } },
+          { label: 'Aceptar y Probar Demo', primary: true, onClick: function () { localStorage.setItem('pampaWebTrialConsent:' + trialCode, 'accepted'); location.href = href + '?trial=auto'; } },
           { label: 'Cancelar', onClick: function () { document.getElementById('pampaLandingTrialConsent').remove(); } }
         ]);
       });

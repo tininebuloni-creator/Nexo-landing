@@ -1,1 +1,161 @@
-/*pampa-ofuscado*/(function(_0x21e6cc,_0x58d4cd){var _0x2f841c=p23569d_0x4923,_0x143181=_0x21e6cc();while(!![]){try{var _0x9adb4f=-parseInt(_0x2f841c(0x10c))/0x1+parseInt(_0x2f841c(0x107))/0x2+-parseInt(_0x2f841c(0xfa))/0x3*(parseInt(_0x2f841c(0xca))/0x4)+parseInt(_0x2f841c(0x103))/0x5*(-parseInt(_0x2f841c(0xd6))/0x6)+-parseInt(_0x2f841c(0xfe))/0x7+-parseInt(_0x2f841c(0xde))/0x8*(parseInt(_0x2f841c(0xe2))/0x9)+-parseInt(_0x2f841c(0x101))/0xa*(-parseInt(_0x2f841c(0xdc))/0xb);if(_0x9adb4f===_0x58d4cd)break;else _0x143181['push'](_0x143181['shift']());}catch(_0xba5435){_0x143181['push'](_0x143181['shift']());}}}(p23569d_0xd4e6,0xb89cf),(function(){'use strict';var _0x13c5de=p23569d_0x4923;var _0x2522e8=_0x13c5de(0xc3),_0x4d2cec=_0x13c5de(0xc0),_0x11049b=_0x13c5de(0xf3),_0x54968d={'disponible':![],'activo':![],'agotado':![]};function _0xec44ae(_0x4b7a3f){var _0x25ab59=_0x13c5de;return typeof _0x4b7a3f===_0x25ab59(0xcb)&&/^[a-z0-9-]{16,64}$/i['test'](_0x4b7a3f)?_0x4b7a3f['toLowerCase']():'';}function _0x3cf017(){var _0xfa6939=_0x13c5de;if(window['crypto']&&window['crypto'][_0xfa6939(0xfc)])return window[_0xfa6939(0xfb)][_0xfa6939(0xfc)]();var _0x7b4c93=new Uint8Array(0x10);return window[_0xfa6939(0xfb)][_0xfa6939(0xf8)](_0x7b4c93),Array['prototype'][_0xfa6939(0xeb)]['call'](_0x7b4c93,function(_0x268681){var _0x3fc279=_0xfa6939;return('0'+_0x268681['toString'](0x10))[_0x3fc279(0x102)](-0x2);})[_0xfa6939(0xbe)]('');}function _0x4c261c(){var _0x5a875e=_0x13c5de;try{return _0xec44ae(localStorage[_0x5a875e(0xec)](_0x11049b));}catch(_0x34ea18){return'';}}function _0x5cd73f(_0x3a1625){var _0x263404=_0x13c5de;try{localStorage[_0x263404(0xe9)](_0x11049b,_0x3a1625);}catch(_0x1ce736){}}function _0x1773f3(){var _0x54f846=_0x13c5de,_0x2f6261=document[_0x54f846(0xc2)]['match'](new RegExp('(?:^|;\x20)'+_0x11049b+_0x54f846(0xd0)));return _0x2f6261?_0xec44ae(decodeURIComponent(_0x2f6261[0x1])):'';}function _0x39d427(_0x2c99e3){var _0x1d856e=_0x13c5de;try{document['cookie']=_0x11049b+'='+encodeURIComponent(_0x2c99e3)+';\x20path=/;\x20max-age='+0x2*0x16d*0x18*0xe10+';\x20SameSite=Lax'+(location[_0x1d856e(0xc4)]==='https:'?_0x1d856e(0x10d):'');}catch(_0x23403f){}}function _0x21830d(_0x3341a4,_0x9261b){return new Promise(function(_0x52fd43){var _0x495d45=p23569d_0x4923;try{var _0x37f586=indexedDB[_0x495d45(0xdb)]('pampa-trial',0x1);_0x37f586['onupgradeneeded']=function(){var _0x2c9732=_0x495d45;_0x37f586[_0x2c9732(0xe4)][_0x2c9732(0x10e)](_0x2c9732(0x113));},_0x37f586[_0x495d45(0x110)]=function(){_0x52fd43('');},_0x37f586[_0x495d45(0xf0)]=function(){var _0x587bb5=_0x495d45;try{var _0xfcb3b0=_0x37f586[_0x587bb5(0xe4)][_0x587bb5(0x10a)]('datos',_0x3341a4),_0x13585d=_0x9261b(_0xfcb3b0[_0x587bb5(0x116)](_0x587bb5(0x113)));_0xfcb3b0[_0x587bb5(0xc5)]=function(){var _0x4547f6=_0x587bb5;_0x52fd43(_0x13585d&&_0x13585d[_0x4547f6(0xe4)]!==undefined?_0x13585d[_0x4547f6(0xe4)]:'');},_0xfcb3b0['onerror']=function(){_0x52fd43('');};}catch(_0x527951){_0x52fd43('');}};}catch(_0x3d5e17){_0x52fd43('');}});}var _0x2b6b15=null;function _0x21cede(){var _0x2b6265=_0x13c5de;return!_0x2b6b15&&(_0x2b6b15=_0x21830d(_0x2b6265(0xef),function(_0x7d2cd2){var _0x1ea21f=_0x2b6265;return _0x7d2cd2[_0x1ea21f(0x105)](_0x11049b);})['then'](function(_0x49a10d){var _0x13b550=_0x2b6265,_0x23be08=_0x4c261c()||_0x1773f3()||_0xec44ae(_0x49a10d)||_0x3cf017();return _0x5cd73f(_0x23be08),_0x39d427(_0x23be08),_0x21830d(_0x13b550(0xd8),function(_0x173990){var _0x23ab44=_0x13b550;return _0x173990[_0x23ab44(0x112)](_0x23be08,_0x11049b);})[_0x13b550(0xc8)](function(){return _0x23be08;});})),_0x2b6b15;}var _0x39a99d='pampaPropietario';(function _0x1f877f(){var _0x2371c9=_0x13c5de;try{var _0x253872=new URL(location[_0x2371c9(0xf2)]),_0x1d1eba=_0x253872[_0x2371c9(0xff)]['get']('propietario');if(_0x1d1eba===null)return;if(_0x1d1eba)localStorage[_0x2371c9(0xe9)](_0x39a99d,_0x1d1eba);else localStorage[_0x2371c9(0xe5)](_0x39a99d);_0x253872[_0x2371c9(0xff)][_0x2371c9(0xf6)](_0x2371c9(0x111)),history[_0x2371c9(0x106)](history['state'],'',_0x253872[_0x2371c9(0xbf)]+_0x253872[_0x2371c9(0xdf)]+_0x253872[_0x2371c9(0xee)]);}catch(_0x362801){}}());function _0x2902d8(){var _0x22b9a3=_0x13c5de;try{return localStorage[_0x22b9a3(0xec)](_0x39a99d)||'';}catch(_0x51858e){return'';}}function _0x15a621(_0x166efc){var _0x372cc1=_0x13c5de,_0x58b631=![];try{Object[_0x372cc1(0xd7)](localStorage)[_0x372cc1(0xe8)](function(_0x11ddb4){var _0x3a9a7c=_0x372cc1;/^pampa_trial_exhausted/i[_0x3a9a7c(0x10f)](_0x11ddb4)&&(localStorage[_0x3a9a7c(0xe5)](_0x11ddb4),_0x58b631=!![]);if(/^pampa_trial_init:/i['test'](_0x11ddb4)){var _0xd9aa74=localStorage[_0x3a9a7c(0xec)](_0x11ddb4);(!_0xd9aa74||Date['now']()-new Date(_0xd9aa74)[_0x3a9a7c(0xf7)]()>0x5265c00)&&(localStorage[_0x3a9a7c(0xe9)](_0x11ddb4,new Date()['toISOString']()),_0x58b631=!![]);}}),[_0x372cc1(0xc1),'PampaPorcinosLicense','tambo_license','pampa-license-cache',_0x372cc1(0xc6),'pampaGanaderiaLicense',_0x372cc1(0xbd),'pampatopo_licencia',window[_0x372cc1(0xcd)]][_0x372cc1(0xe8)](function(_0xc82148){var _0x1194a1=_0x372cc1;if(!_0xc82148)return;var _0x4d1e09=null;try{_0x4d1e09=JSON[_0x1194a1(0xfd)](localStorage['getItem'](_0xc82148)||_0x1194a1(0x109));}catch(_0x7eccb3){_0x4d1e09=null;}if(!_0x4d1e09||!(_0x4d1e09['type']==='trial'||_0x4d1e09[_0x1194a1(0xcf)]===!![]||_0x4d1e09[_0x1194a1(0x108)]&&_0x4d1e09['payload'][_0x1194a1(0xcf)]))return;if(_0x4d1e09['expiresAt']&&new Date(_0x4d1e09['expiresAt'])>=new Date(_0x166efc))return;_0x4d1e09[_0x1194a1(0xe3)]=_0x166efc;if(_0x4d1e09[_0x1194a1(0x108)]&&_0x4d1e09[_0x1194a1(0x108)]['exp'])_0x4d1e09[_0x1194a1(0x108)][_0x1194a1(0xc7)]=_0x166efc;localStorage['setItem'](_0xc82148,JSON['stringify'](_0x4d1e09)),_0x58b631=!![];});}catch(_0x1a9435){}try{_0x58b631&&!sessionStorage[_0x372cc1(0xec)](_0x372cc1(0x117))&&(sessionStorage[_0x372cc1(0xe9)](_0x372cc1(0x117),'1'),location['reload']());}catch(_0x5e653f){}}function _0x43327e(_0x3427a7,_0x39d50b){var _0x530a0c=_0x13c5de;return _0x21cede()[_0x530a0c(0xc8)](function(_0x33cd56){var _0x37724d=_0x530a0c,_0x4bd7cf=_0x2902d8(),_0x480621=_0x4d2cec+_0x37724d(0xd3)+encodeURIComponent(_0x2522e8)+_0x37724d(0x114)+encodeURIComponent(_0x33cd56)+(_0x3427a7?_0x37724d(0xe6):'')+(_0x39d50b?_0x37724d(0xd2)+encodeURIComponent(_0x39d50b):'')+(_0x4bd7cf?_0x37724d(0xf9)+encodeURIComponent(_0x4bd7cf):'');return fetch(_0x480621,{'method':_0x37724d(0xda),'cache':_0x37724d(0xbc),'credentials':_0x37724d(0xed)});})[_0x530a0c(0xc8)](function(_0x423ebd){var _0x2ace6e=_0x530a0c;if(!_0x423ebd['ok']||!/json/i[_0x2ace6e(0x10f)](_0x423ebd[_0x2ace6e(0xc9)][_0x2ace6e(0x105)]('content-type')||''))return _0x54968d;return _0x423ebd['json']()[_0x2ace6e(0xc8)](function(_0x3f0a88){var _0x4cb40a=_0x2ace6e;if(!_0x3f0a88||_0x3f0a88['ok']!==!![])return _0x54968d;if(_0x3f0a88[_0x4cb40a(0x111)]===!![])_0x15a621(_0x3f0a88[_0x4cb40a(0xe3)]);return{'propietario':_0x3f0a88['propietario']===!![],'disponible':!![],'activo':_0x3f0a88[_0x4cb40a(0xf4)]===!![],'agotado':_0x3f0a88[_0x4cb40a(0x10b)]===!![],'activatedAt':_0x3f0a88[_0x4cb40a(0xe0)]||null,'expiresAt':_0x3f0a88[_0x4cb40a(0xe3)]||null,'diasRestantes':typeof _0x3f0a88['diasRestantes']==='number'?_0x3f0a88[_0x4cb40a(0xe7)]:null};});})['catch'](function(){return _0x54968d;});}function _0x12bc4b(){var _0x54a08d=_0x13c5de;if(document['getElementById'](_0x54a08d(0xf1)))return;var _0x466832=document[_0x54a08d(0xbb)](_0x54a08d(0x104));_0x466832['id']=_0x54a08d(0xf1),_0x466832[_0x54a08d(0xd1)](_0x54a08d(0xf5),_0x54a08d(0xce)),_0x466832[_0x54a08d(0xcc)][_0x54a08d(0x115)]=_0x54a08d(0xea),_0x466832[_0x54a08d(0xd4)]='<section\x20style=\x22max-width:480px;background:#fff;color:#172033;border-radius:10px;padding:24px;box-shadow:0\x2018px\x2048px\x20rgba(0,0,0,.4)\x22><h2\x20style=\x22margin:0\x200\x2012px;font-size:22px\x22>Prueba\x20gratuita\x20finalizada</h2><p\x20style=\x22margin:0\x200\x2016px;line-height:1.5\x22>Los\x2010\x20días\x20de\x20prueba\x20de\x20esta\x20aplicación\x20ya\x20se\x20usaron\x20en\x20este\x20equipo\x20o\x20conexión,\x20y\x20no\x20se\x20pueden\x20reiniciar.\x20Para\x20seguir\x20usándola,\x20consultanos\x20por\x20la\x20versión\x20completa.</p><a\x20href=\x22/\x22\x20style=\x22display:inline-block;padding:10px\x2014px;border-radius:6px;background:#2563eb;color:#fff;font-weight:700;text-decoration:none\x22>Volver\x20al\x20catálogo</a></section>',(document[_0x54a08d(0xe1)]||document[_0x54a08d(0xd9)])[_0x54a08d(0xd5)](_0x466832);}window['PampaTrialGuard']={'appId':_0x2522e8,'dispositivo':_0x21cede,'estado':function(){return _0x43327e(![]);},'registrar':function(_0x3ae7d4){return _0x43327e(!![],_0x3ae7d4);},'mostrarAgotado':_0x12bc4b,'consultarTrialServidor':function(){return _0x43327e(![])['then'](function(_0x4c15fa){var _0x1d3d83=p23569d_0x4923;return _0x4c15fa[_0x1d3d83(0x100)]&&_0x4c15fa[_0x1d3d83(0xdd)];});},'registrarTrialIP':function(){_0x43327e(!![]);}};}()));function p23569d_0x4923(_0x5de70a,_0x7ab252){_0x5de70a=_0x5de70a-0xbb;var _0xd4e613=p23569d_0xd4e6();var _0x4923f0=_0xd4e613[_0x5de70a];return _0x4923f0;}function p23569d_0xd4e6(){var _0x4ee1cc=['delete','getTime','getRandomValues','&propietario=','1572513sRvyss','crypto','randomUUID','parse','6437319DJfwQL','searchParams','disponible','10cEAtOm','slice','15YHryiw','div','get','replaceState','472244ZznUdc','payload','null','transaction','trialExhausted','664465AYBIhr',';\x20Secure','createObjectStore','test','onerror','propietario','put','datos','&d=','cssText','objectStore','pampaPropietarioRecargado','createElement','no-store','PampaFiscalLicense','join','pathname','/api/pampa-trial-status','nexoAgroLicense','cookie','topografia','protocol','oncomplete','PampaPrecisionLicense','exp','then','headers','4xDkgHI','string','style','PAMPA_LICENSE_STORAGE_KEY','alertdialog','trial','=([^;]+)','setAttribute','&desde=','?app=','innerHTML','appendChild','1491696ByrpAI','keys','readwrite','documentElement','GET','open','43869848IgFmdd','agotado','4912112FWMxfE','search','activatedAt','body','9bnjpvq','expiresAt','result','removeItem','&pampa_trial=1','diasRestantes','forEach','setItem','position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:20px;background:rgba(15,23,42,.88);font:16px\x20Arial,sans-serif','map','getItem','same-origin','hash','readonly','onsuccess','pampaTrialAgotado','href','pampaTrialDispositivo','trialActive','role'];p23569d_0xd4e6=function(){return _0x4ee1cc;};return p23569d_0xd4e6();}
+// ARCHIVO GENERADO por scripts/sync-trial-guard.js desde packages/core-licensing: no editar acá.
+// browser-trial-guard.js — CANÓNICO del lado navegador del control de días del trial web.
+//
+// Lo distribuye scripts/sync-trial-guard.js a cada app publicada en la landing como
+// pampa-trial-guard.js, reemplazando agro por el id corto de la app. Se carga en el
+// <head>, antes del script de la app. El servidor (trial-status-core.js) recuerda el primer
+// inicio de la prueba: su vencimiento manda sobre el que guarda el navegador.
+//
+// window.PampaTrialGuard:
+//   estado()       -> Promise<{ disponible, activo, agotado, activatedAt, expiresAt, diasRestantes }>
+//   registrar(desde?) -> igual, registrando el inicio si todavía no existe (desde = ISO opcional)
+//   mostrarAgotado()  -> pantalla "Prueba gratuita finalizada"
+//   consultarTrialServidor() / registrarTrialIP()  -> compatibilidad con la versión anterior
+//
+// disponible = false cuando no hay servidor que responda (escritorio, servidor local, sin red):
+// ahí cada app sigue con su control local de siempre.
+(function () {
+  'use strict';
+  var APP_ID = 'topografia';
+  var ENDPOINT = '/api/pampa-trial-status';
+  var CLAVE = 'pampaTrialDispositivo';
+  var NO_DISPONIBLE = { disponible: false, activo: false, agotado: false };
+
+  function idValido(id) {
+    return typeof id === 'string' && /^[a-z0-9-]{16,64}$/i.test(id) ? id.toLowerCase() : '';
+  }
+  function nuevoId() {
+    if (window.crypto && window.crypto.randomUUID) return window.crypto.randomUUID();
+    var bytes = new Uint8Array(16);
+    window.crypto.getRandomValues(bytes);
+    return Array.prototype.map.call(bytes, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  }
+  function leerLocal() { try { return idValido(localStorage.getItem(CLAVE)); } catch (e) { return ''; } }
+  function escribirLocal(id) { try { localStorage.setItem(CLAVE, id); } catch (e) { /* sin almacenamiento */ } }
+  function leerCookie() {
+    var m = document.cookie.match(new RegExp('(?:^|; )' + CLAVE + '=([^;]+)'));
+    return m ? idValido(decodeURIComponent(m[1])) : '';
+  }
+  function escribirCookie(id) {
+    try {
+      document.cookie = CLAVE + '=' + encodeURIComponent(id) + '; path=/; max-age=' + 2 * 365 * 24 * 3600 + '; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+    } catch (e) { /* sin cookies */ }
+  }
+  function conIndexedDB(modo, fn) {
+    return new Promise(function (resolve) {
+      try {
+        var pedido = indexedDB.open('pampa-trial', 1);
+        pedido.onupgradeneeded = function () { pedido.result.createObjectStore('datos'); };
+        pedido.onerror = function () { resolve(''); };
+        pedido.onsuccess = function () {
+          try {
+            var tx = pedido.result.transaction('datos', modo);
+            var r = fn(tx.objectStore('datos'));
+            tx.oncomplete = function () { resolve(r && r.result !== undefined ? r.result : ''); };
+            tx.onerror = function () { resolve(''); };
+          } catch (e) { resolve(''); }
+        };
+      } catch (e) { resolve(''); }
+    });
+  }
+  // Identificador aleatorio del navegador (no identifica a la persona): se guarda en tres
+  // lugares y se recupera de cualquiera, así borrar uno solo no alcanza para reiniciar.
+  var dispositivoPromesa = null;
+  function dispositivo() {
+    if (!dispositivoPromesa) {
+      dispositivoPromesa = conIndexedDB('readonly', function (s) { return s.get(CLAVE); }).then(function (deIdb) {
+        var id = leerLocal() || leerCookie() || idValido(deIdb) || nuevoId();
+        escribirLocal(id);
+        escribirCookie(id);
+        return conIndexedDB('readwrite', function (s) { return s.put(id, CLAVE); }).then(function () { return id; });
+      });
+    }
+    return dispositivoPromesa;
+  }
+
+  // Acceso de propietario: ?propietario=<clave> se guarda en este navegador (y se saca de la dirección).
+  // La valida el servidor (PAMPA_PROPIETARIO_CLAVE): acá no hay ninguna clave.
+  var CLAVE_DUENO = 'pampaPropietario';
+  (function tomarClaveDeLaDireccion() {
+    try {
+      var url = new URL(location.href);
+      var clave = url.searchParams.get('propietario');
+      if (clave === null) return;
+      if (clave) localStorage.setItem(CLAVE_DUENO, clave); else localStorage.removeItem(CLAVE_DUENO);
+      url.searchParams.delete('propietario');
+      history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+    } catch (e) { /* sin almacenamiento */ }
+  })();
+  function claveDueno() { try { return localStorage.getItem(CLAVE_DUENO) || ''; } catch (e) { return ''; } }
+
+  // Con el propietario confirmado se libera el control local de la prueba en este navegador: inicio de hoy,
+  // sin marcas de "agotado" y la licencia de prueba con el vencimiento que dio el servidor.
+  function liberarPropietario(expiresAt) {
+    var cambio = false;
+    try {
+      Object.keys(localStorage).forEach(function (k) {
+        if (/^pampa_trial_exhausted/i.test(k)) { localStorage.removeItem(k); cambio = true; }
+        if (/^pampa_trial_init:/i.test(k)) { var v = localStorage.getItem(k); if (!v || (Date.now() - new Date(v).getTime()) > 864e5) { localStorage.setItem(k, new Date().toISOString()); cambio = true; } }
+      });
+      // Licencia de prueba de cada app (más la que la app declare en window.PAMPA_LICENSE_STORAGE_KEY).
+      ['nexoAgroLicense', 'PampaPorcinosLicense', 'tambo_license', 'pampa-license-cache', 'PampaPrecisionLicense',
+        'pampaGanaderiaLicense', 'PampaFiscalLicense', 'pampatopo_licencia', window.PAMPA_LICENSE_STORAGE_KEY].forEach(function (k) {
+        if (!k) return;
+        var r = null; try { r = JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { r = null; }
+        if (!r || !(r.type === 'trial' || r.trial === true || (r.payload && r.payload.trial))) return;
+        if (r.expiresAt && new Date(r.expiresAt) >= new Date(expiresAt)) return;
+        r.expiresAt = expiresAt;
+        if (r.payload && r.payload.exp) r.payload.exp = expiresAt;
+        localStorage.setItem(k, JSON.stringify(r));
+        cambio = true;
+      });
+    } catch (e) { /* sin almacenamiento */ }
+    // Una sola recarga para que la app arranque ya liberada (si algo quedó bloqueado antes de la respuesta).
+    try { if (cambio && !sessionStorage.getItem('pampaPropietarioRecargado')) { sessionStorage.setItem('pampaPropietarioRecargado', '1'); location.reload(); } } catch (e) {}
+  }
+
+  function consultar(registrar, desde) {
+    return dispositivo().then(function (id) {
+      var dueno = claveDueno();
+      var url = ENDPOINT + '?app=' + encodeURIComponent(APP_ID) + '&d=' + encodeURIComponent(id) + (registrar ? '&pampa_trial=1' : '') + (desde ? '&desde=' + encodeURIComponent(desde) : '') + (dueno ? '&propietario=' + encodeURIComponent(dueno) : '');
+      return fetch(url, { method: 'GET', cache: 'no-store', credentials: 'same-origin' });
+    }).then(function (res) {
+      // Sin la función del servidor, la landing responde el HTML del catálogo: no es un estado.
+      if (!res.ok || !/json/i.test(res.headers.get('content-type') || '')) return NO_DISPONIBLE;
+      return res.json().then(function (data) {
+        if (!data || data.ok !== true) return NO_DISPONIBLE;
+        if (data.propietario === true) liberarPropietario(data.expiresAt);
+        return {
+          propietario: data.propietario === true,
+          disponible: true,
+          activo: data.trialActive === true,
+          agotado: data.trialExhausted === true,
+          activatedAt: data.activatedAt || null,
+          expiresAt: data.expiresAt || null,
+          diasRestantes: typeof data.diasRestantes === 'number' ? data.diasRestantes : null,
+        };
+      });
+    }).catch(function () { return NO_DISPONIBLE; });
+  }
+
+  function mostrarAgotado() {
+    if (document.getElementById('pampaTrialAgotado')) return;
+    var capa = document.createElement('div');
+    capa.id = 'pampaTrialAgotado';
+    capa.setAttribute('role', 'alertdialog');
+    capa.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:20px;background:rgba(15,23,42,.88);font:16px Arial,sans-serif';
+    capa.innerHTML = '<section style="max-width:480px;background:#fff;color:#172033;border-radius:10px;padding:24px;box-shadow:0 18px 48px rgba(0,0,0,.4)"><h2 style="margin:0 0 12px;font-size:22px">Prueba gratuita finalizada</h2><p style="margin:0 0 16px;line-height:1.5">Los 10 días de prueba de esta aplicación ya se usaron en este equipo o conexión, y no se pueden reiniciar. Para seguir usándola, consultanos por la versión completa.</p><a href="/" style="display:inline-block;padding:10px 14px;border-radius:6px;background:#2563eb;color:#fff;font-weight:700;text-decoration:none">Volver al catálogo</a></section>';
+    (document.body || document.documentElement).appendChild(capa);
+  }
+
+  window.PampaTrialGuard = {
+    appId: APP_ID,
+    dispositivo: dispositivo,
+    estado: function () { return consultar(false); },
+    registrar: function (desde) { return consultar(true, desde); },
+    mostrarAgotado: mostrarAgotado,
+    // Compatibilidad: true solo si el servidor confirma que la prueba ya venció.
+    consultarTrialServidor: function () { return consultar(false).then(function (e) { return e.disponible && e.agotado; }); },
+    registrarTrialIP: function () { consultar(true); },
+  };
+})();

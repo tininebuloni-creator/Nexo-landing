@@ -16,7 +16,7 @@
 // ahí cada app sigue con su control local de siempre.
 (function () {
   'use strict';
-  var APP_ID = 'agro';
+  var APP_ID = 'agricola';
   var ENDPOINT = '/api/pampa-trial-status';
   var CLAVE = 'pampaTrialDispositivo';
   var NO_DISPONIBLE = { disponible: false, activo: false, agotado: false };

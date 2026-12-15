@@ -1,21 +1,22 @@
-/* pwa-activation.js — Activación de licencias PAMPAN1 en PWAs (Celular / Navegador)
- * Conecta con POST https://pages.dev para registrar el cupo
- * en LICENSE_ACTIVATIONS, guarda la licencia en localStorage para uso 100% offline,
- * y agrega el botón de activación en el cartel de trial finalizado.
- */
+/* pwa-activation.js — Activación universal de licencias PAMPAN1 en PWAs (Celular / Navegador) */
 (function (global) {
   'use strict';
 
   var ACTIVATE_URL = 'https://pages.dev';
 
   var APP_MAP = [
+    { match: /agricola/i, product: 'pampa-agricola', key: 'nexoAgricolaLicense' },
     { match: /agro/i, product: 'pampa-agro', key: 'nexoAgroLicense' },
     { match: /ganaderia/i, product: 'pampa-ganaderia', key: 'nexoGanaderiaLicense' },
     { match: /tambo/i, product: 'pampa-tambo', key: 'tambo_license' },
     { match: /porcinos/i, product: 'pampa-porcinos', key: 'PampaPorcinosLicense' },
     { match: /precision/i, product: 'pampa-precision', key: 'PampaPrecisionLicense' },
     { match: /biogas/i, product: 'pampa-biogas', key: 'nexoBiogasLicense' },
-    { match: /hidroponia/i, product: 'pampa-hidroponia', key: 'nexoHidroponiaLicense' }
+    { match: /hidroponia/i, product: 'pampa-hidroponia', key: 'nexoHidroponiaLicense' },
+    { match: /topografia/i, product: 'pampa-topografia', key: 'nexoTopografiaLicense' },
+    { match: /coop/i, product: 'pampa-coop', key: 'nexoCoopLicense' },
+    { match: /pbp/i, product: 'pampa-pbp', key: 'nexoPbpLicense' },
+    { match: /fiscal/i, product: 'pampa-fiscal', key: 'nexoFiscalLicense' }
   ];
 
   function isDesktop() {
@@ -28,12 +29,24 @@
   }
 
   function detectApp() {
-    if (global.PAMPA_PRODUCT && global.PAMPA_LICENSE_STORAGE_KEY) {
-      return { product: global.PAMPA_PRODUCT, key: global.PAMPA_LICENSE_STORAGE_KEY };
+    var docEl = global.document && global.document.documentElement;
+    var attrProduct = docEl && docEl.getAttribute('data-app');
+    var rawProduct = attrProduct || global.PAMPA_PRODUCT || '';
+
+    if (rawProduct) {
+      var norm = String(rawProduct).toLowerCase().replace(/-(basica|profesional|max|premium)$/i, '');
+      for (var i = 0; i < APP_MAP.length; i++) {
+        if (APP_MAP[i].match.test(norm)) return APP_MAP[i];
+      }
+      return {
+        product: norm,
+        key: 'pampa_license_' + norm.replace(/[^a-z0-9]/gi, '_')
+      };
     }
+
     var hint = (global.location.pathname || '') + ' ' + ((global.document && global.document.title) || '');
-    for (var i = 0; i < APP_MAP.length; i++) {
-      if (APP_MAP[i].match.test(hint)) return APP_MAP[i];
+    for (var j = 0; j < APP_MAP.length; j++) {
+      if (APP_MAP[j].match.test(hint)) return APP_MAP[j];
     }
     return { product: '', key: 'pampa-license-cache' };
   }
@@ -53,9 +66,10 @@
   function activatePwa(rawToken, options) {
     options = options || {};
     var token = String(rawToken || '').replace(/\s+/g, '');
+    var detected = detectApp();
     var app = {
-      product: options.product || detectApp().product,
-      key: options.storageKey || detectApp().key
+      product: options.product || detected.product,
+      key: options.storageKey || detected.key
     };
 
     if (!token || token.indexOf('PAMPAN1.') !== 0) {
@@ -122,19 +136,17 @@
 
   function hasActiveLicense() {
     var app = detectApp();
-    var claves = [app.key, 'nexoAgroLicense', 'nexoGanaderiaLicense', 'tambo_license', 'PampaPorcinosLicense', 'PampaPrecisionLicense', 'pampa-license-cache'];
-    for (var i = 0; i < claves.length; i++) {
-      try {
-        var r = JSON.parse(global.localStorage.getItem(claves[i]) || 'null');
-        if (!r || r.trial || r.type === 'trial') continue;
-        var token = r.token || r.key || '';
-        if (String(token).indexOf('PAMPAN1.') !== 0) continue;
-        var vence = r.expiresAt || (r.payload && r.payload.expiresAt);
-        if (vence && new Date(String(vence).slice(0, 10) + 'T23:59:59Z') < new Date()) continue;
-        global.PAMPA_PAID_LICENSE = r;
-        return r;
-      } catch (e) {}
-    }
+    try {
+      var r = JSON.parse(global.localStorage.getItem(app.key) || 'null');
+      if (!r || r.trial || r.type === 'trial') return null;
+      var token = r.token || r.key || '';
+      if (String(token).indexOf('PAMPAN1.') !== 0) return null;
+      if (app.product && r.product && String(r.product).toLowerCase().indexOf(app.product) === -1) return null;
+      var vence = r.expiresAt || (r.payload && r.payload.expiresAt);
+      if (vence && new Date(String(vence).slice(0, 10) + 'T23:59:59Z') < new Date()) return null;
+      global.PAMPA_PAID_LICENSE = r;
+      return r;
+    } catch (e) {}
     return null;
   }
 
@@ -142,7 +154,7 @@
     if (document.getElementById('pampaPwaActModal')) return;
     var overlay = document.createElement('div');
     overlay.id = 'pampaPwaActModal';
-    overlay.style.cssText = 'position:fixed;inset:0;z-index:2147483649;display:grid;place-items:center;padding:16px;background:rgba(15,23,42,.92);font:14px Arial,sans-serif';
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:2147483649;display:grid;place-items:center;padding:16px;background:rgba(15,23,42,.95);font:14px Arial,sans-serif';
     overlay.innerHTML =
       '<div style="background:#fff;color:#172033;border-radius:10px;padding:20px;max-width:460px;width:100%;box-shadow:0 18px 48px rgba(0,0,0,.35)">' +
         '<h3 style="margin:0 0 8px;font-size:18px">Activar licencia PAMPA N</h3>' +
@@ -158,13 +170,9 @@
     document.body.appendChild(overlay);
     document.getElementById('pampaPwaActCancel').onclick = function () { overlay.remove(); };
     document.getElementById('pampaPwaActSubmit').onclick = function () {
-      /** @type {HTMLTextAreaElement} */
-      var inputElement = /** @type {HTMLTextAreaElement} */ (document.getElementById('pampaPwaTokenInput'));
-      var input = inputElement.value;
-      /** @type {HTMLElement} */
+      var input = document.getElementById('pampaPwaTokenInput').value;
       var msg = document.getElementById('pampaPwaActMsg');
-      /** @type {HTMLButtonElement} */
-      var btn = /** @type {HTMLButtonElement} */ (document.getElementById('pampaPwaActSubmit'));
+      var btn = document.getElementById('pampaPwaActSubmit');
       msg.style.color = '#475569';
       msg.textContent = 'Validando licencia y cupo de dispositivo...';
       btn.disabled = true;
@@ -183,8 +191,6 @@
     };
   }
 
-  // Inyecta el botón "Tengo una licencia" dentro del cartel #pampaTrialAgotado
-  // o elimina ese cartel si el usuario ya activó su licencia paga.
   function enhanceTrialBanner() {
     var banner = document.getElementById('pampaTrialAgotado');
     if (!banner) return;
@@ -195,35 +201,51 @@
     }
 
     if (banner.querySelector('[data-pampa-activate-btn]')) return;
-    var section = banner.querySelector('section');
-    if (!section) return;
+    var target = banner.querySelector('section') || banner;
 
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.setAttribute('data-pampa-activate-btn', '1');
     btn.textContent = 'Tengo una licencia';
-    btn.style.cssText = 'display:inline-block;margin-left:8px;padding:10px 14px;border:0;border-radius:6px;background:#16a34a;color:#fff;font-weight:700;font-size:16px;cursor:pointer';
+    btn.style.cssText = 'display:inline-block;margin:8px 0 0 8px;padding:10px 14px;border:0;border-radius:6px;background:#16a34a;color:#fff;font-weight:700;font-size:16px;cursor:pointer';
     btn.onclick = openModal;
-    section.appendChild(btn);
+    target.appendChild(btn);
   }
 
-  function bypassTrialIfPaid() {
-    if (!hasActiveLicense()) return;
-    var existing = document.getElementById('pampaTrialAgotado');
-    if (existing) existing.remove();
-    if (global.PampaTrialGuard && typeof global.PampaTrialGuard.mostrarAgotado === 'function') {
-      global.PampaTrialGuard.mostrarAgotado = function () {};
-    }
-  }
+  function ensureFloatingActivateBtn() {
+    if (isDesktop() || hasActiveLicense()) return;
+    if (document.getElementById('pampaPwaFloatingActBtn')) return;
+    if (!document.body) return;
 
-  function initObserver() {
-    bypassTrialIfPaid();
-    enhanceTrialBanner();
-    if (typeof MutationObserver === 'function' && document.documentElement) {
-      var obs = new MutationObserver(function () {
-        bypassTrialIfPaid();
-        enhanceTrialBanner();
-      });
+    var btn = document.createElement('button');
+    btn.id = 'pampaPwaFloatingActBtn';
+    btn.type = 'button';
+    btn.textContent = '🔑 Activar Licencia';
+
+btn.style.cssText = 'position:fixed;bottom:14px;right:14px;z-index:2147483640;padding:8px 12px;border:0;border-radius:999px;background:#16a34a;color:#fff;font:bold 12px Arial,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.25);cursor:pointer';
+btn.onclick = openModal;
+document.body.appendChild(btn);
+}
+function bypassTrialIfPaid() {
+if (!hasActiveLicense()) return;
+var existing = document.getElementById('pampaTrialAgotado');
+if (existing) existing.remove();
+var floatBtn = document.getElementById('pampaPwaFloatingActBtn');
+if (floatBtn) floatBtn.remove();
+if (global.PampaTrialGuard && typeof global.PampaTrialGuard.mostrarAgotado === 'function') {
+global.PampaTrialGuard.mostrarAgotado = function () {};
+}
+}
+function initObserver() {
+bypassTrialIfPaid();
+enhanceTrialBanner();
+ensureFloatingActivateBtn();
+if (typeof MutationObserver === 'function' && document.documentElement) {
+var obs = new MutationObserver(function () {
+bypassTrialIfPaid();
+enhanceTrialBanner();
+ensureFloatingActivateBtn();
+});
 obs.observe(document.documentElement, { childList: true, subtree: true });
 }
 }

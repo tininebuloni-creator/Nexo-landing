@@ -92,7 +92,7 @@ function webTrialGuard() {
   // la app. Si solo borrara "?trial=auto" de la URL, cualquier chequeo posterior (initLicense,
   // maybeAutoActivateTrialFromQuery, etc., que corren mas abajo en la pagina o en DOMContentLoaded)
   // ya nunca veria ese parametro y el trial automatico por link jamas se activaria (aunque el
-  // visitante haya entrado por el link correcto "Ver aplicación" de la landing). Por eso, antes
+  // visitante haya entrado por el link correcto "Probar Demo" de la landing). Por eso, antes
   // de borrar el parametro, dejamos la intencion guardada en window.__pampaTrialAutoRequested para
   // que el resto del codigo de la app la pueda consultar igual.
   return `<script id="pampa-web-trial-guard">(function(){try{const url=new URL(window.location.href);if(url.searchParams.get('trial')==='auto'){window.__pampaTrialAutoRequested=true;url.searchParams.delete('trial');window.history.replaceState({},document.title,url.pathname+url.search+url.hash);}}catch(error){}}());</script>`;
