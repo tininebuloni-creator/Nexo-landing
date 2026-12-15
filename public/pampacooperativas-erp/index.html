@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-app="pampa-coop">
   <head>
-
+  <meta name="robots" content="index, follow" />
+      
     <script id="pampa-lazy-helper">
       const _loadedScripts = {};
       window.loadScriptOnce = function (src) {
@@ -3428,7 +3429,8 @@
         flex-shrink: 0;
       }
     </style>
-  </head>
+    <script defer src="pampa-trial-guard.js"></script>
+</head>
   <body>
     <div class="app-shell">
       <!-- Navegación lateral -->
@@ -19957,5 +19959,7 @@ El contenido se genera con datos resumidos y permisos acordes al rol.</pre
     <script defer src="./js/residuosModule.js"></script>
     <script defer src="./js/documentosModule.js"></script>
     <script defer src="./js/importarImprimir.js"></script>
-  </body>
+  <script defer src="trial-progress.js"></script>
+  <script defer src="pwa-activation.js"></script>
+</body>
 </html>

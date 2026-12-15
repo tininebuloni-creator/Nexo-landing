@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-app="pampa-pbp">
 <head>
-  <meta charset="utf-8">
+  <meta name="robots" content="index, follow" />
+        <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="ERP para gestión de planta de alimentos balanceados porcinos">
   <title>PlantaBase | ERP Agroindustrial</title>
@@ -54,6 +55,7 @@
     @media(max-width:1100px){.metrics,.quality-grid{grid-template-columns:repeat(2,1fr)}.dashboard-grid,.sim-layout{grid-template-columns:1fr}.doc-grid{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:760px){.app{display:block}.sidebar{transform:translateX(-100%);transition:.25s;width:min(86vw,300px)}.sidebar.open{transform:none}.main{grid-column:auto}.topbar{padding:0 16px}.menu-btn{display:block}.date-label{display:none}.workspace{padding:22px 14px}.page-head{align-items:flex-start;flex-direction:column}.page-head h2{font-size:31px}.metrics,.quality-grid,.two-col,.three-col,.doc-grid{grid-template-columns:1fr}.metric{padding:17px}.process-line{grid-template-columns:repeat(3,1fr);gap:20px 0}.process-line:before{display:none}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.result-hero{grid-template-columns:1fr 1fr}.main-result{grid-column:1/-1}.financial-grid{grid-template-columns:1fr}.progress-row{grid-template-columns:130px 1fr 38px}.top-actions .ghost-btn{display:none}}
   </style>
+  <script defer src="pampa-trial-guard.js"></script>
 </head>
 <body>
 
@@ -388,5 +390,7 @@
     <script src="app.js">
 </script>
 
+  <script defer src="trial-progress.js"></script>
+  <script defer src="pwa-activation.js"></script>
 </body>
 </html>

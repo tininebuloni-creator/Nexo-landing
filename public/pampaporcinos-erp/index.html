@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-app="pampa-porcinos">
 <head>
-<script id="pampa-web-trial-guard">(function(){try{const url=new URL(window.location.href);if(url.searchParams.get('trial')==='auto'){window.__pampaTrialAutoRequested=true;url.searchParams.delete('trial');window.history.replaceState({},document.title,url.pathname+url.search+url.hash);}}catch(error){console.warn(error);}}());</script>
+  <meta name="robots" content="index, follow" />
+      <script id="pampa-web-trial-guard">(function(){try{const url=new URL(window.location.href);if(url.searchParams.get('trial')==='auto'){window.__pampaTrialAutoRequested=true;url.searchParams.delete('trial');window.history.replaceState({},document.title,url.pathname+url.search+url.hash);}}catch(error){console.warn(error);}}());</script>
 <meta charset="UTF-8">
 <script src="pampa-trial-guard.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7189,5 +7190,7 @@ window.PampaCoreSync?.activarSincronizacionAutomatica({
   <script src="./pampa-privacy-popup.js?v=sin-instalar"></script>
 <script src="vendor/pampa-seat-control.js" data-product="pampa-porcinos"></script>
 <script src="vendor/boletin-oficial.browser.js"></script>
+  <script defer src="trial-progress.js"></script>
+  <script defer src="pwa-activation.js"></script>
 </body>
 </html>

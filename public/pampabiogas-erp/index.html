@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es" data-app="pampa-biogas">
 	<head>
-  <meta name="robots" content="noindex, nofollow" />
-
+  <meta name="robots" content="index, follow" />
+      
     <script id="pampa-lazy-helper">
       const _loadedScripts = {};
       window.loadScriptOnce = function (src) {
@@ -4424,6 +4424,7 @@
 				window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 			}
 		</script>
-	  <script defer src="pwa-activation.js"></script>
+  <script defer src="trial-progress.js"></script>
+  <script defer src="pwa-activation.js"></script>
 </body>
 </html>

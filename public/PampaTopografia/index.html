@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-app="pampa-topografia">
 <head>
-<script id="pampa-web-trial-guard">(function(){try{const url=new URL(window.location.href);if(url.searchParams.get('trial')==='auto'){window.__pampaTrialAutoRequested=true;url.searchParams.delete('trial');window.history.replaceState({},document.title,url.pathname+url.search+url.hash);}}catch(error){}}());</script>
+  <meta name="robots" content="index, follow" />
+      <script id="pampa-web-trial-guard">(function(){try{const url=new URL(window.location.href);if(url.searchParams.get('trial')==='auto'){window.__pampaTrialAutoRequested=true;url.searchParams.delete('trial');window.history.replaceState({},document.title,url.pathname+url.search+url.hash);}}catch(error){}}());</script>
     <script src="pampa-trial-guard.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -4539,5 +4540,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   window.pampaTopoAutoguardado = { guardar: guardar, restaurar: restaurar, clave: CLAVE };
 })();
 </script>
+  <script defer src="trial-progress.js"></script>
+  <script defer src="pwa-activation.js"></script>
 </body>
 </html>
