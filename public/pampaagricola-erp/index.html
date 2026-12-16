@@ -28296,5 +28296,163 @@
     </script>
     <!-- LOGO-EMPRESA:FIN -->
   <script defer src="trial-progress.js"></script>
+
+<!-- PAMPA-MOBILE-UNIVERSAL-FIX -->
+<style id="pampa-mobile-universal-fix">
+  @media (max-width: 900px) {
+    /* 1. Botón hamburguesa siempre accesible por encima de banners */
+    .mobile-menu-btn, #mobileMenuBtn, .pampa-auto-hamburger {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+      position: fixed !important;
+      top: 10px !important;
+      left: 10px !important;
+      z-index: 2147483000 !important;
+      padding: 8px 12px !important;
+      border-radius: 8px !important;
+      background: #0f172a !important;
+      color: #f8fafc !important;
+      border: 1px solid rgba(255, 255, 255, 0.25) !important;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.45) !important;
+      font-weight: 600 !important;
+      font-size: 14px !important;
+      cursor: pointer !important;
+    }
+
+    /* 2. Bajar banners de trial/privacidad para no tapar el botón Menú */
+    #trialBlueBanner, #trial-progress-banner, #pampaTrialBanner, .trial-banner {
+      top: 54px !important;
+      left: 10px !important;
+      right: 10px !important;
+      transform: none !important;
+      width: auto !important;
+      max-width: calc(100vw - 20px) !important;
+      z-index: 2100 !important;
+    }
+
+    /* 3. Sidebar colapsable universal (incluye apps que no tenían @media 768px) */
+    .app, .layout, .app-container, .wrapper {
+      flex-direction: column !important;
+      display: block !important;
+    }
+    .sidebar, aside.sidebar, nav.sidebar {
+      display: flex !important;
+      flex-direction: column !important;
+      position: fixed !important;
+      left: -100% !important;
+      top: 0 !important;
+      bottom: 0 !important;
+      width: min(85vw, 310px) !important;
+      max-width: 85vw !important;
+      z-index: 2147482999 !important;
+      transition: left 0.25s ease !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+    }
+    .sidebar.open, aside.sidebar.open, nav.sidebar.open, .sidebar.active {
+      left: 0 !important;
+    }
+
+    /* 4. Contenedor principal y cabecera con espacio para el botón fijo */
+    .main, main.main, .main-content, .content-area {
+      width: 100% !important;
+      max-width: 100vw !important;
+      margin-left: 0 !important;
+      padding-left: 0 !important;
+      position: static !important;
+    }
+    .topbar, header.topbar, .header {
+      padding-left: 108px !important;
+      min-height: 54px !important;
+      flex-wrap: wrap !important;
+    }
+    .content, .page-content, .container {
+      padding: 58px 12px 20px !important;
+      max-width: 100vw !important;
+      box-sizing: border-box !important;
+    }
+
+    /* 5. Evitar deformación de KPIs y grillas en navegadores integrados */
+    .kpi-grid, .kpis, .stats-grid, .metrics-grid, .summary-cards,
+    .grid-2, .grid-3, .grid-4, .cards-grid, .dashboard-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 10px !important;
+      width: 100% !important;
+    }
+    .kpi-card, .stat-card, .metric-card, .card {
+      min-width: 0 !important;
+      max-width: 100% !important;
+      overflow-wrap: break-word !important;
+      word-break: break-word !important;
+      padding: 12px !important;
+    }
+    .kpi-value, .stat-value, .metric-value {
+      font-size: clamp(1.1rem, 4.5vw, 1.5rem) !important;
+      line-height: 1.2 !important;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .kpi-grid, .kpis, .stats-grid, .metrics-grid, .summary-cards,
+    .grid-2, .grid-3, .grid-4, .cards-grid, .dashboard-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+</style>
+<script>
+(function () {
+  if (window.__pampaMobileFixInit) return;
+  window.__pampaMobileFixInit = true;
+
+  function initMobileFix() {
+    var sidebar = document.querySelector('.sidebar, aside, nav.nav-sidebar');
+    var btn = document.querySelector('.mobile-menu-btn, #mobileMenuBtn');
+
+    // Si la app no tenía botón hamburguesa (ej. PBP, Precisión, Coop, Biogás, Fiscal), lo creamos
+    if (!btn && sidebar) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'mobileMenuBtn';
+      btn.className = 'mobile-menu-btn pampa-auto-hamburger';
+      btn.innerHTML = '☰ Menú';
+      document.body.appendChild(btn);
+    }
+
+    if (btn && sidebar && !btn.dataset.pampaBound) {
+      btn.dataset.pampaBound = '1';
+      btn.addEventListener('click', function (e) {
+        if (typeof window.toggleSidebarMobile === 'function' && btn.getAttribute('onclick')) return;
+        e.stopPropagation();
+        sidebar.classList.toggle('open');
+      });
+
+      // Cerrar menú al tocar un ítem de navegación en móvil
+      sidebar.addEventListener('click', function (e) {
+        if (window.innerWidth <= 900 && e.target.closest('.nav-item, a, button[data-module], [data-tab], [data-view]')) {
+          setTimeout(function () {
+            sidebar.classList.remove('open');
+            if (typeof window.closeSidebarMobile === 'function') window.closeSidebarMobile();
+          }, 80);
+        }
+      });
+
+      // Cerrar al tocar fuera del sidebar en móvil
+      document.addEventListener('click', function (e) {
+        if (window.innerWidth <= 900 && sidebar.classList.contains('open')) {
+          if (!sidebar.contains(e.target) && !btn.contains(e.target)) {
+            sidebar.classList.remove('open');
+            if (typeof window.closeSidebarMobile === 'function') window.closeSidebarMobile();
+          }
+        }
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMobileFix);
+  else initMobileFix();
+})();
+</script>
+
 </body>
 </html>
