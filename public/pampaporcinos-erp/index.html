@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es" data-app="pampa-porcinos">
 <head>
+  <link rel="stylesheet" href="pampa-brand.css" />
   <meta name="robots" content="index, follow" />
       <script id="pampa-web-trial-guard">(function(){try{const url=new URL(window.location.href);if(url.searchParams.get('trial')==='auto'){window.__pampaTrialAutoRequested=true;url.searchParams.delete('trial');window.history.replaceState({},document.title,url.pathname+url.search+url.hash);}}catch(error){console.warn(error);}}());</script>
 <meta charset="UTF-8">
@@ -36,7 +37,6 @@
     <script src="vendor/jspdf.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
-<link rel="stylesheet" href="pampa-brand.css">
     <script src="vendor/leaflet/leaflet.js"></script>
     <style>
 /* === CSS VARIABLES === */
@@ -4716,8 +4716,8 @@ async function importExcelToStore(store,fileInputId){
   }
   const accepted = await showImportPreview({
    store,
-   totalRows: rows.length,
-   validRows: validRows.length,
+   totalrows: rows.length,
+   validrows: validRows.length,
    rows: validRows
   });
   if(!accepted){
