@@ -5435,10 +5435,6 @@
                 <div class="kpi-value" id="rentKpiPct">0%</div>
                 <div class="kpi-sub" id="rentKpiPctSub">Margen / Ingreso</div>
               </div>
-              
-              </div>
-              
-              </div>
             </div>
 
             <!-- Tabla por cultivo + gráfico -->
@@ -32124,7 +32120,8 @@
 
 <!-- PAMPA-MOBILE-UNIVERSAL-FIX -->
 <style id="pampa-mobile-universal-fix">
-  .kpi-grid, .stats-grid, .dashboard-grid, .empresa-portada { position: relative !important; height: auto !important; overflow: visible !important; }
+  .kpi-grid, .stats-grid, .kpis, .metrics-grid, .summary-cards { display: grid !important; position: static !important; height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important; margin-bottom: 24px !important; clear: both !important; }
+  .kpi-card, .stat-card, .metric-card, .dashboard-grid, .empresa-portada { position: static !important; height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important; }
   .kpi-grid, .stats-grid, .dashboard-grid, .empresa-portada { position: relative !important; height: auto !important; overflow: visible !important; }
   /* HIDE-ACTIVATION-ALL */ #activationOverlay, .activation-overlay { display: none !important; visibility: hidden !important; pointer-events: none !important; }
   body.pampa-trial-agotado #trialBlueBanner,
