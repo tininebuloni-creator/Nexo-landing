@@ -7277,8 +7277,7 @@
       <!-- ACTIVATION SCREEN -->
       <div
         class="activation-overlay"
-        id="activationOverlay"
-        style="display: none"
+        id="activationOverlay" style="display: none !important"
       >
         <div class="activation-container">
           <div class="activation-header">
@@ -29010,7 +29009,7 @@
       }
 
       // Mostrar pantalla de activación
-      function showActivationScreen() {
+      function showActivationScreen() { if (typeof activateTrial === "function") { activateTrial(); return; } return; 
         document.getElementById("activationOverlay").style.display = "flex";
 
         // Limpiar campo de clave
