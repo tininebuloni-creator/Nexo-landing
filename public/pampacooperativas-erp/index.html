@@ -19964,7 +19964,8 @@ El contenido se genera con datos resumidos y permisos acordes al rol.</pre
 
 <!-- PAMPA-MOBILE-UNIVERSAL-FIX -->
 <style id="pampa-mobile-universal-fix">
-  .kpi-grid, .stats-grid, .dashboard-grid, .empresa-portada { position: relative !important; height: auto !important; overflow: visible !important; }
+  .kpi-grid, .stats-grid, .kpis, .metrics-grid, .summary-cards { display: grid !important; position: static !important; height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important; margin-bottom: 24px !important; clear: both !important; }
+  .kpi-card, .stat-card, .metric-card, .dashboard-grid, .empresa-portada { position: static !important; height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important; }
   .kpi-grid, .stats-grid, .dashboard-grid, .empresa-portada { position: relative !important; height: auto !important; overflow: visible !important; }
   /* HIDE-ACTIVATION-ALL */ #activationOverlay, .activation-overlay { display: none !important; visibility: hidden !important; pointer-events: none !important; }
   @media (max-width: 900px) {
@@ -20119,6 +20120,105 @@ El contenido se genera con datos resumidos y permisos acordes al rol.</pre
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMobileFix);
   else initMobileFix();
+})();
+</script>
+
+
+
+
+<!-- PAMPA-TIERS-UNIFICADO -->
+<style id="pampa-tiers-styles">
+  .tier-badge {
+    margin-left: auto;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .tier-badge.tier-B {
+    color: #16a34a;
+    background: rgba(22, 163, 74, 0.15);
+    border: 1px solid rgba(22, 163, 74, 0.35);
+  }
+  .tier-badge.tier-P {
+    color: #3b82f6;
+    background: rgba(59, 130, 246, 0.15);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+  }
+  .tier-badge.tier-M {
+    color: #f59e0b;
+    background: rgba(245, 158, 11, 0.16);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+  }
+</style>
+<script>
+(function () {
+  if (window.__pampaTiersUnificadoInit) return;
+  window.__pampaTiersUnificadoInit = true;
+
+  var NIVEL_ORDEN = { basica: 1, profesional: 2, premium: 3, max: 3, trial: 3 };
+  var TIER_INFO = {
+    basica: { cls: 'tier-B', label: 'Básica' },
+    profesional: { cls: 'tier-P', label: 'Profesional' },
+    max: { cls: 'tier-M', label: 'Max' }
+  };
+
+  window.getNivelPlanActual = function () {
+    try {
+      if (typeof getEffectiveLicensePlan === 'function') {
+        var p = String(getEffectiveLicensePlan() || '').toLowerCase();
+        if (NIVEL_ORDEN[p]) return p;
+      }
+      var raw = localStorage.getItem('pampa_license_plan') || '';
+      if (NIVEL_ORDEN[raw.toLowerCase()]) return raw.toLowerCase();
+    } catch (e) {}
+    return 'trial'; // En demo web o trial habilita todo y muestra etiquetas
+  };
+
+  window.planTieneModulo = function (modId) {
+    var planActual = window.getNivelPlanActual();
+    var nivelUsuario = NIVEL_ORDEN[planActual] || 3;
+    if (nivelUsuario >= 3) return true;
+
+    var el = document.querySelector('[data-module="' + modId + '"], [data-view="' + modId + '"], [data-tab="' + modId + '"]');
+    var tierReq = el ? (el.getAttribute('data-tier') || 'basica') : 'basica';
+    var nivelReq = NIVEL_ORDEN[tierReq] || 1;
+    return nivelUsuario >= nivelReq;
+  };
+
+  window.renderPampaTierBadges = function () {
+    var planActual = window.getNivelPlanActual();
+    var esTrial = planActual === 'trial';
+    var items = document.querySelectorAll('[data-module][data-tier], [data-view][data-tier], [data-tab][data-tier]');
+
+    items.forEach(function (item) {
+      var tier = item.getAttribute('data-tier') || 'basica';
+      var info = TIER_INFO[tier] || TIER_INFO.basica;
+      var badge = item.querySelector('.tier-badge');
+
+      if (!esTrial) {
+        if (badge) badge.remove();
+        return;
+      }
+
+      if (!badge) {
+        badge = document.createElement('span');
+        item.appendChild(badge);
+      }
+      badge.className = 'tier-badge ' + info.cls;
+      badge.textContent = info.label;
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', window.renderPampaTierBadges);
+  } else {
+    window.renderPampaTierBadges();
+  }
+  setTimeout(window.renderPampaTierBadges, 400);
 })();
 </script>
 

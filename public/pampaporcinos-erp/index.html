@@ -644,6 +644,23 @@ body {
   margin-bottom: 14px;
 }
 
+.empresa-dashboard-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.dashboard-market-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dashboard-market-tools .empresa-portada-tool-btn {
+  text-decoration: none;
+}
+
 .empresa-dashboard-logo {
   width: 150px;
   height: 110px;
@@ -1718,8 +1735,8 @@ tr:hover td {
         <button class="nav-section-title" type="button" data-dropdown="panel">Panel <span class="nav-section-arrow">▾</span></button>
         <div class="nav-dropdown" id="dropdown-panel">
           <div class="nav-dropdown-inner">
-            <button class="nav-item active" type="button" data-view="dashboard"><span class="nav-icon">📊</span><span>Dashboard</span></button>
-            <button class="nav-item" type="button" data-view="empresa"><span class="nav-icon">🏢</span><span>Empresa</span></button>
+            <button class="nav-item active" type="button" data-view="dashboard" data-tier="basica"><span class="nav-icon">📊</span><span>Dashboard</span></button>
+            <button class="nav-item" type="button" data-view="empresa" data-tier="basica"><span class="nav-icon">🏢</span><span>Empresa</span></button>
           </div>
         </div>
       </div>
@@ -1728,20 +1745,20 @@ tr:hover td {
         <button class="nav-section-title" type="button" data-dropdown="operacion">Operación <span class="nav-section-arrow">▾</span></button>
         <div class="nav-dropdown" id="dropdown-operacion">
           <div class="nav-dropdown-inner">
-            <button class="nav-item" type="button" data-view="animales"><span class="nav-icon">🐖</span><span>Animales</span></button>
-            <button class="nav-item" type="button" data-view="movimientos"><span class="nav-icon">🔄</span><span>Movimientos</span></button>
-            <button class="nav-item" type="button" data-view="sanidad"><span class="nav-icon">💉</span><span>Sanidad</span></button>
-            <button class="nav-item" type="button" data-view="senasa"><span class="nav-icon">🛡️</span><span>SENASA</span></button>
-            <button class="nav-item" type="button" data-view="inventario"><span class="nav-icon">📦</span><span>Inventario</span></button>
-            <button class="nav-item" type="button" data-view="alimentacion"><span class="nav-icon">🌽</span><span>Alimentación</span></button>
-            <button class="nav-item" type="button" data-view="maquinarias"><span class="nav-icon">🛠️</span><span>Equipos</span></button>
-            <button class="nav-item" type="button" data-view="costosOperativos"><span class="nav-icon">🔧</span><span>Costos operativos</span></button>
-            <button class="nav-item" type="button" data-view="residuos"><span class="nav-icon">♻️</span><span>Residuos y efluentes</span></button>
-            <button class="nav-item" type="button" data-view="campos"><span class="nav-icon">🗺️</span><span>Campos y lotes</span></button>
-            <button class="nav-item" type="button" data-view="analisisSuelo"><span class="nav-icon">🧪</span><span>Análisis de suelo</span></button>
-            <button class="nav-item" type="button" data-view="aplicaciones"><span class="nav-icon">🚜</span><span>Aplicaciones (RAD)</span></button>
-            <button class="nav-item" type="button" data-view="transporte"><span class="nav-icon">🚚</span><span>Transporte</span></button>
-            <button class="nav-item" type="button" data-view="rrhh"><span class="nav-icon">👥</span><span>Recursos Humanos</span></button>
+            <button class="nav-item" type="button" data-view="animales" data-tier="basica"><span class="nav-icon">🐖</span><span>Animales</span></button>
+            <button class="nav-item" type="button" data-view="movimientos" data-tier="basica"><span class="nav-icon">🔄</span><span>Movimientos</span></button>
+            <button class="nav-item" type="button" data-view="sanidad" data-tier="basica"><span class="nav-icon">💉</span><span>Sanidad</span></button>
+            <button class="nav-item" type="button" data-view="senasa" data-tier="basica"><span class="nav-icon">🛡️</span><span>SENASA</span></button>
+            <button class="nav-item" type="button" data-view="inventario" data-tier="basica"><span class="nav-icon">📦</span><span>Inventario</span></button>
+            <button class="nav-item" type="button" data-view="alimentacion" data-tier="basica"><span class="nav-icon">🌽</span><span>Alimentación</span></button>
+            <button class="nav-item" type="button" data-view="maquinarias" data-tier="basica"><span class="nav-icon">🛠️</span><span>Equipos</span></button>
+            <button class="nav-item" type="button" data-view="costosOperativos" data-tier="profesional"><span class="nav-icon">🔧</span><span>Costos operativos</span></button>
+            <button class="nav-item" type="button" data-view="residuos" data-tier="profesional"><span class="nav-icon">♻️</span><span>Residuos y efluentes</span></button>
+            <button class="nav-item" type="button" data-view="campos" data-tier="basica"><span class="nav-icon">🗺️</span><span>Campos y lotes</span></button>
+            <button class="nav-item" type="button" data-view="analisisSuelo" data-tier="profesional"><span class="nav-icon">🧪</span><span>Análisis de suelo</span></button>
+            <button class="nav-item" type="button" data-view="aplicaciones" data-tier="basica"><span class="nav-icon">🚜</span><span>Aplicaciones (RAD)</span></button>
+            <button class="nav-item" type="button" data-view="transporte" data-tier="basica"><span class="nav-icon">🚚</span><span>Transporte</span></button>
+            <button class="nav-item" type="button" data-view="rrhh" data-tier="basica"><span class="nav-icon">👥</span><span>Recursos Humanos</span></button>
           </div>
         </div>
       </div>
@@ -1750,10 +1767,10 @@ tr:hover td {
         <button class="nav-section-title" type="button" data-dropdown="finanzas">Finanzas <span class="nav-section-arrow">▾</span></button>
         <div class="nav-dropdown" id="dropdown-finanzas">
           <div class="nav-dropdown-inner">
-            <button class="nav-item" type="button" data-view="finanzas"><span class="nav-icon">🏦</span><span>Finanzas</span></button>
-            <button class="nav-item" type="button" data-view="arca"><span class="nav-icon">🧾</span><span>ARCA</span></button>
-            <button class="nav-item" type="button" data-view="costos"><span class="nav-icon">💰</span><span>Costos</span></button>
-            <button class="nav-item" type="button" data-view="ventas"><span class="nav-icon">🧾</span><span>Ventas</span></button>
+            <button class="nav-item" type="button" data-view="finanzas" data-tier="basica"><span class="nav-icon">🏦</span><span>Finanzas</span></button>
+            <button class="nav-item" type="button" data-view="arca" data-tier="max"><span class="nav-icon">🧾</span><span>ARCA</span></button>
+            <button class="nav-item" type="button" data-view="costos" data-tier="profesional"><span class="nav-icon">💰</span><span>Costos</span></button>
+            <button class="nav-item" type="button" data-view="ventas" data-tier="basica"><span class="nav-icon">🧾</span><span>Ventas</span></button>
           </div>
         </div>
       </div>
@@ -1762,9 +1779,9 @@ tr:hover td {
         <button class="nav-section-title" type="button" data-dropdown="sistema">Sistema <span class="nav-section-arrow">▾</span></button>
         <div class="nav-dropdown" id="dropdown-sistema">
           <div class="nav-dropdown-inner">
-            <button class="nav-item" type="button" data-view="reportes"><span class="nav-icon">📈</span><span>Reportes</span></button>
-            <button class="nav-item" type="button" data-view="licencia"><span class="nav-icon">🔐</span><span>Licencia</span></button>
-            <button class="nav-item" type="button" data-view="datos"><span class="nav-icon">⚙️</span><span>Datos</span></button>
+            <button class="nav-item" type="button" data-view="reportes" data-tier="profesional"><span class="nav-icon">📈</span><span>Reportes</span></button>
+            <button class="nav-item" type="button" data-view="licencia" data-tier="basica"><span class="nav-icon">🔐</span><span>Licencia</span></button>
+            <button class="nav-item" type="button" data-view="datos" data-tier="basica"><span class="nav-icon">⚙️</span><span>Datos</span></button>
           </div>
         </div>
       </div>
@@ -1780,24 +1797,26 @@ tr:hover td {
     <button class="dashboard-action-btn" type="button" onclick="cargarDatosEjemploPorcinos()">📥 Cargar datos de ejemplo</button>
   </div>
   <div class="dashboard-home-layout">
-    <div class="empresa-dashboard-card">
-      <div class="empresa-dashboard-top">
-        <div class="empresa-dashboard-logo"></div>
-        <div>
-          <div class="empresa-dashboard-title">Empresa</div>
-          <div class="empresa-dashboard-name" id="empresaNombreDash">PampaPorcinos ERP</div>
+    <div class="empresa-dashboard-column">
+      <div class="empresa-dashboard-card">
+        <div class="empresa-dashboard-top">
+          <div class="empresa-dashboard-logo"></div>
+          <div>
+            <div class="empresa-dashboard-title">Empresa</div>
+            <div class="empresa-dashboard-name" id="empresaNombreDash">PampaPorcinos ERP</div>
+          </div>
+        </div>
+        <div class="empresa-dashboard-meta">
+          <span><b>CUIT:</b> <span id="empresaCuitDash">-</span></span>
+          <span><b>Tel:</b> <span id="empresaTelDash">-</span></span>
+          <span><b>Email:</b> <span id="empresaEmailDash">-</span></span>
+          <span><b>Ubicación:</b> <span id="empresaUbicacionDash">-</span></span>
         </div>
       </div>
-      <div class="empresa-dashboard-meta">
-        <span><b>CUIT:</b> <span id="empresaCuitDash">-</span></span>
-        <span><b>Tel:</b> <span id="empresaTelDash">-</span></span>
-        <span><b>Email:</b> <span id="empresaEmailDash">-</span></span>
-        <span><b>Ubicación:</b> <span id="empresaUbicacionDash">-</span></span>
-      </div>
-      <div class="portada-market-tools">
-        <a class="empresa-portada-tool-btn" href="https://openweathermap.org/" target="_blank" rel="noopener noreferrer" style="text-decoration:none">🌦️ OpenWeather</a>
-        <a class="empresa-portada-tool-btn" href="https://granos.ar/" target="_blank" rel="noopener noreferrer" style="text-decoration:none">📈 Granos.ar</a>
-        <a class="empresa-portada-tool-btn" href="https://www.acamarket.com.ar/" target="_blank" rel="noopener noreferrer" style="text-decoration:none">🧪 Insumos ACA Market</a>
+      <div class="dashboard-market-tools">
+        <a class="empresa-portada-tool-btn" href="https://openweathermap.org/" target="_blank" rel="noopener noreferrer">🌦️ OpenWeather</a>
+        <a class="empresa-portada-tool-btn" href="https://granos.ar/" target="_blank" rel="noopener noreferrer">📈 Granos.ar</a>
+        <a class="empresa-portada-tool-btn" href="https://www.acamarket.com.ar/" target="_blank" rel="noopener noreferrer">🧪 Insumos ACA Market</a>
       </div>
     </div>
     <div class="dashboard-tools-panel">
@@ -7199,7 +7218,8 @@ window.PampaCoreSync?.activarSincronizacionAutomatica({
 
 <!-- PAMPA-MOBILE-UNIVERSAL-FIX -->
 <style id="pampa-mobile-universal-fix">
-  .kpi-grid, .stats-grid, .dashboard-grid, .empresa-portada { position: relative !important; height: auto !important; overflow: visible !important; }
+  .kpi-grid, .stats-grid, .kpis, .metrics-grid, .summary-cards { display: grid !important; position: static !important; height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important; margin-bottom: 24px !important; clear: both !important; }
+  .kpi-card, .stat-card, .metric-card, .dashboard-grid, .empresa-portada { position: static !important; height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important; }
   .kpi-grid, .stats-grid, .dashboard-grid, .empresa-portada { position: relative !important; height: auto !important; overflow: visible !important; }
   /* HIDE-ACTIVATION-ALL */ #activationOverlay, .activation-overlay { display: none !important; visibility: hidden !important; pointer-events: none !important; }
   @media (max-width: 900px) {
@@ -7354,6 +7374,105 @@ window.PampaCoreSync?.activarSincronizacionAutomatica({
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMobileFix);
   else initMobileFix();
+})();
+</script>
+
+
+
+
+<!-- PAMPA-TIERS-UNIFICADO -->
+<style id="pampa-tiers-styles">
+  .tier-badge {
+    margin-left: auto;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .tier-badge.tier-B {
+    color: #16a34a;
+    background: rgba(22, 163, 74, 0.15);
+    border: 1px solid rgba(22, 163, 74, 0.35);
+  }
+  .tier-badge.tier-P {
+    color: #3b82f6;
+    background: rgba(59, 130, 246, 0.15);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+  }
+  .tier-badge.tier-M {
+    color: #f59e0b;
+    background: rgba(245, 158, 11, 0.16);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+  }
+</style>
+<script>
+(function () {
+  if (window.__pampaTiersUnificadoInit) return;
+  window.__pampaTiersUnificadoInit = true;
+
+  var NIVEL_ORDEN = { basica: 1, profesional: 2, premium: 3, max: 3, trial: 3 };
+  var TIER_INFO = {
+    basica: { cls: 'tier-B', label: 'Básica' },
+    profesional: { cls: 'tier-P', label: 'Profesional' },
+    max: { cls: 'tier-M', label: 'Max' }
+  };
+
+  window.getNivelPlanActual = function () {
+    try {
+      if (typeof getEffectiveLicensePlan === 'function') {
+        var p = String(getEffectiveLicensePlan() || '').toLowerCase();
+        if (NIVEL_ORDEN[p]) return p;
+      }
+      var raw = localStorage.getItem('pampa_license_plan') || '';
+      if (NIVEL_ORDEN[raw.toLowerCase()]) return raw.toLowerCase();
+    } catch (e) {}
+    return 'trial'; // En demo web o trial habilita todo y muestra etiquetas
+  };
+
+  window.planTieneModulo = function (modId) {
+    var planActual = window.getNivelPlanActual();
+    var nivelUsuario = NIVEL_ORDEN[planActual] || 3;
+    if (nivelUsuario >= 3) return true;
+
+    var el = document.querySelector('[data-module="' + modId + '"], [data-view="' + modId + '"], [data-tab="' + modId + '"]');
+    var tierReq = el ? (el.getAttribute('data-tier') || 'basica') : 'basica';
+    var nivelReq = NIVEL_ORDEN[tierReq] || 1;
+    return nivelUsuario >= nivelReq;
+  };
+
+  window.renderPampaTierBadges = function () {
+    var planActual = window.getNivelPlanActual();
+    var esTrial = planActual === 'trial';
+    var items = document.querySelectorAll('[data-module][data-tier], [data-view][data-tier], [data-tab][data-tier]');
+
+    items.forEach(function (item) {
+      var tier = item.getAttribute('data-tier') || 'basica';
+      var info = TIER_INFO[tier] || TIER_INFO.basica;
+      var badge = item.querySelector('.tier-badge');
+
+      if (!esTrial) {
+        if (badge) badge.remove();
+        return;
+      }
+
+      if (!badge) {
+        badge = document.createElement('span');
+        item.appendChild(badge);
+      }
+      badge.className = 'tier-badge ' + info.cls;
+      badge.textContent = info.label;
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', window.renderPampaTierBadges);
+  } else {
+    window.renderPampaTierBadges();
+  }
+  setTimeout(window.renderPampaTierBadges, 400);
 })();
 </script>
 

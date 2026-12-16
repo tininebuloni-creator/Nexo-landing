@@ -375,37 +375,37 @@
       <span id="pampaSyncNavBadge" style="display:flex;justify-content:center;margin:4px 0 8px;"></span>
       <div class="sidebar-company"><div class="company-heading"><label for="sidebarCompanySelector">Empresa activa</label><button class="new-company" id="newCompany" type="button" aria-label="Cargar nueva empresa" title="Cargar nueva empresa">+</button></div><select id="sidebarCompanySelector" aria-label="Empresa activa en la barra lateral"></select></div>
         <!-- Dashboard (vista interna "Centro operativo") justo debajo de la empresa activa. -->
-        <nav class="nav nav-dashboard" aria-label="Dashboard"><button class="active" data-view="Centro operativo"><b class="nav-icon">+</b><span>Dashboard</span></button></nav>
+        <nav class="nav nav-dashboard" aria-label="Dashboard"><button class="active" data-view="Centro operativo" data-tier="basica"><b class="nav-icon">+</b><span>Dashboard</span></button></nav>
         <div class="sidebar-context"><label for="campaignSelector">Campaña activa</label><select id="campaignSelector" aria-label="Campaña activa"><option>2025 / 2026</option><option>2024 / 2025</option><option>2023 / 2024</option></select></div>
-        <button class="sidebar-fiscal-entry" data-view="ARCA"><b class="nav-icon">F</b><span>Fiscal agrario / ARCA</span></button>
+        <button class="sidebar-fiscal-entry" data-view="ARCA" data-tier="max"><b class="nav-icon">F</b><span>Fiscal agrario / ARCA</span></button>
       <nav class="nav" aria-label="Navegacion principal">
         <div class="nav-label">Produccion</div>
-        <button data-view="Campos y lotes"><b class="nav-icon">G</b><span>Campos y lotes</span></button>
-        <button data-view="Analisis de suelo"><b class="nav-icon">S</b><span>Análisis de suelo</span></button>
-        <button data-view="Agricola"><b class="nav-icon">C</b><span>Campañas, siembra y cosecha</span></button>
-        <button data-view="Granos"><b class="nav-icon">🌾</b><span>Granos, costos y fiscal</span></button>
-        <button data-view="Operaciones"><b class="nav-icon">O</b><span>Labores y aplicaciones</span></button>
+        <button data-view="Campos y lotes" data-tier="basica"><b class="nav-icon">G</b><span>Campos y lotes</span></button>
+        <button data-view="Analisis de suelo" data-tier="basica"><b class="nav-icon">S</b><span>Análisis de suelo</span></button>
+        <button data-view="Agricola" data-tier="basica"><b class="nav-icon">C</b><span>Campañas, siembra y cosecha</span></button>
+        <button data-view="Granos" data-tier="basica"><b class="nav-icon">🌾</b><span>Granos, costos y fiscal</span></button>
+        <button data-view="Operaciones" data-tier="basica"><b class="nav-icon">O</b><span>Labores y aplicaciones</span></button>
         <div class="nav-label">Agricultura de precision</div>
-        <button data-view="Precision"><b class="nav-icon">P</b><span>Precision</span></button>
-        <button data-view="Calibraciones"><b class="nav-icon">K</b><span>Calibraciones y calidad</span></button>
-        <button data-view="Telemetria y clima"><b class="nav-icon">T</b><span>Clima, satélite y telemetría</span></button>
-        <button data-view="Analitica"><b class="nav-icon">B</b><span>BI y analítica</span></button>
+        <button data-view="Precision" data-tier="basica"><b class="nav-icon">P</b><span>Precision</span></button>
+        <button data-view="Calibraciones" data-tier="basica"><b class="nav-icon">K</b><span>Calibraciones y calidad</span></button>
+        <button data-view="Telemetria y clima" data-tier="basica"><b class="nav-icon">T</b><span>Clima, satélite y telemetría</span></button>
+        <button data-view="Analitica" data-tier="basica"><b class="nav-icon">B</b><span>BI y analítica</span></button>
         <div class="nav-label">Recursos e inventario</div>
-        <button data-view="Plan de equipamiento"><b class="nav-icon">E</b><span>Equipo</span></button>
-        <button data-view="Inventario"><b class="nav-icon">I</b><span>Inventario y compras</span></button>
+        <button data-view="Plan de equipamiento" data-tier="basica"><b class="nav-icon">E</b><span>Equipo</span></button>
+        <button data-view="Inventario" data-tier="basica"><b class="nav-icon">I</b><span>Inventario y compras</span></button>
         <div class="nav-label">Administracion</div>
-        <button data-view="Finanzas"><b class="nav-icon">$</b><span>Finanzas</span></button>
-        <button data-view="Costos"><b class="nav-icon">¢</b><span>Costos</span></button>
-        <button data-view="Rentabilidad"><b class="nav-icon">%</b><span>Rentabilidad</span></button>
-        <button data-view="RRHH"><b class="nav-icon">H</b><span>RRHH</span></button>
-        <button data-view="Documentos"><b class="nav-icon">📄</b><span>Documentos</span></button>
+        <button data-view="Finanzas" data-tier="basica"><b class="nav-icon">$</b><span>Finanzas</span></button>
+        <button data-view="Costos" data-tier="profesional"><b class="nav-icon">¢</b><span>Costos</span></button>
+        <button data-view="Rentabilidad" data-tier="profesional"><b class="nav-icon">%</b><span>Rentabilidad</span></button>
+        <button data-view="RRHH" data-tier="basica"><b class="nav-icon">H</b><span>RRHH</span></button>
+        <button data-view="Documentos" data-tier="basica"><b class="nav-icon">📄</b><span>Documentos</span></button>
         <div class="nav-label">Reportes</div>
-        <button data-view="Reportes"><b class="nav-icon">R</b><span>Reportes</span></button>
+        <button data-view="Reportes" data-tier="profesional"><b class="nav-icon">R</b><span>Reportes</span></button>
         <div class="nav-label">Sistema</div>
-        <button data-view="Usuarios y roles"><b class="nav-icon">U</b><span>Usuarios y roles</span></button>
-        <button data-view="Auditoria"><b class="nav-icon">L</b><span>Auditoria</span></button>
-        <button data-view="Conectividad y sincronizacion"><b class="nav-icon">↕</b><span>Conectividad</span></button>
-        <button data-view="Licencias"><b class="nav-icon">🔐</b><span>Licencias</span></button>
+        <button data-view="Usuarios y roles" data-tier="basica"><b class="nav-icon">U</b><span>Usuarios y roles</span></button>
+        <button data-view="Auditoria" data-tier="profesional"><b class="nav-icon">L</b><span>Auditoria</span></button>
+        <button data-view="Conectividad y sincronizacion" data-tier="basica"><b class="nav-icon">↕</b><span>Conectividad</span></button>
+        <button data-view="Licencias" data-tier="basica"><b class="nav-icon">🔐</b><span>Licencias</span></button>
       </nav>
       <div class="side-bottom">
         <div class="side-context-summary">Contexto productivo<br><strong>Multi-establecimiento</strong></div>
@@ -456,14 +456,14 @@
                       ><strong>📈 GRANOS.AR · Mercado al momento</strong>Acá están todos los datos necesarios actualizados al momento para todos los ítems de la app: pizarras de Rosario y otras plazas, futuros, dólar, fletes, insumos y clima.</span
                     >
                   </span>
-            <a class="button" href="https://openweathermap.org/" target="_blank" rel="noopener noreferrer" style="text-decoration:none">🌦️ OpenWeather</a>
-            <a class="button" href="https://www.acamarket.com.ar/" target="_blank" rel="noopener noreferrer" style="text-decoration:none">🧪 Insumos ACA Market</a>
             <span class="agroenso-tip">
                     <button class="button" type="button" aria-describedby="mercadoInfo">💹 Mercado</button>
                     <span class="agroenso-tip-texto" id="mercadoInfo" role="tooltip"
                       ><strong>💹 Mercado</strong>Pizarra de Rosario y cotización del día: se traen solas cuando hay conexión.</span
                     >
                   </span>
+            <a class="button" href="https://openweathermap.org/" target="_blank" rel="noopener noreferrer" style="text-decoration:none">🌦️ OpenWeather</a>
+            <a class="button" href="https://www.acamarket.com.ar/" target="_blank" rel="noopener noreferrer" style="text-decoration:none">🧪 Insumos ACA Market</a>
           </div>
         </div>
         <aside class="dashboard-operativity">
@@ -3970,7 +3970,8 @@
 
 <!-- PAMPA-MOBILE-UNIVERSAL-FIX -->
 <style id="pampa-mobile-universal-fix">
-  .kpi-grid, .stats-grid, .dashboard-grid, .empresa-portada { position: relative !important; height: auto !important; overflow: visible !important; }
+  .kpi-grid, .stats-grid, .kpis, .metrics-grid, .summary-cards { display: grid !important; position: static !important; height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important; margin-bottom: 24px !important; clear: both !important; }
+  .kpi-card, .stat-card, .metric-card, .dashboard-grid, .empresa-portada { position: static !important; height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important; }
   .kpi-grid, .stats-grid, .dashboard-grid, .empresa-portada { position: relative !important; height: auto !important; overflow: visible !important; }
   /* HIDE-ACTIVATION-ALL */ #activationOverlay, .activation-overlay { display: none !important; visibility: hidden !important; pointer-events: none !important; }
   @media (max-width: 900px) {
@@ -4125,6 +4126,105 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMobileFix);
   else initMobileFix();
+})();
+</script>
+
+
+
+
+<!-- PAMPA-TIERS-UNIFICADO -->
+<style id="pampa-tiers-styles">
+  .tier-badge {
+    margin-left: auto;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .tier-badge.tier-B {
+    color: #16a34a;
+    background: rgba(22, 163, 74, 0.15);
+    border: 1px solid rgba(22, 163, 74, 0.35);
+  }
+  .tier-badge.tier-P {
+    color: #3b82f6;
+    background: rgba(59, 130, 246, 0.15);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+  }
+  .tier-badge.tier-M {
+    color: #f59e0b;
+    background: rgba(245, 158, 11, 0.16);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+  }
+</style>
+<script>
+(function () {
+  if (window.__pampaTiersUnificadoInit) return;
+  window.__pampaTiersUnificadoInit = true;
+
+  var NIVEL_ORDEN = { basica: 1, profesional: 2, premium: 3, max: 3, trial: 3 };
+  var TIER_INFO = {
+    basica: { cls: 'tier-B', label: 'Básica' },
+    profesional: { cls: 'tier-P', label: 'Profesional' },
+    max: { cls: 'tier-M', label: 'Max' }
+  };
+
+  window.getNivelPlanActual = function () {
+    try {
+      if (typeof getEffectiveLicensePlan === 'function') {
+        var p = String(getEffectiveLicensePlan() || '').toLowerCase();
+        if (NIVEL_ORDEN[p]) return p;
+      }
+      var raw = localStorage.getItem('pampa_license_plan') || '';
+      if (NIVEL_ORDEN[raw.toLowerCase()]) return raw.toLowerCase();
+    } catch (e) {}
+    return 'trial'; // En demo web o trial habilita todo y muestra etiquetas
+  };
+
+  window.planTieneModulo = function (modId) {
+    var planActual = window.getNivelPlanActual();
+    var nivelUsuario = NIVEL_ORDEN[planActual] || 3;
+    if (nivelUsuario >= 3) return true;
+
+    var el = document.querySelector('[data-module="' + modId + '"], [data-view="' + modId + '"], [data-tab="' + modId + '"]');
+    var tierReq = el ? (el.getAttribute('data-tier') || 'basica') : 'basica';
+    var nivelReq = NIVEL_ORDEN[tierReq] || 1;
+    return nivelUsuario >= nivelReq;
+  };
+
+  window.renderPampaTierBadges = function () {
+    var planActual = window.getNivelPlanActual();
+    var esTrial = planActual === 'trial';
+    var items = document.querySelectorAll('[data-module][data-tier], [data-view][data-tier], [data-tab][data-tier]');
+
+    items.forEach(function (item) {
+      var tier = item.getAttribute('data-tier') || 'basica';
+      var info = TIER_INFO[tier] || TIER_INFO.basica;
+      var badge = item.querySelector('.tier-badge');
+
+      if (!esTrial) {
+        if (badge) badge.remove();
+        return;
+      }
+
+      if (!badge) {
+        badge = document.createElement('span');
+        item.appendChild(badge);
+      }
+      badge.className = 'tier-badge ' + info.cls;
+      badge.textContent = info.label;
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', window.renderPampaTierBadges);
+  } else {
+    window.renderPampaTierBadges();
+  }
+  setTimeout(window.renderPampaTierBadges, 400);
 })();
 </script>
 

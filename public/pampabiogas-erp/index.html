@@ -478,40 +478,40 @@
 		<div class="app">
 			<aside class="sidebar is-collapsed">
 				<div class="brand"><img class="brand-logo" src="../../logo2.webp" alt="PampaN_SIA" /><div class="brand-copy"><strong>Pampa Biogas</strong></div></div>
-				<button class="company-link active" type="button" data-module="summary"><span class="nav-icon">⌂</span> Resumen</button>
+				<button class="company-link active" type="button" data-module="summary" data-tier="basica"><span class="nav-icon">⌂</span> Resumen</button>
 				<section class="plant-navigation" aria-label="Empresa y digestor">
 					<p class="eyebrow">Empresa / digestor</p>
-					<button class="company-link" type="button" data-module="company"><span class="nav-icon">▣</span> Empresa</button>
-					<button class="company-link" type="button" data-module="greenhouses"><span class="nav-icon">⌖</span> Digestores</button>
+					<button class="company-link" type="button" data-module="company" data-tier="basica"><span class="nav-icon">▣</span> Empresa</button>
+					<button class="company-link" type="button" data-module="greenhouses" data-tier="basica"><span class="nav-icon">⌖</span> Digestores</button>
 					<div class="plant-switcher"><label class="eyebrow" for="plant-selector">Seleccionar digestor</label><select id="plant-selector" aria-label="Seleccionar digestor"><option value="">Cargando digestores...</option></select></div>
 				</section>
 				<div class="sync-indicator" aria-live="polite">📥 <strong data-pending-count>0</strong> registros pendientes de envío</div>
 				<nav class="nav" aria-label="Navegación principal">
 					<section class="nav-group" aria-labelledby="production-nav-title">
 						<p class="nav-group-title" id="production-nav-title">Producción</p>
-						<button type="button" data-module="operations"><span class="nav-icon">◫</span>Operaciones</button>
-						<button type="button" data-module="tasks"><span class="nav-icon">✓</span>Tareas</button>
-						<button type="button" data-module="telemetry"><span class="nav-icon">◌</span>Telemetría</button>
-						<button type="button" data-module="inventory"><span class="nav-icon">▤</span>Inventario</button>
-						<button type="button" data-module="equipment"><span class="nav-icon">⚙</span>Equipamiento</button>
+						<button type="button" data-module="operations" data-tier="basica"><span class="nav-icon">◫</span>Operaciones</button>
+						<button type="button" data-module="tasks" data-tier="basica"><span class="nav-icon">✓</span>Tareas</button>
+						<button type="button" data-module="telemetry" data-tier="profesional"><span class="nav-icon">◌</span>Telemetría</button>
+						<button type="button" data-module="inventory" data-tier="basica"><span class="nav-icon">▤</span>Inventario</button>
+						<button type="button" data-module="equipment" data-tier="basica"><span class="nav-icon">⚙</span>Equipamiento</button>
 					</section>
 					<section class="nav-group" aria-labelledby="finance-nav-title">
 						<p class="nav-group-title" id="finance-nav-title">Centro de control Finanzas</p>
-						<button type="button" data-module="finance"><span class="nav-icon">$</span>Finanzas</button>
-						<button type="button" data-module="costs"><span class="nav-icon">$</span>Costos</button>
-						<button type="button" data-module="fiscal"><span class="nav-icon">▣</span>ARCA</button>
+						<button type="button" data-module="finance" data-tier="basica"><span class="nav-icon">$</span>Finanzas</button>
+						<button type="button" data-module="costs" data-tier="profesional"><span class="nav-icon">$</span>Costos</button>
+						<button type="button" data-module="fiscal" data-tier="max"><span class="nav-icon">▣</span>ARCA</button>
 					</section>
-					<button type="button" data-module="transport"><span class="nav-icon">▱</span>Logística</button>
-					<button type="button" data-module="hr"><span class="nav-icon">♙</span>RRHH</button>
+					<button type="button" data-module="transport" data-tier="profesional"><span class="nav-icon">▱</span>Logística</button>
+					<button type="button" data-module="hr" data-tier="basica"><span class="nav-icon">♙</span>RRHH</button>
 					<section class="nav-group" aria-labelledby="utilities-nav-title">
 						<p class="nav-group-title" id="utilities-nav-title">Utilidades</p>
-						<button type="button" data-module="ia"><span class="nav-icon">✦</span>IA</button>
-						<button type="button" data-module="sync"><span class="nav-icon">↥</span>Sincronización</button>
-						<button type="button" data-module="reports"><span class="nav-icon">▤</span>Reportes</button>
+						<button type="button" data-module="ia" data-tier="basica"><span class="nav-icon">✦</span>IA</button>
+						<button type="button" data-module="sync" data-tier="profesional"><span class="nav-icon">↥</span>Sincronización</button>
+						<button type="button" data-module="reports" data-tier="profesional"><span class="nav-icon">▤</span>Reportes</button>
 					</section>
 					<section class="nav-group" aria-labelledby="projects-nav-title">
 						<p class="nav-group-title" id="projects-nav-title">Proyectos</p>
-						<button type="button" data-module="design"><span class="nav-icon">⌘</span>Diseño de planta</button>
+						<button type="button" data-module="design" data-tier="basica"><span class="nav-icon">⌘</span>Diseño de planta</button>
 					</section>
 				</nav>
 				<div class="sidebar-note"><span data-sidebar-company>Empresa local</span><strong data-sidebar-digester>Sin digestores cargados</strong></div>
@@ -4431,7 +4431,8 @@
 
 <!-- PAMPA-MOBILE-UNIVERSAL-FIX -->
 <style id="pampa-mobile-universal-fix">
-  .kpi-grid, .stats-grid, .dashboard-grid, .empresa-portada { position: relative !important; height: auto !important; overflow: visible !important; }
+  .kpi-grid, .stats-grid, .kpis, .metrics-grid, .summary-cards { display: grid !important; position: static !important; height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important; margin-bottom: 24px !important; clear: both !important; }
+  .kpi-card, .stat-card, .metric-card, .dashboard-grid, .empresa-portada { position: static !important; height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important; }
   .kpi-grid, .stats-grid, .dashboard-grid, .empresa-portada { position: relative !important; height: auto !important; overflow: visible !important; }
   /* HIDE-ACTIVATION-ALL */ #activationOverlay, .activation-overlay { display: none !important; visibility: hidden !important; pointer-events: none !important; }
   @media (max-width: 900px) {
@@ -4586,6 +4587,105 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMobileFix);
   else initMobileFix();
+})();
+</script>
+
+
+
+
+<!-- PAMPA-TIERS-UNIFICADO -->
+<style id="pampa-tiers-styles">
+  .tier-badge {
+    margin-left: auto;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .tier-badge.tier-B {
+    color: #16a34a;
+    background: rgba(22, 163, 74, 0.15);
+    border: 1px solid rgba(22, 163, 74, 0.35);
+  }
+  .tier-badge.tier-P {
+    color: #3b82f6;
+    background: rgba(59, 130, 246, 0.15);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+  }
+  .tier-badge.tier-M {
+    color: #f59e0b;
+    background: rgba(245, 158, 11, 0.16);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+  }
+</style>
+<script>
+(function () {
+  if (window.__pampaTiersUnificadoInit) return;
+  window.__pampaTiersUnificadoInit = true;
+
+  var NIVEL_ORDEN = { basica: 1, profesional: 2, premium: 3, max: 3, trial: 3 };
+  var TIER_INFO = {
+    basica: { cls: 'tier-B', label: 'Básica' },
+    profesional: { cls: 'tier-P', label: 'Profesional' },
+    max: { cls: 'tier-M', label: 'Max' }
+  };
+
+  window.getNivelPlanActual = function () {
+    try {
+      if (typeof getEffectiveLicensePlan === 'function') {
+        var p = String(getEffectiveLicensePlan() || '').toLowerCase();
+        if (NIVEL_ORDEN[p]) return p;
+      }
+      var raw = localStorage.getItem('pampa_license_plan') || '';
+      if (NIVEL_ORDEN[raw.toLowerCase()]) return raw.toLowerCase();
+    } catch (e) {}
+    return 'trial'; // En demo web o trial habilita todo y muestra etiquetas
+  };
+
+  window.planTieneModulo = function (modId) {
+    var planActual = window.getNivelPlanActual();
+    var nivelUsuario = NIVEL_ORDEN[planActual] || 3;
+    if (nivelUsuario >= 3) return true;
+
+    var el = document.querySelector('[data-module="' + modId + '"], [data-view="' + modId + '"], [data-tab="' + modId + '"]');
+    var tierReq = el ? (el.getAttribute('data-tier') || 'basica') : 'basica';
+    var nivelReq = NIVEL_ORDEN[tierReq] || 1;
+    return nivelUsuario >= nivelReq;
+  };
+
+  window.renderPampaTierBadges = function () {
+    var planActual = window.getNivelPlanActual();
+    var esTrial = planActual === 'trial';
+    var items = document.querySelectorAll('[data-module][data-tier], [data-view][data-tier], [data-tab][data-tier]');
+
+    items.forEach(function (item) {
+      var tier = item.getAttribute('data-tier') || 'basica';
+      var info = TIER_INFO[tier] || TIER_INFO.basica;
+      var badge = item.querySelector('.tier-badge');
+
+      if (!esTrial) {
+        if (badge) badge.remove();
+        return;
+      }
+
+      if (!badge) {
+        badge = document.createElement('span');
+        item.appendChild(badge);
+      }
+      badge.className = 'tier-badge ' + info.cls;
+      badge.textContent = info.label;
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', window.renderPampaTierBadges);
+  } else {
+    window.renderPampaTierBadges();
+  }
+  setTimeout(window.renderPampaTierBadges, 400);
 })();
 </script>
 
