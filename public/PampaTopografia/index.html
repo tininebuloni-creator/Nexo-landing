@@ -188,6 +188,8 @@ body::before {
 .topbar-btn:hover { border-color: var(--cyan-dim); color: var(--cyan); }
 .topbar-btn.primary { background: var(--cyan); color: var(--bg-primary); border-color: var(--cyan); font-weight: 600; }
 .topbar-btn.primary:hover { background: var(--cyan-dim); }
+.portada-market-tools { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 18px auto; }
+.portada-market-tools .topbar-btn { display: inline-flex; align-items: center; text-decoration: none; }
 .hamburger { display: none; background: none; border: none; color: var(--text-primary); font-size: 20px; cursor: pointer; }
 
 .content { flex: 1; overflow-y: auto; padding: 24px; }
@@ -815,6 +817,11 @@ body.pampa-license-locked .app { display: none; }
           <img src="logo2.png" alt="PAMPA N S.I.A." class="portada-logo">
           <div class="portada-title">PAMPA N S.I.A.</div>
           <div class="portada-subtitle">Plataforma de Ingeniería Topográfica</div>
+          <div class="portada-market-tools">
+            <a class="topbar-btn" href="https://openweathermap.org/" target="_blank" rel="noopener noreferrer">🌦️ OpenWeather</a>
+            <a class="topbar-btn" href="https://granos.ar/" target="_blank" rel="noopener noreferrer">📈 Granos.ar</a>
+            <a class="topbar-btn" href="https://www.acamarket.com.ar/" target="_blank" rel="noopener noreferrer">🧪 Insumos ACA Market</a>
+          </div>
         </div>
         <div class="portada-info">
           <div class="portada-field">
