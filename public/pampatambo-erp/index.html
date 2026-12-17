@@ -1670,6 +1670,10 @@
           </div>
         </div>
         <div class="nav-section">
+      <div class="nav-item" id="nav-pluviometria" data-module="pluviometria">
+        <span class="nav-icon">🌧️</span>
+        <span>Lluvias</span>
+      </div>
           <div class="nav-title">Módulos</div>
           <div class="nav-item" data-module="empresa" data-tier="basica">🏢 Empresa</div>
           <div class="nav-item active" data-module="dashboard" data-tier="basica">
@@ -16529,7 +16533,8 @@
           <table>${filasHtml}</table>
           <ul>${notas.map((n) => `<li>${escapeHtml(n)}</li>`).join("")}</ul>
           <b>Reglas aplicadas</b><ul>${reglas.map((n) => `<li>${escapeHtml(n)}</li>`).join("")}</ul>
-          <div class="pie">Resumen del ERP. El comprobante oficial (LUME / liquidación) lo emite la usina ante ARCA.</div></body></html>`;
+          <div class="pie">Resumen del ERP. El comprobante oficial (LUME / liquidación) lo emite la usina ante ARCA.</div>  <script src="scripts/pluviometria.js"></script>
+</body></html>`;
         byId("frameConstanciaLeche")?.remove();
         const frame = document.createElement("iframe");
         frame.id = "frameConstanciaLeche";

@@ -768,6 +768,10 @@ body.pampa-license-locked .app { display: none; }
     </div>
     <nav class="sidebar-nav">
       <div class="nav-section">
+      <div class="nav-item" id="nav-pluviometria" data-module="pluviometria">
+        <span class="nav-icon">🌧️</span>
+        <span>Lluvias</span>
+      </div>
         <div class="nav-section-title">General</div>
         <div class="nav-item active" data-module="portada" data-tier="basica"><span class="nav-icon">◈</span> Portada</div>
         <div class="nav-item" data-module="dashboard" data-tier="basica"><span class="nav-icon">▦</span> Dashboard <span class="nav-badge">Live</span></div>
@@ -811,6 +815,7 @@ body.pampa-license-locked .app { display: none; }
     </header>
 
     <div class="content" id="content">
+    <div id="mod-pluviometria" class="module"></div>
       <!-- MODULE: PORTADA -->
       <div class="module active" id="mod-portada">
         <div class="portada-hero">
@@ -4814,5 +4819,24 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 })();
 </script>
 
+
+<script>
+function abrirManualPampa(archivo, titulo) {
+  if (window.pampaDocs && typeof window.pampaDocs.abrirPdf === 'function') {
+    window.pampaDocs.abrirPdf(archivo || 'manual-operativo.pdf', titulo || 'Manual Operativo — PAMPA N - S.I.A.');
+  }
+}
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.pampaDocs) return;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.textContent = '📘 Manual';
+  btn.title = 'Abrir Manual Operativo Offline';
+  btn.setAttribute('onclick', "abrirManualPampa('manual-operativo.pdf', 'Manual Operativo — PAMPA N - S.I.A.')");
+  btn.style.cssText = 'position:fixed;bottom:14px;right:14px;z-index:9999;padding:6px 12px;border-radius:6px;border:1px solid #f59e0b;background:#1e2433;color:#fbbf24;font-family:monospace;font-size:12px;font-weight:bold;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.4);';
+  document.body.appendChild(btn);
+});
+</script>
+  <script src="scripts/pluviometria.js"></script>
 </body>
 </html>

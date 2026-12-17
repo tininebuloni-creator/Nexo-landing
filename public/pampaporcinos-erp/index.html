@@ -1732,6 +1732,10 @@ tr:hover td {
     <div id="trialFullVersionNotice" hidden>🧪 <b>Trial: estás usando la versión completa.</b> Cada módulo muestra en qué versión está incluido: <span class="nav-plan-tag plan-basica">Básica</span> <span class="nav-plan-tag plan-profesional">Profesional</span> <span class="nav-plan-tag plan-premium">Max</span></div>
     <nav class="sidebar-nav" id="menu">
       <div class="nav-section open">
+      <div class="nav-item" id="nav-pluviometria" data-module="pluviometria">
+        <span class="nav-icon">🌧️</span>
+        <span>Lluvias</span>
+      </div>
         <button class="nav-section-title" type="button" data-dropdown="panel">Panel <span class="nav-section-arrow">▾</span></button>
         <div class="nav-dropdown" id="dropdown-panel">
           <div class="nav-dropdown-inner">
@@ -1790,6 +1794,7 @@ tr:hover td {
 
   <div class="main dashboard-compact">
     <div class="content">
+    <div id="mod-pluviometria" class="module"></div>
       <main>
 <section id="dashboard" class="view active">
   <div id="demoBannerDashboard" style="display:none;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:12px 16px;border:1px dashed #3fa66a;border-radius:12px;background:rgba(63,166,106,.08)">
@@ -7476,5 +7481,6 @@ window.PampaCoreSync?.activarSincronizacionAutomatica({
 })();
 </script>
 
+  <script src="scripts/pluviometria.js"></script>
 </body>
 </html>

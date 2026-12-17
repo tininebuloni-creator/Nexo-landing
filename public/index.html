@@ -37,7 +37,7 @@
       rel="stylesheet" media="print" onload="this.media='all'"
     />
 
-    <link rel="stylesheet" href="styles.css?v=20261217">
+    <link rel="stylesheet" href="/styles.css?v=20261217b" />
 
     <style>
       /* Inyección de tus variables de diseño */
@@ -2086,7 +2086,7 @@
     </div>
     <iframe
       id="pampa-pdf-iframe"
-      src=""
+      src="about:blank"
       style="width:100%;height:100%;border:none;background:#1e2433;"
       title="Visor de Documentación PAMPA N"
     ></iframe>
@@ -2095,7 +2095,9 @@
 
 <script>
 (function () {
-  const CARPETA_ESPECIFICOS = window.location.pathname.includes("/public/")   ? "documentos/especificos"   : "/documentos/especificos";
+  const CARPETA_ESPECIFICOS = window.location.pathname.includes("/public/")
+  ? "documentos/especificos"
+  : "/documentos/especificos";
 
   const docsPorApp = {
     "agropecuario": { nombre: "Pampa Agropecuario", ficha: "06-pampa-agropecuario-v2.pdf", manual: "manual-02-pampa-agropecuario.pdf" },

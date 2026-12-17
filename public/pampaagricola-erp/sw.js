@@ -5,12 +5,13 @@
  * - Fuentes de Google: se guardan al usarlas online y quedan disponibles offline.
  * - API, sync, ARCA y otros orígenes: no se tocan.
  */
-const CACHE_VERSION = "v1";
+const CACHE_VERSION = "v1-pluv1";
 const CACHE = "pampaagricola-" + CACHE_VERSION;
 
 const SHELL = [
   "./",
   "index.html",
+  "scripts/pluviometria.js",
   "pampa-brand.css",
   "pampa-trial-guard.js",
   "pampa-license-expiry-ui.js",
