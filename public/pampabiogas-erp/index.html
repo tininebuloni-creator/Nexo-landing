@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es" data-app="pampa-biogas">
-<head>
+	<head>
   <link rel="stylesheet" href="pampa-brand.css" />
   <meta name="robots" content="index, follow" />
       
@@ -53,7 +53,7 @@
     </style>
   </head>
 
-<script>
+		<script>
 			(function () {
 				try {
 					if (window.electronAPI?.isDesktop) return;
@@ -66,7 +66,7 @@
 				} catch (error) { console.warn(error); }
 			})();
 		</script>
-<script>
+		<script>
 			if (!window.electronAPI?.isDesktop) {
 				const trialGuard = document.createElement('script');
 				trialGuard.src = './pampa-trial-guard.js';
@@ -74,11 +74,11 @@
 				document.head.appendChild(trialGuard);
 			}
 		</script>
-<title>Pampa N Biogas | Centro de control</title>
-<link rel="stylesheet" href="global.css" />
-<link rel="stylesheet" href="shared/share-styles/variables.css" />
+		<title>Pampa N Biogas | Centro de control</title>
+		<link rel="stylesheet" href="global.css" />
+		<link rel="stylesheet" href="shared/share-styles/variables.css" />
     <link rel="preload" as="image" href="logo2.webp" fetchpriority="high" />
-<!-- PWA Meta Tags -->
+		<!-- PWA Meta Tags -->
 <meta name="theme-color" content="#0f1419">
 <!-- Replace or supplement the old tag with the standard version -->
 <meta name="mobile-web-app-capable" content="yes">
@@ -105,8 +105,8 @@
 
 <!-- Google Drive API -->
 <script defer src="https://apis.google.com/js/api.js"></script>
-<script defer src="https://accounts.google.com/gsi/client"></script>		
-<style>
+<script defer src="https://accounts.google.com/gsi/client"></script>
+		<style>
 			:root {
 				--ink: var(--text-primary);
 				--muted: var(--text-secondary);
@@ -473,62 +473,62 @@
 			.users-roles-list button { border-color: var(--border-light); color: #fecaca; background: #351f29; }
 			@media (max-width: 620px) { .nav button { border-color: var(--border); color: var(--text-secondary); background: var(--bg-tertiary); } .nav button.active { color: var(--on-accent); background: var(--accent); } }
 		</style>
-
-<body>
-<div class="app">
-<aside class="sidebar is-collapsed">
-<div class="brand"><img class="brand-logo" src="../../logo2.webp" alt="PampaN_SIA" /><div class="brand-copy"><strong>Pampa Biogas</strong></div></div>
-<button class="company-link active" type="button" data-module="summary" data-tier="basica"><span class="nav-icon">⌂</span> Resumen</button>
-<section class="plant-navigation" aria-label="Empresa y digestor">
-<p class="eyebrow">Empresa / digestor</p>
-<button class="company-link" type="button" data-module="company" data-tier="basica"><span class="nav-icon">▣</span> Empresa</button>
-<button class="company-link" type="button" data-module="greenhouses" data-tier="basica"><span class="nav-icon">⌖</span> Digestores</button>
-<div class="plant-switcher"><label class="eyebrow" for="plant-selector">Seleccionar digestor</label><select id="plant-selector" aria-label="Seleccionar digestor"><option value="">Cargando digestores...</option></select></div>
-</section>
-<div class="sync-indicator" aria-live="polite">📥 <strong data-pending-count>0</strong> registros pendientes de envío</div>
-<nav class="nav" aria-label="Navegación principal">
-<section class="nav-group" aria-labelledby="production-nav-title">
-<p class="nav-group-title" id="production-nav-title">Producción</p>
-<button type="button" data-module="operations" data-tier="basica"><span class="nav-icon">◫</span>Operaciones</button>
-<button type="button" data-module="tasks" data-tier="basica"><span class="nav-icon">✓</span>Tareas</button>
-<button type="button" data-module="telemetry" data-tier="profesional"><span class="nav-icon">◌</span>Telemetría</button>
-<button type="button" data-module="inventory" data-tier="basica"><span class="nav-icon">▤</span>Inventario</button>
-<button type="button" data-module="equipment" data-tier="basica"><span class="nav-icon">⚙</span>Equipamiento</button>
-</section>
-<section class="nav-group" aria-labelledby="finance-nav-title">
-<p class="nav-group-title" id="finance-nav-title">Centro de control Finanzas</p>
-<button type="button" data-module="finance" data-tier="basica"><span class="nav-icon">$</span>Finanzas</button>
-<button type="button" data-module="costs" data-tier="profesional"><span class="nav-icon">$</span>Costos</button>
-<button type="button" data-module="fiscal" data-tier="max"><span class="nav-icon">▣</span>ARCA</button>
-</section>
-<button type="button" data-module="transport" data-tier="profesional"><span class="nav-icon">▱</span>Logística</button>
-<button type="button" data-module="hr" data-tier="basica"><span class="nav-icon">♙</span>RRHH</button>
-<section class="nav-group" aria-labelledby="utilities-nav-title">
-<p class="nav-group-title" id="utilities-nav-title">Utilidades</p>
-<button type="button" data-module="ia" data-tier="basica"><span class="nav-icon">✦</span>IA</button>
-<button type="button" data-module="sync" data-tier="profesional"><span class="nav-icon">↥</span>Sincronización</button>
-<button type="button" data-module="reports" data-tier="profesional"><span class="nav-icon">▤</span>Reportes</button>
-</section>
-<section class="nav-group" aria-labelledby="projects-nav-title">
-<p class="nav-group-title" id="projects-nav-title">Proyectos</p>
-<button type="button" data-module="design" data-tier="basica"><span class="nav-icon">⌘</span>Diseño de planta</button>
-</section>
-</nav>
-<div class="sidebar-note"><span data-sidebar-company>Empresa local</span><strong data-sidebar-digester>Sin digestores cargados</strong></div>
-</aside>
-<main>
-<header class="topbar"><div><p class="eyebrow">Centro de control / Resumen</p><h1>Resumen de la planta</h1><p class="intro">Una lectura rápida de la operación, el rendimiento y lo que requiere atención hoy.</p><div class="status" data-topbar-status>Sin mediciones cargadas</div></div><div class="date" data-topbar-date>—<br />Última actualización: —</div></header>
-<section class="dashboard-hero dashboard-only" aria-label="Empresa y accesos rápidos"><div class="dashboard-empresa-col"><div class="empresa-portada"><div class="empresa-portada-content">
+	</head>
+	<body>
+		<div class="app">
+			<aside class="sidebar is-collapsed">
+				<div class="brand"><img class="brand-logo" src="../../logo2.webp" alt="PampaN_SIA" /><div class="brand-copy"><strong>Pampa Biogas</strong></div></div>
+				<button class="company-link active" type="button" data-module="summary" data-tier="basica"><span class="nav-icon">⌂</span> Resumen</button>
+				<section class="plant-navigation" aria-label="Empresa y digestor">
+					<p class="eyebrow">Empresa / digestor</p>
+					<button class="company-link" type="button" data-module="company" data-tier="basica"><span class="nav-icon">▣</span> Empresa</button>
+					<button class="company-link" type="button" data-module="greenhouses" data-tier="basica"><span class="nav-icon">⌖</span> Digestores</button>
+					<div class="plant-switcher"><label class="eyebrow" for="plant-selector">Seleccionar digestor</label><select id="plant-selector" aria-label="Seleccionar digestor"><option value="">Cargando digestores...</option></select></div>
+				</section>
+				<div class="sync-indicator" aria-live="polite">📥 <strong data-pending-count>0</strong> registros pendientes de envío</div>
+				<nav class="nav" aria-label="Navegación principal">
+					<section class="nav-group" aria-labelledby="production-nav-title">
+						<p class="nav-group-title" id="production-nav-title">Producción</p>
+						<button type="button" data-module="operations" data-tier="basica"><span class="nav-icon">◫</span>Operaciones</button>
+						<button type="button" data-module="tasks" data-tier="basica"><span class="nav-icon">✓</span>Tareas</button>
+						<button type="button" data-module="telemetry" data-tier="profesional"><span class="nav-icon">◌</span>Telemetría</button>
+						<button type="button" data-module="inventory" data-tier="basica"><span class="nav-icon">▤</span>Inventario</button>
+						<button type="button" data-module="equipment" data-tier="basica"><span class="nav-icon">⚙</span>Equipamiento</button>
+					</section>
+					<section class="nav-group" aria-labelledby="finance-nav-title">
+						<p class="nav-group-title" id="finance-nav-title">Centro de control Finanzas</p>
+						<button type="button" data-module="finance" data-tier="basica"><span class="nav-icon">$</span>Finanzas</button>
+						<button type="button" data-module="costs" data-tier="profesional"><span class="nav-icon">$</span>Costos</button>
+						<button type="button" data-module="fiscal" data-tier="max"><span class="nav-icon">▣</span>ARCA</button>
+					</section>
+					<button type="button" data-module="transport" data-tier="profesional"><span class="nav-icon">▱</span>Logística</button>
+					<button type="button" data-module="hr" data-tier="basica"><span class="nav-icon">♙</span>RRHH</button>
+					<section class="nav-group" aria-labelledby="utilities-nav-title">
+						<p class="nav-group-title" id="utilities-nav-title">Utilidades</p>
+						<button type="button" data-module="ia" data-tier="basica"><span class="nav-icon">✦</span>IA</button>
+						<button type="button" data-module="sync" data-tier="profesional"><span class="nav-icon">↥</span>Sincronización</button>
+						<button type="button" data-module="reports" data-tier="profesional"><span class="nav-icon">▤</span>Reportes</button>
+					</section>
+					<section class="nav-group" aria-labelledby="projects-nav-title">
+						<p class="nav-group-title" id="projects-nav-title">Proyectos</p>
+						<button type="button" data-module="design" data-tier="basica"><span class="nav-icon">⌘</span>Diseño de planta</button>
+					</section>
+				</nav>
+				<div class="sidebar-note"><span data-sidebar-company>Empresa local</span><strong data-sidebar-digester>Sin digestores cargados</strong></div>
+			</aside>
+			<main>
+				<header class="topbar"><div><p class="eyebrow">Centro de control / Resumen</p><h1>Resumen de la planta</h1><p class="intro">Una lectura rápida de la operación, el rendimiento y lo que requiere atención hoy.</p><div class="status" data-topbar-status>Sin mediciones cargadas</div></div><div class="date" data-topbar-date>—<br />Última actualización: —</div></header>
+				<section class="dashboard-hero dashboard-only" aria-label="Empresa y accesos rápidos"><div class="dashboard-empresa-col"><div class="empresa-portada"><div class="empresa-portada-content">
     <div id="mod-pluviometria" class="module"></div><span class="empresa-portada-label">Empresa seleccionada</span><strong class="empresa-portada-nombre" data-dashboard-company>Empresa local</strong><span class="empresa-portada-sub">Centro de control de biogás</span><div class="empresa-portada-datos"><span data-dashboard-digester>Sin digestores cargados</span><span>Operación offline-first</span><span>Auditoría local activa</span></div></div></div><div class="dashboard-market-tools"><a class="dashboard-action-btn dashboard-market-link" href="https://openweathermap.org/" target="_blank" rel="noopener noreferrer">🌦️ OpenWeather</a><a class="dashboard-action-btn dashboard-market-link" href="https://granos.ar/" target="_blank" rel="noopener noreferrer">📈 Granos.ar</a><a class="dashboard-action-btn dashboard-market-link" href="https://www.acamarket.com.ar/" target="_blank" rel="noopener noreferrer">🧪 Insumos ACA Market</a></div></div><div class="dashboard-top-actions"><div class="dashboard-top-actions-title">Accesos rápidos</div><div class="dashboard-date-chip"><span>HOY</span><strong data-dashboard-date></strong></div><div class="dashboard-top-actions-grid"><button class="dashboard-action-btn" type="button" data-dashboard-action="users-roles">Usuarios y roles</button><button class="dashboard-action-btn" type="button" data-dashboard-action="connectivity">Conectividad</button><button class="dashboard-action-btn" type="button" data-dashboard-action="backup-settings">Respaldo</button><button class="dashboard-action-btn" type="button" data-dashboard-action="cleanup">Limpieza</button><button class="dashboard-action-btn" type="button" data-dashboard-action="export">Exportar</button><button class="dashboard-action-btn" type="button" data-dashboard-action="load-demo">Cargar datos de prueba</button><button class="dashboard-action-btn" type="button" data-dashboard-action="delete-demo">Borrar datos de prueba</button><p class="dashboard-utility-feedback" data-dashboard-utility-feedback>Datos locales listos.</p></div></div></section>
-<section class="critical-alerts dashboard-only" data-critical-alerts aria-live="assertive" hidden></section>
-<section class="metrics operational-metrics dashboard-only" aria-label="Métricas de operación diaria"><article class="metric featured"><div class="metric-label">Volumen y calidad de biometano</div><div class="metric-value" data-metric-flow>—<span class="metric-unit"> m³/h</span></div><div class="metric-secondary"><span data-metric-methane>Pureza CH₄: sin medición</span><span data-metric-co2>CO₂: sin medición</span></div></article><article class="metric"><div class="metric-label">Régimen térmico y pH del lodo</div><div class="metric-value" data-metric-temperature>—<span class="metric-unit"> °C</span></div><div class="metric-secondary"><span data-metric-ph>pH del digestato: sin medición</span><span data-metric-fos>FOS/TAC: sin medición</span></div></article><article class="metric"><div class="metric-label">Alimentación diaria de biomasa</div><div class="metric-value" data-metric-biomass>—<span class="metric-unit"> Tn/día</span></div><div class="metric-secondary"><span data-metric-mix>Mezcla: sin receta cargada</span><span data-metric-vs>Contenido de sólidos volátiles: —</span></div></article><article class="metric"><div class="metric-label">Inyección energética y descarbonización</div><div class="metric-value" data-metric-energy>—<span class="metric-unit"> MWh</span></div><div class="metric-secondary"><span data-metric-carbon>Créditos de carbono: sin registros</span><span>Equivalente fiscal: datos listos para ARCA/SENASA</span></div></article></section>
-<div class="content-grid dashboard-only"><section class="panel"><div class="panel-header"><h2>Producción de biogás</h2><button class="panel-link" type="button">Últimos 7 días →</button></div><div class="chart" data-production-chart aria-label="Producción diaria de biogás en metros cúbicos"></div><div class="chart-note"><span>Promedio diario</span><strong data-production-average>Sin mediciones de caudal</strong></div></section><section class="panel"><div class="panel-header"><h2>Estado operativo</h2></div><ul class="alert-list" data-operational-status><li class="alert"><span class="dot"></span><div><strong>Sin datos operativos</strong><span>Cargá mediciones, tareas o mantenimientos para ver el estado de la planta.</span></div></li></ul></section></div>
-<div class="lower-grid dashboard-only"><section class="panel"><div class="panel-header"><h2>Tareas de hoy</h2><button class="panel-link" type="button">Operaciones →</button></div><ul class="task-list"><li class="task"><input type="checkbox" data-daily-task="digestor-inspection" aria-label="Completar inspección visual" /><div><strong>Inspección visual del digestor</strong><span>Control visual del estado general.</span></div></li><li class="task"><input type="checkbox" data-daily-task="condensate-purge" aria-label="Completar purga de condensados" /><div><strong>Purgar línea de condensados</strong><span>Control diario de la línea de gas.</span></div></li><li class="task"><input type="checkbox" data-daily-task="flow-reading" aria-label="Completar lectura de caudal" /><div><strong>Registrar lectura de caudal</strong><span>Antes de las 14:00.</span></div></li></ul></section><section class="panel pressure-panel"><div class="panel-header"><h2>Presión del sistema</h2><span class="eyebrow">Gasómetro</span></div><div class="pressure-value" data-metric-pressure>— mbar</div><div class="pressure-track" aria-label="Presión del gasómetro"><span data-pressure-bar></span></div><div class="split"><span>Operación segura hasta 45 mbar</span><strong data-pressure-state>Sin lectura</strong></div></section></div>
-<section class="module-workspace" aria-live="polite" hidden></section>
-</main>
-</div>
-<script defer src="core-offline.js"></script>
-<script>
+				<section class="critical-alerts dashboard-only" data-critical-alerts aria-live="assertive" hidden></section>
+				<section class="metrics operational-metrics dashboard-only" aria-label="Métricas de operación diaria"><article class="metric featured"><div class="metric-label">Volumen y calidad de biometano</div><div class="metric-value" data-metric-flow>—<span class="metric-unit"> m³/h</span></div><div class="metric-secondary"><span data-metric-methane>Pureza CH₄: sin medición</span><span data-metric-co2>CO₂: sin medición</span></div></article><article class="metric"><div class="metric-label">Régimen térmico y pH del lodo</div><div class="metric-value" data-metric-temperature>—<span class="metric-unit"> °C</span></div><div class="metric-secondary"><span data-metric-ph>pH del digestato: sin medición</span><span data-metric-fos>FOS/TAC: sin medición</span></div></article><article class="metric"><div class="metric-label">Alimentación diaria de biomasa</div><div class="metric-value" data-metric-biomass>—<span class="metric-unit"> Tn/día</span></div><div class="metric-secondary"><span data-metric-mix>Mezcla: sin receta cargada</span><span data-metric-vs>Contenido de sólidos volátiles: —</span></div></article><article class="metric"><div class="metric-label">Inyección energética y descarbonización</div><div class="metric-value" data-metric-energy>—<span class="metric-unit"> MWh</span></div><div class="metric-secondary"><span data-metric-carbon>Créditos de carbono: sin registros</span><span>Equivalente fiscal: datos listos para ARCA/SENASA</span></div></article></section>
+				<div class="content-grid dashboard-only"><section class="panel"><div class="panel-header"><h2>Producción de biogás</h2><button class="panel-link" type="button">Últimos 7 días →</button></div><div class="chart" data-production-chart aria-label="Producción diaria de biogás en metros cúbicos"></div><div class="chart-note"><span>Promedio diario</span><strong data-production-average>Sin mediciones de caudal</strong></div></section><section class="panel"><div class="panel-header"><h2>Estado operativo</h2></div><ul class="alert-list" data-operational-status><li class="alert"><span class="dot"></span><div><strong>Sin datos operativos</strong><span>Cargá mediciones, tareas o mantenimientos para ver el estado de la planta.</span></div></li></ul></section></div>
+				<div class="lower-grid dashboard-only"><section class="panel"><div class="panel-header"><h2>Tareas de hoy</h2><button class="panel-link" type="button">Operaciones →</button></div><ul class="task-list"><li class="task"><input type="checkbox" data-daily-task="digestor-inspection" aria-label="Completar inspección visual" /><div><strong>Inspección visual del digestor</strong><span>Control visual del estado general.</span></div></li><li class="task"><input type="checkbox" data-daily-task="condensate-purge" aria-label="Completar purga de condensados" /><div><strong>Purgar línea de condensados</strong><span>Control diario de la línea de gas.</span></div></li><li class="task"><input type="checkbox" data-daily-task="flow-reading" aria-label="Completar lectura de caudal" /><div><strong>Registrar lectura de caudal</strong><span>Antes de las 14:00.</span></div></li></ul></section><section class="panel pressure-panel"><div class="panel-header"><h2>Presión del sistema</h2><span class="eyebrow">Gasómetro</span></div><div class="pressure-value" data-metric-pressure>— mbar</div><div class="pressure-track" aria-label="Presión del gasómetro"><span data-pressure-bar></span></div><div class="split"><span>Operación segura hasta 45 mbar</span><strong data-pressure-state>Sin lectura</strong></div></section></div>
+				<section class="module-workspace" aria-live="polite" hidden></section>
+			</main>
+		</div>
+		<script defer src="core-offline.js"></script>
+		<script>
 			const telemetryReadings = [
 				{ sensor_tag: 'DIG_01_TEMP', metric_type: 'temperature', value: 37.8, unit: 'celsius' },
 				{ sensor_tag: 'DIG_01_PH', metric_type: 'ph', value: 7.2, unit: 'ph' },
@@ -4415,7 +4415,7 @@
       }
     })();
   </script>
-<script>
+		<script>
 			if (!window.electronAPI?.isDesktop) {
 				const trialProgress = document.createElement('script');
 				trialProgress.src = './trial-progress.js?v=trial-ready-20261015';
@@ -4423,7 +4423,7 @@
 				document.body.appendChild(trialProgress);
 			}
 		</script>
-<script>
+		<script>
 			if ('serviceWorker' in navigator && window.isSecureContext && location.protocol !== 'file:') {
 				window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 			}
