@@ -2095,7 +2095,7 @@
 
 <script>
 (function () {
-  const CARPETA_ESPECIFICOS = "documentos/especificos";
+  const CARPETA_ESPECIFICOS = window.location.pathname.includes("/public/")   ? "documentos/especificos"   : "/documentos/especificos";
 
   const docsPorApp = {
     "agropecuario": { nombre: "Pampa Agropecuario", ficha: "06-pampa-agropecuario-v2.pdf", manual: "manual-02-pampa-agropecuario.pdf" },
