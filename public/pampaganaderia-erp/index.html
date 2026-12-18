@@ -11037,11 +11037,18 @@ costos: {
           document.getElementById("modalTitle")?.textContent ||
           config.title ||
           "Registro";
-        ventana.document.write(
-          `<html><head><title>${titulo}</title><style>body{font-family:Arial,sans-serif;text-align:center;padding:18px}table{width:100%;text-align:left;border-collapse:collapse}td{padding:6px;border-bottom:1px solid #ddd}</style></head><body><h2>${titulo}</h2><table>${filas.map((row) => `<tr><td><b>${row[0]}</b></td><td>${row[1] || ""}</td></tr>`).join("")}</table><script>window.onload=()=>window.print();<\/script>  <script src="scripts/pluviometria.js"></script>
-</body></html>`,
+        
+  ventana.document.write(
+          `<html><head><title>${titulo}</title><style>body{font-family:Arial,sans-serif;text-align:center;padding:18px}table{width:100%;text-align:left;border-collapse:collapse}td{padding:6px;border-bottom:1px solid #ddd}
+  </style>
+  </head>
+  <body>
+    <h2>${titulo}</h2><table>${filas.map((row) => `<tr><td><b>${row[0]}</b></td><td>${row[1] || ""}</td></tr>`).join("")}</table>
+    <script>window.onload=()=>window.print();</scr${""}ipt>
+  </body>
+</html>`,
         );
-        ventana.document.close();
+  ventana.document.close();
       }
 
       function closeModal() {
