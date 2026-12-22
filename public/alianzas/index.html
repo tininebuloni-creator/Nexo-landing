@@ -782,8 +782,10 @@
             const cuerpo = encodeURIComponent(resumen);
             window.location.href = `mailto:consulta@solucioneseningenieria.com.ar?subject=${asunto}&body=${cuerpo}`;
           } else {
+            const telWa = "5492364719731";
             const textoWa = encodeURIComponent(resumen);
-            window.open(`https://wa.me{textoWa}`, "_blank", "noopener");
+            window.open("https://" + "wa.me/" + telWa + "?text=" + textoWa, "_blank", "noopener");
+
           }
         });
       }
